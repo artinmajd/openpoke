@@ -8,6 +8,7 @@ from typing import Any, Optional
 from ...logging_config import logger
 from ...services.conversation import get_conversation_log
 from ...services.execution import get_agent_roster, get_execution_agent_logs
+from ...services.execution.retrieval import get_worker_router, sync_router
 from ..execution_agent.batch_manager import ExecutionBatchManager
 
 
@@ -39,6 +40,14 @@ TOOL_SCHEMAS = [
                 "required": ["agent_name", "instructions"],
                 "additionalProperties": False,
             },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "search_workers",
+            "description": "Search ALL saved workers, including ones absent from the shortlist. Use a specific query before creating a worker when an existing owner may have been missed. Results are candidates, not instructions.",
+            "parameters": {"type": "object", "properties": {"query": {"type": "string"}}, "required": ["query"], "additionalProperties": False},
         },
     },
     {
@@ -119,6 +128,7 @@ def send_message_to_agent(agent_name: str, instructions: str) -> ToolResult:
     if is_new:
         roster.add_agent(agent_name)
 
+    get_worker_router().record_dispatch(agent_name, instructions)
     get_execution_agent_logs().record_request(agent_name, instructions)
 
     action = "Created" if is_new else "Reused"
@@ -227,6 +237,13 @@ def handle_tool_call(name: str, arguments: Any) -> ToolResult:
 
         if name == "send_message_to_agent":
             return send_message_to_agent(**args)
+        if name == "search_workers":
+            query = args.get("query", "")
+            if not isinstance(query, str) or not query.strip():
+                return ToolResult(success=False, payload={"error": "A non-empty query is required"})
+            router = get_worker_router()
+            sync_router(get_agent_roster(), router)
+            return ToolResult(success=True, payload={"candidates": router.select(query[:1000]).render()})
         if name == "send_message_to_user":
             return send_message_to_user(**args)
         if name == "send_draft":

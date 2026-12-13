@@ -38,6 +38,9 @@ def clear_history() -> ChatHistoryClearResponse:
     roster = get_agent_roster()
     roster.clear()
 
+    from ..services.execution.retrieval import get_worker_router
+    get_worker_router().clear()
+
     # Clear stored triggers
     trigger_service = get_trigger_service()
     trigger_service.clear_all()

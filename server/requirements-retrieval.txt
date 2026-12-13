@@ -1,0 +1,3 @@
+# Optional local semantic retrieval; the app falls back to keyword/context if absent.
+numpy>=1.26,<3
+sentence-transformers>=3,<6

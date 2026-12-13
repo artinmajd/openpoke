@@ -1,6 +1,7 @@
 """Interaction Agent Runtime - handles LLM calls for user and agent turns."""
 
 import json
+import asyncio
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Set
 
@@ -70,7 +71,7 @@ class InteractionAgentRuntime:
             self.conversation_log.record_user_message(user_message)
 
             system_prompt = build_system_prompt()
-            messages = prepare_message_with_history(
+            messages = await asyncio.to_thread(prepare_message_with_history,
                 user_message, transcript_before, message_type="user"
             )
 
@@ -105,7 +106,7 @@ class InteractionAgentRuntime:
             self.conversation_log.record_agent_message(agent_message)
 
             system_prompt = build_system_prompt()
-            messages = prepare_message_with_history(
+            messages = await asyncio.to_thread(prepare_message_with_history,
                 agent_message, transcript_before, message_type="agent"
             )
 
@@ -171,7 +172,10 @@ class InteractionAgentRuntime:
                     if isinstance(agent_name, str) and agent_name:
                         summary.execution_agents.add(agent_name)
 
-                result = self._execute_tool(tool_call)
+                if tool_call.name == "search_workers":
+                    result = await asyncio.to_thread(self._execute_tool, tool_call)
+                else:
+                    result = self._execute_tool(tool_call)
 
                 if result.user_message:
                     summary.user_messages.append(result.user_message)

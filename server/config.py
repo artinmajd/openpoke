@@ -67,6 +67,10 @@ class Settings(BaseModel):
     enable_docs: bool = Field(default=os.getenv("OPENPOKE_ENABLE_DOCS", "1") != "0")
     docs_url: Optional[str] = Field(default=os.getenv("OPENPOKE_DOCS_URL", "/docs"))
 
+    # Bounded worker discovery (local embeddings are optional).
+    worker_shortlist_size: int = Field(default=_env_int("OPENPOKE_WORKER_SHORTLIST_SIZE", 8), ge=1, le=20)
+    worker_recent_slots: int = Field(default=_env_int("OPENPOKE_WORKER_RECENT_SLOTS", 2), ge=0, le=10)
+
     # Summarisation controls
     conversation_summary_threshold: int = Field(default=100)
     conversation_summary_tail_size: int = Field(default=10)
