@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "workers": [
+    {"name":"Email to Alice Chen","description":"Coordinate lunch with Alice Chen; draft invitations and check her replies."},
+    {"name":"Email to Alicia Chen","description":"Discuss an invoice with Alicia Chen at the accounting firm."},
+    {"name":"Email to Bob Rivera","description":"Coordinate the project review with Bob Rivera."},
+    {"name":"Tokyo Travel Planning","description":"Japan vacation flights, hotel reservations and itinerary."},
+    {"name":"Toronto Travel Planning","description":"Canada business trip flights and hotel reservations."},
+    {"name":"General Magic Interview","description":"AI ML engineer interview with Parsa and Anthony; OpenPoke take-home submission."},
+    {"name":"Weekly Inbox Summary","description":"Summarize incoming email every Friday evening; recurring schedule."},
+    {"name":"Daily Inbox Summary","description":"Summarize incoming email each evening; recurring schedule."},
+    {"name":"Dentist Appointment","description":"Dental cleaning appointment reminder and rescheduling."},
+    {"name":"Quarterly Budget","description":"Review company spending and financial forecasts."},
+    {"name":"Apartment Lease Renewal","description":"Negotiate rent and renew the tenancy with the landlord."},
+    {"name":"Flight Refund","description":"Request reimbursement from the airline for a canceled flight."},
+    {"name":"Passport Renewal","description":"Replace an expiring passport and track the application."},
+    {"name":"Conference Registration","description":"Register for the machine learning conference and find the receipt."},
+    {"name":"Last Year's Fellowship","description":"Follow up on the fellowship application submitted last year."},
+    {"name":"Shipping Return","description":"Return a damaged monitor and track its shipping label."}
+  ],
+  "cases": [
+    {"id":"exact_person","split":"development","query":"Did Alice Chen reply about lunch?","expected":["Email to Alice Chen"]},
+    {"id":"similar_person","split":"holdout","query":"Find Alicia Chen's invoice email.","expected":["Email to Alicia Chen"]},
+    {"id":"semantic_trip","split":"development","query":"Find the booking confirmation for my Japan vacation.","expected":["Tokyo Travel Planning"]},
+    {"id":"semantic_lease","split":"holdout","query":"What did my landlord say about extending my tenancy?","expected":["Apartment Lease Renewal"]},
+    {"id":"semantic_refund","split":"development","query":"Any news about getting my money back from the airline?","expected":["Flight Refund"]},
+    {"id":"old_worker","split":"holdout","query":"Check the fellowship application I sent last year.","expected":["Last Year's Fellowship"],"recent":["Quarterly Budget","Shipping Return"]},
+    {"id":"send_it","split":"development","query":"Send it.","transcript":"<user_message>Draft a lunch invitation to Alice Chen.</user_message>\n<agent_message>[SUCCESS] Email to Alice Chen: Draft ready; awaiting confirmation.</agent_message>\n<poke_reply>Here is the draft to Alice. Shall I send it?</poke_reply>","recent":["Email to Alice Chen"],"expected":["Email to Alice Chen"]},
+    {"id":"change_time","split":"holdout","query":"Move it to next Tuesday.","transcript":"<user_message>Set a reminder for my dental cleaning.</user_message>\n<agent_message>[SUCCESS] Dentist Appointment: Reminder created.</agent_message>","recent":["Dentist Appointment"],"expected":["Dentist Appointment"]},
+    {"id":"two_workers","split":"development","query":"Check lunch replies from Alice Chen and project updates from Bob Rivera.","expected":["Email to Alice Chen","Email to Bob Rivera"]},
+    {"id":"two_topics","split":"holdout","query":"Check my passport renewal and my flight refund.","expected":["Passport Renewal","Flight Refund"]},
+    {"id":"specific_schedule","split":"development","query":"Pause my weekly inbox summary, keep the daily one.","expected":["Weekly Inbox Summary","Daily Inbox Summary"]},
+    {"id":"new_task","split":"development","query":"Create a reminder to water my cactus every Sunday.","expected":[],"new_task":true},
+    {"id":"new_domain","split":"holdout","query":"Help me coordinate piano lessons with a new teacher.","expected":[],"new_task":true},
+    {"id":"background_result","split":"development","query":"[SUCCESS] General Magic Interview: Submission draft ready for review.","message_type":"agent","expected":["General Magic Interview"]},
+    {"id":"background_email","split":"holdout","query":"Important email watcher notification: Alice Chen confirmed lunch on Friday.","message_type":"agent","expected":["Email to Alice Chen"]},
+    {"id":"topic_switch","split":"development","query":"Find my Tokyo hotel booking.","transcript":"<poke_reply>We were reviewing the quarterly budget.</poke_reply>","recent":["Quarterly Budget"],"expected":["Tokyo Travel Planning"]},
+    {"id":"explicit_worker","split":"holdout","query":"Use the Conference Registration worker to find the receipt.","expected":["Conference Registration"]},
+    {"id":"unrelated_recency","split":"holdout","query":"Did Bob Rivera respond about the project review?","recent":["Tokyo Travel Planning","Flight Refund"],"expected":["Email to Bob Rivera"]}
+  ]
+}
