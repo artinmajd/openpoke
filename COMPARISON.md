@@ -32,7 +32,7 @@ Python 3.12.8 and Node 22.18.0 were used. `server/requirements-baseline.txt` cap
 
 Keep credentials in ignored `.env` files. Do not copy secrets into tracked files or evaluation fixtures. Each worktree has its own ignored `server/data` directory; do not symlink or share it.
 
-Run the same evaluation cases, roster fixtures, model configuration, and dependency versions against both versions. Save results with the Git commit, model ID, fixture identity, and run settings. For real-model comparisons, repeat cases to account for variability. For deterministic tests, mock model and Gmail responses. No evaluation suite or success metrics have been implemented yet.
+Run the same evaluation cases, roster fixtures, model configuration, and dependency versions against both versions. Save results with the Git commit, model ID, fixture identity, and run settings. For real-model comparisons, repeat cases to account for variability. For deterministic tests, mock model and Gmail responses. The shared suite and saved measurements are now in the development worktree under `evaluation/`; see `evaluation/REPORT.md`. Run its evaluator with `--repo ../openpoke-baseline` to load baseline code without changing the baseline worktree.
 
 Useful comparisons:
 

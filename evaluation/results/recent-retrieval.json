@@ -1,0 +1,1868 @@
+{
+  "schema_version": 1,
+  "application_commit": "1dc05aee1a0cd199b2485e69894bf705a2bd8a70",
+  "application_dirty": true,
+  "repo": "/Users/artinmajd/CodingProjects/openpoke",
+  "evaluator_sha256": "361cd1d714a4989c49b80125fae5cd3adea13b74152cadb069fd43b028578c81",
+  "fixture_sha256": "49f5524d9e865051be85fe2674b31ec1d7a9d63afda751a4e4229f15fd99881e",
+  "python": "3.12.8",
+  "platform": "macOS-26.3.1-arm64-arm-64bit",
+  "model": "anthropic/claude-sonnet-4.6",
+  "retrieval_mode": "recent",
+  "token_measurement": "regex word/punctuation proxy; not provider billing tokens",
+  "live": false,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+  "application_source_sha256": "0908421bca942e141718b19b5e1e082179c01a19801a58edbe0f003dd56c2f5c",
+  "setup": [
+    {
+      "size": 50,
+      "cold_setup_ms": 2.176667097955942
+    },
+    {
+      "size": 200,
+      "cold_setup_ms": 2.329209353774786
+    },
+    {
+      "size": 1000,
+      "cold_setup_ms": 6.109416950494051
+    }
+  ],
+  "summary": [
+    {
+      "size": 50,
+      "cases": 18,
+      "mean_target_recall": 0.4375,
+      "all_target_coverage": 0.4375,
+      "mean_candidate_precision": 0.0703125,
+      "mean_candidates": 8,
+      "mean_roster_token_proxy": 203.44444444444446,
+      "mean_prompt_token_proxy": 240.05555555555554,
+      "first_query_p50_ms": 0.3550420515239239,
+      "warm_p50_ms": 0.33793761394917965,
+      "warm_p95_ms": 0.3921673633158207,
+      "live_route_accuracy": null,
+      "live_unnecessary_creation_rate": null,
+      "live_input_tokens": null,
+      "live_provider_cost_usd": null,
+      "live_errors": null
+    },
+    {
+      "size": 200,
+      "cases": 18,
+      "mean_target_recall": 0.40625,
+      "all_target_coverage": 0.375,
+      "mean_candidate_precision": 0.0625,
+      "mean_candidates": 8,
+      "mean_roster_token_proxy": 199.5,
+      "mean_prompt_token_proxy": 236.11111111111111,
+      "first_query_p50_ms": 0.9036248084157705,
+      "warm_p50_ms": 0.8959162514656782,
+      "warm_p95_ms": 1.1625001206994057,
+      "live_route_accuracy": null,
+      "live_unnecessary_creation_rate": null,
+      "live_input_tokens": null,
+      "live_provider_cost_usd": null,
+      "live_errors": null
+    },
+    {
+      "size": 1000,
+      "cases": 18,
+      "mean_target_recall": 0.40625,
+      "all_target_coverage": 0.375,
+      "mean_candidate_precision": 0.0625,
+      "mean_candidates": 8,
+      "mean_roster_token_proxy": 199.5,
+      "mean_prompt_token_proxy": 236.11111111111111,
+      "first_query_p50_ms": 3.9703126531094313,
+      "warm_p50_ms": 3.865479491651058,
+      "warm_p95_ms": 24.44787509739399,
+      "live_route_accuracy": null,
+      "live_unnecessary_creation_rate": null,
+      "live_input_tokens": null,
+      "live_provider_cost_usd": null,
+      "live_errors": null
+    }
+  ],
+  "cases": [
+    {
+      "case": "exact_person",
+      "split": "development",
+      "size": 50,
+      "expected": [
+        "Email to Alice Chen"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Conference Registration",
+        "Daily Inbox Summary",
+        "Dentist Appointment"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 901,
+      "roster_token_proxy": 202,
+      "prompt_token_proxy": 231,
+      "first_query_preparation_ms": 0.40187500417232513,
+      "warm_preparation_ms": [
+        0.37300027906894684,
+        0.3509172238409519,
+        0.34337490797042847
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "similar_person",
+      "split": "holdout",
+      "size": 50,
+      "expected": [
+        "Email to Alicia Chen"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Conference Registration",
+        "Daily Inbox Summary",
+        "Dentist Appointment"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 901,
+      "roster_token_proxy": 202,
+      "prompt_token_proxy": 232,
+      "first_query_preparation_ms": 0.3554592840373516,
+      "warm_preparation_ms": [
+        0.35070767626166344,
+        0.3414577804505825,
+        0.3382498398423195
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "semantic_trip",
+      "split": "development",
+      "size": 50,
+      "expected": [
+        "Tokyo Travel Planning"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Conference Registration",
+        "Daily Inbox Summary",
+        "Dentist Appointment"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 901,
+      "roster_token_proxy": 202,
+      "prompt_token_proxy": 233,
+      "first_query_preparation_ms": 0.34454185515642166,
+      "warm_preparation_ms": [
+        0.34016603603959084,
+        0.34283287823200226,
+        0.33787498250603676
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "semantic_lease",
+      "split": "holdout",
+      "size": 50,
+      "expected": [
+        "Apartment Lease Renewal"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Conference Registration",
+        "Daily Inbox Summary",
+        "Dentist Appointment"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 901,
+      "roster_token_proxy": 202,
+      "prompt_token_proxy": 234,
+      "first_query_preparation_ms": 0.6167911924421787,
+      "warm_preparation_ms": [
+        0.34179072827100754,
+        0.3514997661113739,
+        0.3409166820347309
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "semantic_refund",
+      "split": "development",
+      "size": 50,
+      "expected": [
+        "Flight Refund"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Conference Registration",
+        "Daily Inbox Summary",
+        "Dentist Appointment"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 901,
+      "roster_token_proxy": 202,
+      "prompt_token_proxy": 235,
+      "first_query_preparation_ms": 0.3387080505490303,
+      "warm_preparation_ms": [
+        0.33516623079776764,
+        0.33841701224446297,
+        0.33558299764990807
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "old_worker",
+      "split": "holdout",
+      "size": 50,
+      "expected": [
+        "Last Year's Fellowship"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Quarterly Budget",
+        "Shipping Return",
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Conference Registration"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 884,
+      "roster_token_proxy": 202,
+      "prompt_token_proxy": 233,
+      "first_query_preparation_ms": 0.35787513479590416,
+      "warm_preparation_ms": [
+        0.3421250730752945,
+        0.3277081996202469,
+        0.3288751468062401
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "send_it",
+      "split": "development",
+      "size": 50,
+      "expected": [
+        "Email to Alice Chen"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Email to Alice Chen",
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Conference Registration",
+        "Daily Inbox Summary"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 921,
+      "roster_token_proxy": 210,
+      "prompt_token_proxy": 289,
+      "first_query_preparation_ms": 0.3665420226752758,
+      "warm_preparation_ms": [
+        0.35224994644522667,
+        0.34804176539182663,
+        0.3392910584807396
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "change_time",
+      "split": "holdout",
+      "size": 50,
+      "expected": [
+        "Dentist Appointment"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Dentist Appointment",
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Conference Registration",
+        "Daily Inbox Summary"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 901,
+      "roster_token_proxy": 202,
+      "prompt_token_proxy": 260,
+      "first_query_preparation_ms": 0.35462481901049614,
+      "warm_preparation_ms": [
+        0.7026670500636101,
+        0.33462513238191605,
+        0.32445788383483887
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "two_workers",
+      "split": "development",
+      "size": 50,
+      "expected": [
+        "Email to Alice Chen",
+        "Email to Bob Rivera"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Conference Registration",
+        "Daily Inbox Summary",
+        "Dentist Appointment"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 901,
+      "roster_token_proxy": 202,
+      "prompt_token_proxy": 237,
+      "first_query_preparation_ms": 0.3487919457256794,
+      "warm_preparation_ms": [
+        0.33183395862579346,
+        0.3337920643389225,
+        0.3269156441092491
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "two_topics",
+      "split": "holdout",
+      "size": 50,
+      "expected": [
+        "Passport Renewal",
+        "Flight Refund"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Flight Refund",
+        "Passport Renewal",
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Conference Registration"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.25,
+      "candidate_count": 8,
+      "roster_characters": 896,
+      "roster_token_proxy": 204,
+      "prompt_token_proxy": 235,
+      "first_query_preparation_ms": 0.34912489354610443,
+      "warm_preparation_ms": [
+        0.3331666812300682,
+        0.3325827419757843,
+        0.33083418384194374
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "specific_schedule",
+      "split": "development",
+      "size": 50,
+      "expected": [
+        "Weekly Inbox Summary",
+        "Daily Inbox Summary"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Weekly Inbox Summary",
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Conference Registration",
+        "Daily Inbox Summary"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.25,
+      "candidate_count": 8,
+      "roster_characters": 914,
+      "roster_token_proxy": 206,
+      "prompt_token_proxy": 239,
+      "first_query_preparation_ms": 0.33441605046391487,
+      "warm_preparation_ms": [
+        0.3342502750456333,
+        0.33679185435175896,
+        0.33350009471178055
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "new_task",
+      "split": "development",
+      "size": 50,
+      "expected": [],
+      "new_task": true,
+      "candidate_names": [
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Conference Registration",
+        "Daily Inbox Summary",
+        "Dentist Appointment"
+      ],
+      "recall": null,
+      "all_targets_present": null,
+      "candidate_precision": null,
+      "candidate_count": 8,
+      "roster_characters": 901,
+      "roster_token_proxy": 202,
+      "prompt_token_proxy": 234,
+      "first_query_preparation_ms": 0.3270828165113926,
+      "warm_preparation_ms": [
+        0.31783292070031166,
+        0.319416169077158,
+        0.3205002285540104
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "new_domain",
+      "split": "holdout",
+      "size": 50,
+      "expected": [],
+      "new_task": true,
+      "candidate_names": [
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Conference Registration",
+        "Daily Inbox Summary",
+        "Dentist Appointment"
+      ],
+      "recall": null,
+      "all_targets_present": null,
+      "candidate_precision": null,
+      "candidate_count": 8,
+      "roster_characters": 901,
+      "roster_token_proxy": 202,
+      "prompt_token_proxy": 234,
+      "first_query_preparation_ms": 0.6865421310067177,
+      "warm_preparation_ms": [
+        0.3221249207854271,
+        0.3164578229188919,
+        0.31583430245518684
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "background_result",
+      "split": "development",
+      "size": 50,
+      "expected": [
+        "General Magic Interview"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "General Magic Interview",
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Conference Registration",
+        "Daily Inbox Summary"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 930,
+      "roster_token_proxy": 211,
+      "prompt_token_proxy": 246,
+      "first_query_preparation_ms": 1.3903751969337463,
+      "warm_preparation_ms": [
+        0.40120817720890045,
+        0.3892919048666954,
+        0.3921673633158207
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "background_email",
+      "split": "holdout",
+      "size": 50,
+      "expected": [
+        "Email to Alice Chen"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Conference Registration",
+        "Daily Inbox Summary",
+        "Dentist Appointment"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 901,
+      "roster_token_proxy": 202,
+      "prompt_token_proxy": 236,
+      "first_query_preparation_ms": 0.3966670483350754,
+      "warm_preparation_ms": [
+        0.3937501460313797,
+        0.3892499953508377,
+        0.3915419802069664
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "topic_switch",
+      "split": "development",
+      "size": 50,
+      "expected": [
+        "Tokyo Travel Planning"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Quarterly Budget",
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Conference Registration",
+        "Daily Inbox Summary"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 892,
+      "roster_token_proxy": 202,
+      "prompt_token_proxy": 243,
+      "first_query_preparation_ms": 0.35091582685709,
+      "warm_preparation_ms": [
+        0.35116635262966156,
+        0.3404589369893074,
+        0.3344593569636345
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "explicit_worker",
+      "split": "holdout",
+      "size": 50,
+      "expected": [
+        "Conference Registration"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Conference Registration",
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Daily Inbox Summary",
+        "Dentist Appointment"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 901,
+      "roster_token_proxy": 202,
+      "prompt_token_proxy": 234,
+      "first_query_preparation_ms": 0.6645000539720058,
+      "warm_preparation_ms": [
+        0.33283326774835587,
+        0.3277077339589596,
+        0.33224979415535927
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "unrelated_recency",
+      "split": "holdout",
+      "size": 50,
+      "expected": [
+        "Email to Bob Rivera"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Tokyo Travel Planning",
+        "Flight Refund",
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Conference Registration"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 903,
+      "roster_token_proxy": 205,
+      "prompt_token_proxy": 236,
+      "first_query_preparation_ms": 0.3521661274135113,
+      "warm_preparation_ms": [
+        0.34295907244086266,
+        0.3375420346856117,
+        0.33800024539232254
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "exact_person",
+      "split": "development",
+      "size": 200,
+      "expected": [
+        "Email to Alice Chen"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 873,
+      "roster_token_proxy": 198,
+      "prompt_token_proxy": 227,
+      "first_query_preparation_ms": 1.7327917739748955,
+      "warm_preparation_ms": [
+        1.349582802504301,
+        1.0445420630276203,
+        0.9389170445501804
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "similar_person",
+      "split": "holdout",
+      "size": 200,
+      "expected": [
+        "Email to Alicia Chen"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 873,
+      "roster_token_proxy": 198,
+      "prompt_token_proxy": 228,
+      "first_query_preparation_ms": 0.9029167704284191,
+      "warm_preparation_ms": [
+        0.8932086639106274,
+        0.8833338506519794,
+        0.89283287525177
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "semantic_trip",
+      "split": "development",
+      "size": 200,
+      "expected": [
+        "Tokyo Travel Planning"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 873,
+      "roster_token_proxy": 198,
+      "prompt_token_proxy": 229,
+      "first_query_preparation_ms": 0.897957943379879,
+      "warm_preparation_ms": [
+        0.8749160915613174,
+        0.8874582126736641,
+        1.1733751744031906
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "semantic_lease",
+      "split": "holdout",
+      "size": 200,
+      "expected": [
+        "Apartment Lease Renewal"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 873,
+      "roster_token_proxy": 198,
+      "prompt_token_proxy": 230,
+      "first_query_preparation_ms": 0.8754576556384563,
+      "warm_preparation_ms": [
+        0.8622496388852596,
+        0.8532917127013206,
+        0.8707498200237751
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "semantic_refund",
+      "split": "development",
+      "size": 200,
+      "expected": [
+        "Flight Refund"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 873,
+      "roster_token_proxy": 198,
+      "prompt_token_proxy": 231,
+      "first_query_preparation_ms": 0.8694170974195004,
+      "warm_preparation_ms": [
+        0.9902920573949814,
+        1.011416781693697,
+        0.9546251967549324
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "old_worker",
+      "split": "holdout",
+      "size": 200,
+      "expected": [
+        "Last Year's Fellowship"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Quarterly Budget",
+        "Shipping Return",
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 866,
+      "roster_token_proxy": 199,
+      "prompt_token_proxy": 230,
+      "first_query_preparation_ms": 0.939750112593174,
+      "warm_preparation_ms": [
+        1.1785421520471573,
+        0.8898326195776463,
+        0.8845836855471134
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "send_it",
+      "split": "development",
+      "size": 200,
+      "expected": [
+        "Email to Alice Chen"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Email to Alice Chen",
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 896,
+      "roster_token_proxy": 205,
+      "prompt_token_proxy": 284,
+      "first_query_preparation_ms": 0.8912081830203533,
+      "warm_preparation_ms": [
+        0.8879578672349453,
+        0.8909166790544987,
+        0.8924580179154873
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "change_time",
+      "split": "holdout",
+      "size": 200,
+      "expected": [
+        "Dentist Appointment"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Dentist Appointment",
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 876,
+      "roster_token_proxy": 197,
+      "prompt_token_proxy": 255,
+      "first_query_preparation_ms": 0.8999588899314404,
+      "warm_preparation_ms": [
+        0.8966247551143169,
+        0.8897501975297928,
+        1.0960842482745647
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "two_workers",
+      "split": "development",
+      "size": 200,
+      "expected": [
+        "Email to Alice Chen",
+        "Email to Bob Rivera"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 873,
+      "roster_token_proxy": 198,
+      "prompt_token_proxy": 233,
+      "first_query_preparation_ms": 1.058707945048809,
+      "warm_preparation_ms": [
+        1.068584155291319,
+        0.9872079826891422,
+        0.9408327750861645
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "two_topics",
+      "split": "holdout",
+      "size": 200,
+      "expected": [
+        "Passport Renewal",
+        "Flight Refund"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Flight Refund",
+        "Passport Renewal",
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.25,
+      "candidate_count": 8,
+      "roster_characters": 878,
+      "roster_token_proxy": 201,
+      "prompt_token_proxy": 232,
+      "first_query_preparation_ms": 0.904332846403122,
+      "warm_preparation_ms": [
+        0.901833176612854,
+        0.8932920172810555,
+        0.9046248160302639
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "specific_schedule",
+      "split": "development",
+      "size": 200,
+      "expected": [
+        "Weekly Inbox Summary",
+        "Daily Inbox Summary"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Weekly Inbox Summary",
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041"
+      ],
+      "recall": 0.5,
+      "all_targets_present": false,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 889,
+      "roster_token_proxy": 201,
+      "prompt_token_proxy": 234,
+      "first_query_preparation_ms": 0.8991663344204426,
+      "warm_preparation_ms": [
+        1.1503752321004868,
+        0.8952077478170395,
+        0.883833970874548
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "new_task",
+      "split": "development",
+      "size": 200,
+      "expected": [],
+      "new_task": true,
+      "candidate_names": [
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048"
+      ],
+      "recall": null,
+      "all_targets_present": null,
+      "candidate_precision": null,
+      "candidate_count": 8,
+      "roster_characters": 873,
+      "roster_token_proxy": 198,
+      "prompt_token_proxy": 230,
+      "first_query_preparation_ms": 0.887750182300806,
+      "warm_preparation_ms": [
+        0.883917324244976,
+        0.889624934643507,
+        0.876209232956171
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "new_domain",
+      "split": "holdout",
+      "size": 200,
+      "expected": [],
+      "new_task": true,
+      "candidate_names": [
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048"
+      ],
+      "recall": null,
+      "all_targets_present": null,
+      "candidate_precision": null,
+      "candidate_count": 8,
+      "roster_characters": 873,
+      "roster_token_proxy": 198,
+      "prompt_token_proxy": 230,
+      "first_query_preparation_ms": 0.9175832383334637,
+      "warm_preparation_ms": [
+        0.8904999122023582,
+        0.8685002103447914,
+        1.0605831630527973
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "background_result",
+      "split": "development",
+      "size": 200,
+      "expected": [
+        "General Magic Interview"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "General Magic Interview",
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 905,
+      "roster_token_proxy": 206,
+      "prompt_token_proxy": 241,
+      "first_query_preparation_ms": 4.0725842118263245,
+      "warm_preparation_ms": [
+        1.1625001206994057,
+        1.0877922177314758,
+        1.0812077671289444
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "background_email",
+      "split": "holdout",
+      "size": 200,
+      "expected": [
+        "Email to Alice Chen"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 873,
+      "roster_token_proxy": 198,
+      "prompt_token_proxy": 232,
+      "first_query_preparation_ms": 1.0911249555647373,
+      "warm_preparation_ms": [
+        1.0788748040795326,
+        1.0748333297669888,
+        1.0796659626066685
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "topic_switch",
+      "split": "development",
+      "size": 200,
+      "expected": [
+        "Tokyo Travel Planning"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Quarterly Budget",
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 867,
+      "roster_token_proxy": 197,
+      "prompt_token_proxy": 238,
+      "first_query_preparation_ms": 0.9146248921751976,
+      "warm_preparation_ms": [
+        0.8897497318685055,
+        0.8653327822685242,
+        1.0875831358134747
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "explicit_worker",
+      "split": "holdout",
+      "size": 200,
+      "expected": [
+        "Conference Registration"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Conference Registration",
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 892,
+      "roster_token_proxy": 201,
+      "prompt_token_proxy": 233,
+      "first_query_preparation_ms": 0.8745002560317516,
+      "warm_preparation_ms": [
+        0.858707819133997,
+        0.8600000292062759,
+        0.8785412646830082
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "unrelated_recency",
+      "split": "holdout",
+      "size": 200,
+      "expected": [
+        "Email to Bob Rivera"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Tokyo Travel Planning",
+        "Flight Refund",
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 885,
+      "roster_token_proxy": 202,
+      "prompt_token_proxy": 233,
+      "first_query_preparation_ms": 0.9304997511208057,
+      "warm_preparation_ms": [
+        0.9339582175016403,
+        0.9142500348389149,
+        0.9151669219136238
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "exact_person",
+      "split": "development",
+      "size": 1000,
+      "expected": [
+        "Email to Alice Chen"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 874,
+      "roster_token_proxy": 198,
+      "prompt_token_proxy": 227,
+      "first_query_preparation_ms": 3.8753747940063477,
+      "warm_preparation_ms": [
+        3.809541929513216,
+        3.778957761824131,
+        3.780541941523552
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "similar_person",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Email to Alicia Chen"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 874,
+      "roster_token_proxy": 198,
+      "prompt_token_proxy": 228,
+      "first_query_preparation_ms": 3.916041925549507,
+      "warm_preparation_ms": [
+        3.867208957672119,
+        3.8091661408543587,
+        3.8314172998070717
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "semantic_trip",
+      "split": "development",
+      "size": 1000,
+      "expected": [
+        "Tokyo Travel Planning"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 874,
+      "roster_token_proxy": 198,
+      "prompt_token_proxy": 229,
+      "first_query_preparation_ms": 3.786624874919653,
+      "warm_preparation_ms": [
+        3.7863338366150856,
+        3.837957978248596,
+        3.759124781936407
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "semantic_lease",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Apartment Lease Renewal"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 874,
+      "roster_token_proxy": 198,
+      "prompt_token_proxy": 230,
+      "first_query_preparation_ms": 3.731749951839447,
+      "warm_preparation_ms": [
+        3.7511251866817474,
+        3.7446669302880764,
+        3.767832648009062
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "semantic_refund",
+      "split": "development",
+      "size": 1000,
+      "expected": [
+        "Flight Refund"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 874,
+      "roster_token_proxy": 198,
+      "prompt_token_proxy": 231,
+      "first_query_preparation_ms": 3.858374897390604,
+      "warm_preparation_ms": [
+        3.7577501498162746,
+        3.803790546953678,
+        3.815458156168461
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "old_worker",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Last Year's Fellowship"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Quarterly Budget",
+        "Shipping Return",
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 867,
+      "roster_token_proxy": 199,
+      "prompt_token_proxy": 230,
+      "first_query_preparation_ms": 4.093500319868326,
+      "warm_preparation_ms": [
+        4.461582750082016,
+        4.112250171601772,
+        3.896291833370924
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "send_it",
+      "split": "development",
+      "size": 1000,
+      "expected": [
+        "Email to Alice Chen"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Email to Alice Chen",
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 897,
+      "roster_token_proxy": 205,
+      "prompt_token_proxy": 284,
+      "first_query_preparation_ms": 4.022125154733658,
+      "warm_preparation_ms": [
+        3.927959129214287,
+        3.804583102464676,
+        3.7730829790234566
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "change_time",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Dentist Appointment"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Dentist Appointment",
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 877,
+      "roster_token_proxy": 197,
+      "prompt_token_proxy": 255,
+      "first_query_preparation_ms": 4.165582824498415,
+      "warm_preparation_ms": [
+        4.010667093098164,
+        3.8685831241309643,
+        3.9137080311775208
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "two_workers",
+      "split": "development",
+      "size": 1000,
+      "expected": [
+        "Email to Alice Chen",
+        "Email to Bob Rivera"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 874,
+      "roster_token_proxy": 198,
+      "prompt_token_proxy": 233,
+      "first_query_preparation_ms": 4.22104075551033,
+      "warm_preparation_ms": [
+        4.129209090024233,
+        4.198499955236912,
+        4.05083317309618
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "two_topics",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Passport Renewal",
+        "Flight Refund"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Flight Refund",
+        "Passport Renewal",
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.25,
+      "candidate_count": 8,
+      "roster_characters": 879,
+      "roster_token_proxy": 201,
+      "prompt_token_proxy": 232,
+      "first_query_preparation_ms": 3.812916111201048,
+      "warm_preparation_ms": [
+        3.8050832226872444,
+        3.8436250761151314,
+        3.8420408964157104
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "specific_schedule",
+      "split": "development",
+      "size": 1000,
+      "expected": [
+        "Weekly Inbox Summary",
+        "Daily Inbox Summary"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Weekly Inbox Summary",
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041"
+      ],
+      "recall": 0.5,
+      "all_targets_present": false,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 890,
+      "roster_token_proxy": 201,
+      "prompt_token_proxy": 234,
+      "first_query_preparation_ms": 3.9185001514852047,
+      "warm_preparation_ms": [
+        11.301540769636631,
+        3.9137080311775208,
+        3.82404075935483
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "new_task",
+      "split": "development",
+      "size": 1000,
+      "expected": [],
+      "new_task": true,
+      "candidate_names": [
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048"
+      ],
+      "recall": null,
+      "all_targets_present": null,
+      "candidate_precision": null,
+      "candidate_count": 8,
+      "roster_characters": 874,
+      "roster_token_proxy": 198,
+      "prompt_token_proxy": 230,
+      "first_query_preparation_ms": 3.8796248845756054,
+      "warm_preparation_ms": [
+        3.8187499158084393,
+        3.8637500256299973,
+        3.8152909837663174
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "new_domain",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [],
+      "new_task": true,
+      "candidate_names": [
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048"
+      ],
+      "recall": null,
+      "all_targets_present": null,
+      "candidate_precision": null,
+      "candidate_count": 8,
+      "roster_characters": 874,
+      "roster_token_proxy": 198,
+      "prompt_token_proxy": 230,
+      "first_query_preparation_ms": 3.836125135421753,
+      "warm_preparation_ms": [
+        3.7850001826882362,
+        3.798082936555147,
+        3.7915832363069057
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "background_result",
+      "split": "development",
+      "size": 1000,
+      "expected": [
+        "General Magic Interview"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "General Magic Interview",
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 906,
+      "roster_token_proxy": 206,
+      "prompt_token_proxy": 241,
+      "first_query_preparation_ms": 22.159124724566936,
+      "warm_preparation_ms": [
+        24.76595900952816,
+        24.741000030189753,
+        24.44787509739399
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "background_email",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Email to Alice Chen"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 874,
+      "roster_token_proxy": 198,
+      "prompt_token_proxy": 232,
+      "first_query_preparation_ms": 24.446458090096712,
+      "warm_preparation_ms": [
+        24.451833218336105,
+        24.221207946538925,
+        24.252625182271004
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "topic_switch",
+      "split": "development",
+      "size": 1000,
+      "expected": [
+        "Tokyo Travel Planning"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Quarterly Budget",
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 868,
+      "roster_token_proxy": 197,
+      "prompt_token_proxy": 238,
+      "first_query_preparation_ms": 4.113166127353907,
+      "warm_preparation_ms": [
+        4.0314579382538795,
+        3.979040775448084,
+        4.008166026324034
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "explicit_worker",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Conference Registration"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Conference Registration",
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 893,
+      "roster_token_proxy": 201,
+      "prompt_token_proxy": 233,
+      "first_query_preparation_ms": 4.041292238980532,
+      "warm_preparation_ms": [
+        4.033458884805441,
+        3.973832819610834,
+        3.8336673751473427
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "unrelated_recency",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Email to Bob Rivera"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Tokyo Travel Planning",
+        "Flight Refund",
+        "Apartment Lease Renewal",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 886,
+      "roster_token_proxy": 202,
+      "prompt_token_proxy": 233,
+      "first_query_preparation_ms": 4.0887086652219296,
+      "warm_preparation_ms": [
+        4.72116656601429,
+        4.128749947994947,
+        4.108000081032515
+      ],
+      "semantic_available": false
+    }
+  ]
+}

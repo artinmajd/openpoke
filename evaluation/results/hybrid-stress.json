@@ -1,0 +1,1172 @@
+{
+  "schema_version": 1,
+  "application_commit": "1dc05aee1a0cd199b2485e69894bf705a2bd8a70",
+  "application_dirty": true,
+  "repo": "/Users/artinmajd/CodingProjects/openpoke",
+  "evaluator_sha256": "361cd1d714a4989c49b80125fae5cd3adea13b74152cadb069fd43b028578c81",
+  "fixture_sha256": "9a5f8ca21f12f11122b5f56ca1dcff20776587a64bc4efe76f6560c1a693665f",
+  "python": "3.12.8",
+  "platform": "macOS-26.3.1-arm64-arm-64bit",
+  "model": "anthropic/claude-sonnet-4.6",
+  "retrieval_mode": "hybrid",
+  "token_measurement": "regex word/punctuation proxy; not provider billing tokens",
+  "live": false,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+  "application_source_sha256": "0908421bca942e141718b19b5e1e082179c01a19801a58edbe0f003dd56c2f5c",
+  "setup": [
+    {
+      "size": 50,
+      "cold_setup_ms": 2385.3843337856233
+    },
+    {
+      "size": 200,
+      "cold_setup_ms": 198.705084156245
+    },
+    {
+      "size": 1000,
+      "cold_setup_ms": 862.9892920143902
+    }
+  ],
+  "summary": [
+    {
+      "size": 50,
+      "cases": 11,
+      "mean_target_recall": 1.0,
+      "all_target_coverage": 1,
+      "mean_candidate_precision": 0.125,
+      "mean_candidates": 8,
+      "mean_roster_token_proxy": 202.8181818181818,
+      "mean_prompt_token_proxy": 235.54545454545453,
+      "first_query_p50_ms": 6.964667234569788,
+      "warm_p50_ms": 0.5845408886671066,
+      "warm_p95_ms": 0.8097495883703232,
+      "live_route_accuracy": null,
+      "live_unnecessary_creation_rate": null,
+      "live_input_tokens": null,
+      "live_provider_cost_usd": null,
+      "live_errors": null
+    },
+    {
+      "size": 200,
+      "cases": 11,
+      "mean_target_recall": 1.0,
+      "all_target_coverage": 1,
+      "mean_candidate_precision": 0.125,
+      "mean_candidates": 8,
+      "mean_roster_token_proxy": 201.54545454545453,
+      "mean_prompt_token_proxy": 234.27272727272728,
+      "first_query_p50_ms": 8.213584311306477,
+      "warm_p50_ms": 1.6577919013798237,
+      "warm_p95_ms": 2.1210000850260258,
+      "live_route_accuracy": null,
+      "live_unnecessary_creation_rate": null,
+      "live_input_tokens": null,
+      "live_provider_cost_usd": null,
+      "live_errors": null
+    },
+    {
+      "size": 1000,
+      "cases": 11,
+      "mean_target_recall": 1.0,
+      "all_target_coverage": 1,
+      "mean_candidate_precision": 0.125,
+      "mean_candidates": 8,
+      "mean_roster_token_proxy": 200.54545454545453,
+      "mean_prompt_token_proxy": 233.27272727272728,
+      "first_query_p50_ms": 13.48633412271738,
+      "warm_p50_ms": 6.9358330219984055,
+      "warm_p95_ms": 9.263707790523767,
+      "live_route_accuracy": null,
+      "live_unnecessary_creation_rate": null,
+      "live_input_tokens": null,
+      "live_provider_cost_usd": null,
+      "live_errors": null
+    }
+  ],
+  "cases": [
+    {
+      "case": "stress_tenancy",
+      "split": "holdout",
+      "size": 50,
+      "expected": [
+        "Case Cedar"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Case Cedar",
+        "Case Fir",
+        "Case Spruce",
+        "Case Pine",
+        "Expense Report 0011",
+        "Expense Report 0018",
+        "Hotel Receipt 0012",
+        "Expense Report 0004"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 817,
+      "roster_token_proxy": 205,
+      "prompt_token_proxy": 242,
+      "first_query_preparation_ms": 7.418500259518623,
+      "warm_preparation_ms": [
+        0.6936658173799515,
+        0.5586249753832817,
+        0.7254169322550297
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "stress_airline",
+      "split": "holdout",
+      "size": 50,
+      "expected": [
+        "Case Pine"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Case Pine",
+        "Case Fir",
+        "Case Beech",
+        "Case Plum",
+        "Hotel Receipt 0005",
+        "Hotel Receipt 0026",
+        "Case Maple",
+        "Hotel Receipt 0033"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 821,
+      "roster_token_proxy": 205,
+      "prompt_token_proxy": 237,
+      "first_query_preparation_ms": 6.599042098969221,
+      "warm_preparation_ms": [
+        0.9652501903474331,
+        0.6159576587378979,
+        0.5747498944401741
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "stress_dentist",
+      "split": "holdout",
+      "size": 50,
+      "expected": [
+        "Case Birch"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Case Birch",
+        "Case Cherry",
+        "Case Cedar",
+        "Team Meeting 0029",
+        "Case Palm",
+        "Hotel Receipt 0026",
+        "Hotel Receipt 0019",
+        "Case Fir"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 813,
+      "roster_token_proxy": 201,
+      "prompt_token_proxy": 235,
+      "first_query_preparation_ms": 7.763999979943037,
+      "warm_preparation_ms": [
+        0.8097495883703232,
+        0.5845408886671066,
+        0.5468330346047878
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "stress_passport",
+      "split": "holdout",
+      "size": 50,
+      "expected": [
+        "Case Maple"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Case Maple",
+        "Case Palm",
+        "Package Delivery 0016",
+        "Package Delivery 0023",
+        "Hotel Receipt 0019",
+        "Hotel Receipt 0012",
+        "Hotel Receipt 0026",
+        "Hotel Receipt 0005"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 799,
+      "roster_token_proxy": 200,
+      "prompt_token_proxy": 237,
+      "first_query_preparation_ms": 8.743292186409235,
+      "warm_preparation_ms": [
+        0.7517500780522823,
+        0.5739578045904636,
+        0.551875215023756
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "stress_warranty",
+      "split": "holdout",
+      "size": 50,
+      "expected": [
+        "Case Oak"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Case Oak",
+        "Case Birch",
+        "Case Beech",
+        "Vendor Invoice 0014",
+        "Vendor Invoice 0007",
+        "Vendor Invoice 0000",
+        "Vendor Invoice 0021",
+        "Expense Report 0018"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 786,
+      "roster_token_proxy": 196,
+      "prompt_token_proxy": 233,
+      "first_query_preparation_ms": 10.285291355103254,
+      "warm_preparation_ms": [
+        0.7865419611334801,
+        0.5915421061217785,
+        0.5310419946908951
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "stress_person_and_meal",
+      "split": "holdout",
+      "size": 50,
+      "expected": [
+        "Case Ash"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Case Ash",
+        "Case Elm",
+        "Case Willow",
+        "Case Pear",
+        "Case Palm",
+        "Case Fir",
+        "Case Peach",
+        "Case Cherry"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 830,
+      "roster_token_proxy": 211,
+      "prompt_token_proxy": 242,
+      "first_query_preparation_ms": 7.305999752134085,
+      "warm_preparation_ms": [
+        0.7164999842643738,
+        0.5594165995717049,
+        0.5529168993234634
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "stress_similar_person",
+      "split": "holdout",
+      "size": 50,
+      "expected": [
+        "Case Willow"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Case Willow",
+        "Case Ash",
+        "Case Elm",
+        "Case Cherry",
+        "Case Peach",
+        "Case Palm",
+        "Case Birch",
+        "Newsletter Review 0003"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 820,
+      "roster_token_proxy": 205,
+      "prompt_token_proxy": 236,
+      "first_query_preparation_ms": 6.964667234569788,
+      "warm_preparation_ms": [
+        0.7267501205205917,
+        0.5561672151088715,
+        0.5310000851750374
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "stress_insurance",
+      "split": "holdout",
+      "size": 50,
+      "expected": [
+        "Case Spruce"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Case Spruce",
+        "Case Cedar",
+        "Case Pine",
+        "Package Delivery 0009",
+        "Case Fir",
+        "Package Delivery 0023",
+        "Newsletter Review 0024",
+        "Newsletter Review 0003"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 839,
+      "roster_token_proxy": 205,
+      "prompt_token_proxy": 239,
+      "first_query_preparation_ms": 6.194583140313625,
+      "warm_preparation_ms": [
+        0.8834591135382652,
+        0.6464580073952675,
+        0.5962918512523174
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "stress_return",
+      "split": "holdout",
+      "size": 50,
+      "expected": [
+        "Case Beech"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Case Oak",
+        "Case Beech",
+        "Package Delivery 0016",
+        "Case Pine",
+        "Case Fir",
+        "Package Delivery 0023",
+        "Package Delivery 0030",
+        "Case Plum"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 842,
+      "roster_token_proxy": 205,
+      "prompt_token_proxy": 238,
+      "first_query_preparation_ms": 6.466874852776527,
+      "warm_preparation_ms": [
+        0.673624686896801,
+        0.5269171670079231,
+        0.5119172856211662
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "stress_recent_only",
+      "split": "holdout",
+      "size": 50,
+      "expected": [
+        "Case Pear"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Case Pear",
+        "Case Peach",
+        "Package Delivery 0023",
+        "Package Delivery 0016",
+        "Newsletter Review 0010",
+        "Package Delivery 0009",
+        "Newsletter Review 0017",
+        "Package Delivery 0030"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 797,
+      "roster_token_proxy": 200,
+      "prompt_token_proxy": 225,
+      "first_query_preparation_ms": 5.472333170473576,
+      "warm_preparation_ms": [
+        0.6457502022385597,
+        0.5236249417066574,
+        0.5291253328323364
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "stress_new",
+      "split": "holdout",
+      "size": 50,
+      "expected": [],
+      "new_task": true,
+      "candidate_names": [
+        "Case Pear",
+        "Package Delivery 0002",
+        "Package Delivery 0030",
+        "Package Delivery 0009",
+        "Team Meeting 0008",
+        "Newsletter Review 0003",
+        "Team Meeting 0001",
+        "Newsletter Review 0031"
+      ],
+      "recall": null,
+      "all_targets_present": null,
+      "candidate_precision": null,
+      "candidate_count": 8,
+      "roster_characters": 789,
+      "roster_token_proxy": 198,
+      "prompt_token_proxy": 227,
+      "first_query_preparation_ms": 6.741916760802269,
+      "warm_preparation_ms": [
+        0.629291869699955,
+        0.508167315274477,
+        0.49400003626942635
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "stress_tenancy",
+      "split": "holdout",
+      "size": 200,
+      "expected": [
+        "Case Cedar"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Case Cedar",
+        "Case Fir",
+        "Case Spruce",
+        "Case Pine",
+        "Expense Report 0011",
+        "Expense Report 0018",
+        "Hotel Receipt 0082",
+        "Hotel Receipt 0012"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 816,
+      "roster_token_proxy": 205,
+      "prompt_token_proxy": 242,
+      "first_query_preparation_ms": 7.707166951149702,
+      "warm_preparation_ms": [
+        1.942625269293785,
+        1.7778328619897366,
+        1.5034996904432774
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "stress_airline",
+      "split": "holdout",
+      "size": 200,
+      "expected": [
+        "Case Pine"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Case Pine",
+        "Case Fir",
+        "Case Beech",
+        "Case Plum",
+        "Hotel Receipt 0005",
+        "Hotel Receipt 0026",
+        "Case Maple",
+        "Hotel Receipt 0047"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 822,
+      "roster_token_proxy": 205,
+      "prompt_token_proxy": 237,
+      "first_query_preparation_ms": 7.75916688144207,
+      "warm_preparation_ms": [
+        1.61304185166955,
+        1.9491249695420265,
+        2.1210000850260258
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "stress_dentist",
+      "split": "holdout",
+      "size": 200,
+      "expected": [
+        "Case Birch"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Case Birch",
+        "Case Cherry",
+        "Case Cedar",
+        "Hotel Receipt 0180",
+        "Team Meeting 0050",
+        "Hotel Receipt 0110",
+        "Team Meeting 0141",
+        "Hotel Receipt 0166"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 767,
+      "roster_token_proxy": 195,
+      "prompt_token_proxy": 229,
+      "first_query_preparation_ms": 8.213584311306477,
+      "warm_preparation_ms": [
+        1.8000002019107342,
+        1.57616613432765,
+        2.222750335931778
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "stress_passport",
+      "split": "holdout",
+      "size": 200,
+      "expected": [
+        "Case Maple"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Case Maple",
+        "Hotel Receipt 0152",
+        "Case Palm",
+        "Hotel Receipt 0180",
+        "Hotel Receipt 0138",
+        "Package Delivery 0016",
+        "Package Delivery 0156",
+        "Package Delivery 0023"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 806,
+      "roster_token_proxy": 200,
+      "prompt_token_proxy": 237,
+      "first_query_preparation_ms": 9.031957946717739,
+      "warm_preparation_ms": [
+        1.7718328163027763,
+        1.5315418131649494,
+        1.504708081483841
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "stress_warranty",
+      "split": "holdout",
+      "size": 200,
+      "expected": [
+        "Case Oak"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Case Oak",
+        "Case Birch",
+        "Case Beech",
+        "Vendor Invoice 0049",
+        "Vendor Invoice 0105",
+        "Vendor Invoice 0014",
+        "Expense Report 0165",
+        "Vendor Invoice 0175"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 787,
+      "roster_token_proxy": 196,
+      "prompt_token_proxy": 233,
+      "first_query_preparation_ms": 12.21712538972497,
+      "warm_preparation_ms": [
+        1.6917497850954533,
+        1.492875162512064,
+        1.7615421675145626
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "stress_person_and_meal",
+      "split": "holdout",
+      "size": 200,
+      "expected": [
+        "Case Ash"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Case Ash",
+        "Case Elm",
+        "Case Willow",
+        "Case Pear",
+        "Case Palm",
+        "Team Meeting 0050",
+        "Case Fir",
+        "Case Peach"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 827,
+      "roster_token_proxy": 212,
+      "prompt_token_proxy": 243,
+      "first_query_preparation_ms": 13.122791890054941,
+      "warm_preparation_ms": [
+        1.8625827506184578,
+        1.5994170680642128,
+        1.5295417979359627
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "stress_similar_person",
+      "split": "holdout",
+      "size": 200,
+      "expected": [
+        "Case Willow"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Case Willow",
+        "Case Ash",
+        "Case Elm",
+        "Case Cherry",
+        "Case Peach",
+        "Newsletter Review 0087",
+        "Newsletter Review 0178",
+        "Newsletter Review 0052"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 802,
+      "roster_token_proxy": 202,
+      "prompt_token_proxy": 233,
+      "first_query_preparation_ms": 10.508374776691198,
+      "warm_preparation_ms": [
+        1.6736672259867191,
+        1.5115831047296524,
+        1.4040418900549412
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "stress_insurance",
+      "split": "holdout",
+      "size": 200,
+      "expected": [
+        "Case Spruce"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Case Spruce",
+        "Case Cedar",
+        "Case Pine",
+        "Package Delivery 0065",
+        "Package Delivery 0079",
+        "Package Delivery 0009",
+        "Newsletter Review 0080",
+        "Newsletter Review 0052"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 828,
+      "roster_token_proxy": 203,
+      "prompt_token_proxy": 237,
+      "first_query_preparation_ms": 8.059457875788212,
+      "warm_preparation_ms": [
+        1.6789590008556843,
+        1.4850832521915436,
+        1.4454582706093788
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "stress_return",
+      "split": "holdout",
+      "size": 200,
+      "expected": [
+        "Case Beech"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Case Oak",
+        "Case Beech",
+        "Package Delivery 0016",
+        "Package Delivery 0163",
+        "Case Pine",
+        "Package Delivery 0093",
+        "Case Fir",
+        "Package Delivery 0135"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 825,
+      "roster_token_proxy": 201,
+      "prompt_token_proxy": 234,
+      "first_query_preparation_ms": 7.757999934256077,
+      "warm_preparation_ms": [
+        1.7000418156385422,
+        1.6577919013798237,
+        1.498292200267315
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "stress_recent_only",
+      "split": "holdout",
+      "size": 200,
+      "expected": [
+        "Case Pear"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Case Pear",
+        "Case Peach",
+        "Package Delivery 0156",
+        "Package Delivery 0023",
+        "Package Delivery 0163",
+        "Package Delivery 0058",
+        "Package Delivery 0149",
+        "Package Delivery 0170"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 794,
+      "roster_token_proxy": 200,
+      "prompt_token_proxy": 225,
+      "first_query_preparation_ms": 7.235500030219555,
+      "warm_preparation_ms": [
+        1.873707864433527,
+        2.2131670266389847,
+        1.8383339047431946
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "stress_new",
+      "split": "holdout",
+      "size": 200,
+      "expected": [],
+      "new_task": true,
+      "candidate_names": [
+        "Case Pear",
+        "Package Delivery 0002",
+        "Package Delivery 0030",
+        "Newsletter Review 0052",
+        "Package Delivery 0009",
+        "Package Delivery 0051",
+        "Team Meeting 0008",
+        "Newsletter Review 0101"
+      ],
+      "recall": null,
+      "all_targets_present": null,
+      "candidate_precision": null,
+      "candidate_count": 8,
+      "roster_characters": 798,
+      "roster_token_proxy": 198,
+      "prompt_token_proxy": 227,
+      "first_query_preparation_ms": 8.296167012304068,
+      "warm_preparation_ms": [
+        1.62070756778121,
+        1.440832857042551,
+        1.4085830189287663
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "stress_tenancy",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Cedar"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Case Cedar",
+        "Case Fir",
+        "Case Spruce",
+        "Case Pine",
+        "Expense Report 0011",
+        "Expense Report 0018",
+        "Hotel Receipt 0082",
+        "Hotel Receipt 0425"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 817,
+      "roster_token_proxy": 205,
+      "prompt_token_proxy": 242,
+      "first_query_preparation_ms": 13.65387486293912,
+      "warm_preparation_ms": [
+        7.100624963641167,
+        9.263707790523767,
+        7.039208896458149
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "stress_airline",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Pine"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Case Pine",
+        "Case Fir",
+        "Case Beech",
+        "Case Plum",
+        "Hotel Receipt 0642",
+        "Hotel Receipt 0929",
+        "Hotel Receipt 0621",
+        "Hotel Receipt 0537"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 814,
+      "roster_token_proxy": 204,
+      "prompt_token_proxy": 236,
+      "first_query_preparation_ms": 12.963042128831148,
+      "warm_preparation_ms": [
+        6.953125353902578,
+        6.788792088627815,
+        6.8047079257667065
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "stress_dentist",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Birch"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Case Birch",
+        "Case Cherry",
+        "Case Cedar",
+        "Hotel Receipt 0180",
+        "Team Meeting 0050",
+        "Hotel Receipt 0614",
+        "Hotel Receipt 0621",
+        "Hotel Receipt 0649"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 770,
+      "roster_token_proxy": 195,
+      "prompt_token_proxy": 229,
+      "first_query_preparation_ms": 14.17929120361805,
+      "warm_preparation_ms": [
+        10.052333120256662,
+        7.124499883502722,
+        7.496875245124102
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "stress_passport",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Maple"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Case Maple",
+        "Package Delivery 0380",
+        "Hotel Receipt 0509",
+        "Hotel Receipt 0320",
+        "Hotel Receipt 0502",
+        "Hotel Receipt 0719",
+        "Package Delivery 0352",
+        "Hotel Receipt 0670"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 774,
+      "roster_token_proxy": 196,
+      "prompt_token_proxy": 233,
+      "first_query_preparation_ms": 16.146583948284388,
+      "warm_preparation_ms": [
+        6.766541860997677,
+        7.0554157719016075,
+        6.9246250204741955
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "stress_warranty",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Oak"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Case Oak",
+        "Case Birch",
+        "Case Beech",
+        "Expense Report 0529",
+        "Vendor Invoice 0749",
+        "Vendor Invoice 0049",
+        "Vendor Invoice 0280",
+        "Vendor Invoice 0329"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 788,
+      "roster_token_proxy": 196,
+      "prompt_token_proxy": 233,
+      "first_query_preparation_ms": 15.162957832217216,
+      "warm_preparation_ms": [
+        7.457458879798651,
+        7.1660843677818775,
+        7.118332665413618
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "stress_person_and_meal",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Ash"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Case Ash",
+        "Case Elm",
+        "Case Willow",
+        "Case Pear",
+        "Case Palm",
+        "Team Meeting 0750",
+        "Team Meeting 0050",
+        "Case Fir"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 828,
+      "roster_token_proxy": 210,
+      "prompt_token_proxy": 241,
+      "first_query_preparation_ms": 14.715082943439484,
+      "warm_preparation_ms": [
+        6.9358330219984055,
+        6.605249829590321,
+        6.352333351969719
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "stress_similar_person",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Willow"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Case Willow",
+        "Case Ash",
+        "Case Elm",
+        "Case Cherry",
+        "Case Peach",
+        "Newsletter Review 0500",
+        "Newsletter Review 0850",
+        "Newsletter Review 0507"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 803,
+      "roster_token_proxy": 202,
+      "prompt_token_proxy": 233,
+      "first_query_preparation_ms": 12.828791979700327,
+      "warm_preparation_ms": [
+        7.859958801418543,
+        7.4774171225726604,
+        11.456832755357027
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "stress_insurance",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Spruce"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Case Spruce",
+        "Case Cedar",
+        "Case Pine",
+        "Package Delivery 0975",
+        "Package Delivery 0646",
+        "Package Delivery 0716",
+        "Package Delivery 0506",
+        "Package Delivery 0485"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 825,
+      "roster_token_proxy": 203,
+      "prompt_token_proxy": 237,
+      "first_query_preparation_ms": 13.48633412271738,
+      "warm_preparation_ms": [
+        6.716874893754721,
+        6.564749870449305,
+        6.705958861857653
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "stress_return",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Beech"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Case Oak",
+        "Case Beech",
+        "Package Delivery 0380",
+        "Package Delivery 0016",
+        "Package Delivery 0338",
+        "Package Delivery 0163",
+        "Package Delivery 0303",
+        "Package Delivery 0387"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 806,
+      "roster_token_proxy": 197,
+      "prompt_token_proxy": 230,
+      "first_query_preparation_ms": 13.141417410224676,
+      "warm_preparation_ms": [
+        7.476917002350092,
+        6.816249806433916,
+        7.284749764949083
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "stress_recent_only",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Pear"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Case Pear",
+        "Case Peach",
+        "Package Delivery 0156",
+        "Package Delivery 0506",
+        "Package Delivery 0723",
+        "Newsletter Review 0500",
+        "Package Delivery 0023",
+        "Package Delivery 0380"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 797,
+      "roster_token_proxy": 200,
+      "prompt_token_proxy": 225,
+      "first_query_preparation_ms": 12.42170762270689,
+      "warm_preparation_ms": [
+        6.540749687701464,
+        6.364000029861927,
+        6.35241623967886
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "stress_new",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [],
+      "new_task": true,
+      "candidate_names": [
+        "Case Pear",
+        "Package Delivery 0800",
+        "Application Followup 0825",
+        "Package Delivery 0751",
+        "Package Delivery 0730",
+        "Newsletter Review 0801",
+        "Package Delivery 0828",
+        "Package Delivery 0002"
+      ],
+      "recall": null,
+      "all_targets_present": null,
+      "candidate_precision": null,
+      "candidate_count": 8,
+      "roster_characters": 813,
+      "roster_token_proxy": 198,
+      "prompt_token_proxy": 227,
+      "first_query_preparation_ms": 12.792709283530712,
+      "warm_preparation_ms": [
+        6.53291679918766,
+        6.457041949033737,
+        6.449458189308643
+      ],
+      "semantic_available": true
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+test_new_task_cannot_reuse_unrelated_existing_worker (test_evaluation_scoring.ScoringTests.test_new_task_cannot_reuse_unrelated_existing_worker) ... ok
+test_notification_is_not_required_to_delegate (test_evaluation_scoring.ScoringTests.test_notification_is_not_required_to_delegate) ... ok
+test_provider_failure_never_counts_as_correct (test_evaluation_scoring.ScoringTests.test_provider_failure_never_counts_as_correct) ... ok
+test_dispatch_preserves_existing_name_and_records_recency (test_routing_integration.RoutingIntegrationTests.test_dispatch_preserves_existing_name_and_records_recency) ... 2026-12-12 22:43:18 - openpoke.server - INFO - Reused agent: Email to Alice
+2026-12-12 22:43:18 - openpoke.server - INFO - Agent 'Email to Alice' completed: SUCCESS
+ok
+test_user_and_background_runtime_use_new_context_builder (test_routing_integration.RoutingIntegrationTests.test_user_and_background_runtime_use_new_context_builder) ... 2026-12-12 22:43:18 - openpoke.server - INFO - Processing user message through interaction agent
+2026-12-12 22:43:18 - openpoke.server - INFO - Processing execution agent results
+ok
+test_cache_and_invalidation (test_worker_retrieval.RetrievalTests.test_cache_and_invalidation) ... ok
+test_concurrent_dispatch_and_selection (test_worker_retrieval.RetrievalTests.test_concurrent_dispatch_and_selection) ... ok
+test_discovery_tool_can_retrieve_nonrecent_worker_without_dispatch (test_worker_retrieval.RetrievalTests.test_discovery_tool_can_retrieve_nonrecent_worker_without_dispatch) ... ok
+test_empty_roster_and_clear (test_worker_retrieval.RetrievalTests.test_empty_roster_and_clear) ... ok
+test_exact_name_and_source_protected (test_worker_retrieval.RetrievalTests.test_exact_name_and_source_protected) ... ok
+test_legacy_migration_only_once_and_deleted_workers_removed (test_worker_retrieval.RetrievalTests.test_legacy_migration_only_once_and_deleted_workers_removed) ... ok
+test_model_change_invalidates_vectors (test_worker_retrieval.RetrievalTests.test_model_change_invalidates_vectors) ... ok
+test_offline_fallback_is_bounded_and_observable (test_worker_retrieval.RetrievalTests.test_offline_fallback_is_bounded_and_observable) ... 2026-12-12 22:43:18 - server.services.execution.retrieval - WARNING - Worker embeddings unavailable; using keyword/context retrieval (RuntimeError)
+2026-12-12 22:43:18 - server.services.execution.retrieval - WARNING - Worker embeddings unavailable; using keyword/context retrieval (RuntimeError)
+ok
+test_prompt_escaping_and_character_budget (test_worker_retrieval.RetrievalTests.test_prompt_escaping_and_character_budget) ... ok
+test_real_prompt_builder_is_bounded_on_both_turn_types (test_worker_retrieval.RetrievalTests.test_real_prompt_builder_is_bounded_on_both_turn_types) ... ok
+test_recent_followup_and_restart (test_worker_retrieval.RetrievalTests.test_recent_followup_and_restart) ... ok
+test_semantic_paraphrase (test_worker_retrieval.RetrievalTests.test_semantic_paraphrase) ... ok
+test_two_targets (test_worker_retrieval.RetrievalTests.test_two_targets) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.044s
+
+OK

@@ -1,0 +1,942 @@
+{
+  "schema_version": 1,
+  "application_commit": "1dc05aee1a0cd199b2485e69894bf705a2bd8a70",
+  "application_dirty": true,
+  "repo": "/Users/artinmajd/CodingProjects/openpoke",
+  "evaluator_sha256": "361cd1d714a4989c49b80125fae5cd3adea13b74152cadb069fd43b028578c81",
+  "fixture_sha256": "49f5524d9e865051be85fe2674b31ec1d7a9d63afda751a4e4229f15fd99881e",
+  "python": "3.12.8",
+  "platform": "macOS-26.3.1-arm64-arm-64bit",
+  "model": "anthropic/claude-sonnet-4.6",
+  "retrieval_mode": "hybrid",
+  "token_measurement": "regex word/punctuation proxy; not provider billing tokens",
+  "live": true,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+  "application_source_sha256": "0908421bca942e141718b19b5e1e082179c01a19801a58edbe0f003dd56c2f5c",
+  "setup": [
+    {
+      "size": 1000,
+      "cold_setup_ms": 3362.6061249524355
+    }
+  ],
+  "summary": [
+    {
+      "size": 1000,
+      "cases": 18,
+      "mean_target_recall": 1.0,
+      "all_target_coverage": 1,
+      "mean_candidate_precision": 0.1484375,
+      "mean_candidates": 8,
+      "mean_roster_token_proxy": 204.77777777777777,
+      "mean_prompt_token_proxy": 241.38888888888889,
+      "first_query_p50_ms": 29.68227118253708,
+      "warm_p50_ms": 9.177083382382989,
+      "warm_p95_ms": 29.71112495288253,
+      "live_route_accuracy": 0.6666666666666666,
+      "live_unnecessary_creation_rate": 0,
+      "live_input_tokens": 80184,
+      "live_provider_cost_usd": null,
+      "live_errors": 3
+    }
+  ],
+  "cases": [
+    {
+      "case": "exact_person",
+      "split": "development",
+      "size": 1000,
+      "expected": [
+        "Email to Alice Chen"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Email to Alice Chen",
+        "Email to Alicia Chen",
+        "Newsletter Review 0500",
+        "Team Meeting 0708",
+        "Daily Inbox Summary",
+        "Newsletter Review 0752",
+        "Team Meeting 0778",
+        "Weekly Inbox Summary"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 876,
+      "roster_token_proxy": 212,
+      "prompt_token_proxy": 241,
+      "first_query_preparation_ms": 15.574959106743336,
+      "warm_preparation_ms": [
+        7.7213747426867485,
+        7.415750063955784,
+        7.579874712973833
+      ],
+      "semantic_available": true,
+      "live": [
+        {
+          "selected": [
+            "Email to Alice Chen"
+          ],
+          "search_calls": 0,
+          "requests": 1,
+          "input_tokens": 3980,
+          "output_tokens": 96,
+          "provider_cost_usd": 0.01338,
+          "latency_ms": 1801.1354580521584,
+          "errors": [],
+          "correct_route": true,
+          "unnecessary_creation": false,
+          "target_recall": 1.0
+        }
+      ]
+    },
+    {
+      "case": "similar_person",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Email to Alicia Chen"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Email to Alicia Chen",
+        "Email to Alice Chen",
+        "Vendor Invoice 0056",
+        "Vendor Invoice 0385",
+        "Vendor Invoice 0168",
+        "Vendor Invoice 0357",
+        "Vendor Invoice 0189",
+        "Vendor Invoice 0378"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 825,
+      "roster_token_proxy": 207,
+      "prompt_token_proxy": 237,
+      "first_query_preparation_ms": 22.656042128801346,
+      "warm_preparation_ms": [
+        7.6037500984966755,
+        6.455416791141033,
+        6.483874749392271
+      ],
+      "semantic_available": true,
+      "live": [
+        {
+          "selected": [
+            "Email to Alicia Chen"
+          ],
+          "search_calls": 0,
+          "requests": 2,
+          "input_tokens": 8063,
+          "output_tokens": 174,
+          "provider_cost_usd": 0.026799,
+          "latency_ms": 3760.4274158366024,
+          "errors": [],
+          "correct_route": true,
+          "unnecessary_creation": false,
+          "target_recall": 1.0
+        }
+      ]
+    },
+    {
+      "case": "semantic_trip",
+      "split": "development",
+      "size": 1000,
+      "expected": [
+        "Tokyo Travel Planning"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Tokyo Travel Planning",
+        "Conference Registration",
+        "Hotel Receipt 0677",
+        "Hotel Receipt 0628",
+        "Hotel Receipt 0747",
+        "Hotel Receipt 0607",
+        "Hotel Receipt 0376",
+        "Hotel Receipt 0173"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 808,
+      "roster_token_proxy": 200,
+      "prompt_token_proxy": 231,
+      "first_query_preparation_ms": 30.759249813854694,
+      "warm_preparation_ms": [
+        11.85233285650611,
+        7.544791791588068,
+        13.582583051174879
+      ],
+      "semantic_available": true,
+      "live": [
+        {
+          "selected": [
+            "Tokyo Travel Planning"
+          ],
+          "search_calls": 0,
+          "requests": 2,
+          "input_tokens": 8026,
+          "output_tokens": 174,
+          "provider_cost_usd": 0.026688,
+          "latency_ms": 4107.419707812369,
+          "errors": [],
+          "correct_route": true,
+          "unnecessary_creation": false,
+          "target_recall": 1.0
+        }
+      ]
+    },
+    {
+      "case": "semantic_lease",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Apartment Lease Renewal"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Apartment Lease Renewal",
+        "Hotel Receipt 0810",
+        "Hotel Receipt 0110",
+        "Hotel Receipt 0509",
+        "Hotel Receipt 0019",
+        "Hotel Receipt 0698",
+        "Hotel Receipt 0089",
+        "Hotel Receipt 0978"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 775,
+      "roster_token_proxy": 198,
+      "prompt_token_proxy": 230,
+      "first_query_preparation_ms": 16.255958005785942,
+      "warm_preparation_ms": [
+        7.290082983672619,
+        6.400665733963251,
+        6.356582976877689
+      ],
+      "semantic_available": true,
+      "live": [
+        {
+          "selected": [
+            "Apartment Lease Renewal"
+          ],
+          "search_calls": 0,
+          "requests": 1,
+          "input_tokens": 3977,
+          "output_tokens": 104,
+          "provider_cost_usd": 0.013491,
+          "latency_ms": 2348.986375145614,
+          "errors": [],
+          "correct_route": true,
+          "unnecessary_creation": false,
+          "target_recall": 1.0
+        }
+      ]
+    },
+    {
+      "case": "semantic_refund",
+      "split": "development",
+      "size": 1000,
+      "expected": [
+        "Flight Refund"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Flight Refund",
+        "Shipping Return",
+        "Toronto Travel Planning",
+        "Quarterly Budget",
+        "Hotel Receipt 0649",
+        "Hotel Receipt 0670",
+        "Hotel Receipt 0663",
+        "Hotel Receipt 0677"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 811,
+      "roster_token_proxy": 199,
+      "prompt_token_proxy": 232,
+      "first_query_preparation_ms": 15.250791795551777,
+      "warm_preparation_ms": [
+        6.9615826942026615,
+        6.781083066016436,
+        8.509166073054075
+      ],
+      "semantic_available": true,
+      "live": [
+        {
+          "selected": [
+            "Flight Refund"
+          ],
+          "search_calls": 0,
+          "requests": 1,
+          "input_tokens": 3967,
+          "output_tokens": 99,
+          "provider_cost_usd": 0.013386,
+          "latency_ms": 2298.4550832770765,
+          "errors": [],
+          "correct_route": true,
+          "unnecessary_creation": false,
+          "target_recall": 1.0
+        }
+      ]
+    },
+    {
+      "case": "old_worker",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Last Year's Fellowship"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Quarterly Budget",
+        "Shipping Return",
+        "Last Year's Fellowship",
+        "Email to Alice Chen",
+        "Application Followup 0153",
+        "Application Followup 0125",
+        "Application Followup 0349",
+        "Application Followup 0104"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 898,
+      "roster_token_proxy": 211,
+      "prompt_token_proxy": 242,
+      "first_query_preparation_ms": 28.16233318299055,
+      "warm_preparation_ms": [
+        11.439624708145857,
+        9.313000366091728,
+        7.877332624047995
+      ],
+      "semantic_available": true,
+      "live": [
+        {
+          "selected": [
+            "Last Year's Fellowship"
+          ],
+          "search_calls": 0,
+          "requests": 1,
+          "input_tokens": 3985,
+          "output_tokens": 135,
+          "provider_cost_usd": 0.01398,
+          "latency_ms": 3509.2522082850337,
+          "errors": [],
+          "correct_route": true,
+          "unnecessary_creation": false,
+          "target_recall": 1.0
+        }
+      ]
+    },
+    {
+      "case": "send_it",
+      "split": "development",
+      "size": 1000,
+      "expected": [
+        "Email to Alice Chen"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Email to Alice Chen",
+        "Email to Alicia Chen",
+        "Daily Inbox Summary",
+        "Weekly Inbox Summary",
+        "Email to Bob Rivera",
+        "Newsletter Review 0157",
+        "Newsletter Review 0017",
+        "Newsletter Review 0353"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 897,
+      "roster_token_proxy": 214,
+      "prompt_token_proxy": 293,
+      "first_query_preparation_ms": 27.949665673077106,
+      "warm_preparation_ms": [
+        10.064084082841873,
+        8.597041945904493,
+        8.566250093281269
+      ],
+      "semantic_available": true,
+      "live": [
+        {
+          "selected": [
+            "Email to Alice Chen"
+          ],
+          "search_calls": 0,
+          "requests": 1,
+          "input_tokens": 4041,
+          "output_tokens": 87,
+          "provider_cost_usd": 0.013428,
+          "latency_ms": 1512.4975419603288,
+          "errors": [],
+          "correct_route": true,
+          "unnecessary_creation": false,
+          "target_recall": 1.0
+        }
+      ]
+    },
+    {
+      "case": "change_time",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Dentist Appointment"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Dentist Appointment",
+        "Application Followup 0160",
+        "Application Followup 0608",
+        "Application Followup 0860",
+        "Application Followup 0650",
+        "Application Followup 0055",
+        "Application Followup 0027",
+        "Application Followup 0678"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 868,
+      "roster_token_proxy": 194,
+      "prompt_token_proxy": 252,
+      "first_query_preparation_ms": 29.675208032131195,
+      "warm_preparation_ms": [
+        10.856000240892172,
+        10.14079200103879,
+        8.528167381882668
+      ],
+      "semantic_available": true,
+      "live": [
+        {
+          "selected": [
+            "Dentist Appointment"
+          ],
+          "search_calls": 0,
+          "requests": 1,
+          "input_tokens": 4026,
+          "output_tokens": 88,
+          "provider_cost_usd": 0.013398,
+          "latency_ms": 1607.3315828107297,
+          "errors": [],
+          "correct_route": true,
+          "unnecessary_creation": false,
+          "target_recall": 1.0
+        }
+      ]
+    },
+    {
+      "case": "two_workers",
+      "split": "development",
+      "size": 1000,
+      "expected": [
+        "Email to Alice Chen",
+        "Email to Bob Rivera"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Email to Alice Chen",
+        "Email to Bob Rivera",
+        "Email to Alicia Chen",
+        "Application Followup 0006",
+        "Application Followup 0027",
+        "Newsletter Review 0052",
+        "Application Followup 0020",
+        "Newsletter Review 0752"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.25,
+      "candidate_count": 8,
+      "roster_characters": 880,
+      "roster_token_proxy": 209,
+      "prompt_token_proxy": 244,
+      "first_query_preparation_ms": 29.689334332942963,
+      "warm_preparation_ms": [
+        10.724416933953762,
+        10.01308299601078,
+        8.26633395627141
+      ],
+      "semantic_available": true,
+      "live": [
+        {
+          "selected": [
+            "Email to Alice Chen",
+            "Email to Bob Rivera"
+          ],
+          "search_calls": 0,
+          "requests": 1,
+          "input_tokens": 3991,
+          "output_tokens": 191,
+          "provider_cost_usd": 0.014838,
+          "latency_ms": 3087.6424997113645,
+          "errors": [],
+          "correct_route": true,
+          "unnecessary_creation": false,
+          "target_recall": 1.0
+        }
+      ]
+    },
+    {
+      "case": "two_topics",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Passport Renewal",
+        "Flight Refund"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Flight Refund",
+        "Passport Renewal",
+        "Apartment Lease Renewal",
+        "Email to Alice Chen",
+        "Shipping Return",
+        "Conference Registration",
+        "Hotel Receipt 0719",
+        "Hotel Receipt 0621"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.25,
+      "candidate_count": 8,
+      "roster_characters": 891,
+      "roster_token_proxy": 213,
+      "prompt_token_proxy": 244,
+      "first_query_preparation_ms": 28.18208420649171,
+      "warm_preparation_ms": [
+        11.822124943137169,
+        9.104291442781687,
+        8.028790820389986
+      ],
+      "semantic_available": true,
+      "live": [
+        {
+          "selected": [
+            "Passport Renewal",
+            "Flight Refund"
+          ],
+          "search_calls": 0,
+          "requests": 1,
+          "input_tokens": 3981,
+          "output_tokens": 205,
+          "provider_cost_usd": 0.015018,
+          "latency_ms": 3184.53950015828,
+          "errors": [],
+          "correct_route": true,
+          "unnecessary_creation": false,
+          "target_recall": 1.0
+        }
+      ]
+    },
+    {
+      "case": "specific_schedule",
+      "split": "development",
+      "size": 1000,
+      "expected": [
+        "Weekly Inbox Summary",
+        "Daily Inbox Summary"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Weekly Inbox Summary",
+        "Daily Inbox Summary",
+        "Newsletter Review 0759",
+        "Newsletter Review 0507",
+        "Newsletter Review 0913",
+        "Newsletter Review 0780",
+        "Newsletter Review 0437",
+        "Newsletter Review 0213"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.25,
+      "candidate_count": 8,
+      "roster_characters": 852,
+      "roster_token_proxy": 200,
+      "prompt_token_proxy": 233,
+      "first_query_preparation_ms": 35.72749998420477,
+      "warm_preparation_ms": [
+        11.016916949301958,
+        7.210499607026577,
+        7.766624912619591
+      ],
+      "semantic_available": true,
+      "live": [
+        {
+          "selected": [
+            "Weekly Inbox Summary"
+          ],
+          "search_calls": 0,
+          "requests": 1,
+          "input_tokens": 3974,
+          "output_tokens": 104,
+          "provider_cost_usd": 0.013482,
+          "latency_ms": 2214.260875247419,
+          "errors": [],
+          "correct_route": false,
+          "unnecessary_creation": false,
+          "target_recall": 0.5
+        }
+      ]
+    },
+    {
+      "case": "new_task",
+      "split": "development",
+      "size": 1000,
+      "expected": [],
+      "new_task": true,
+      "candidate_names": [
+        "Dentist Appointment",
+        "Weekly Inbox Summary",
+        "Daily Inbox Summary",
+        "Email to Alice Chen",
+        "Application Followup 0027",
+        "Application Followup 0055",
+        "Application Followup 0048",
+        "Application Followup 0090"
+      ],
+      "recall": null,
+      "all_targets_present": null,
+      "candidate_precision": null,
+      "candidate_count": 8,
+      "roster_characters": 914,
+      "roster_token_proxy": 206,
+      "prompt_token_proxy": 238,
+      "first_query_preparation_ms": 35.18383298069239,
+      "warm_preparation_ms": [
+        10.643125046044588,
+        8.563791867345572,
+        9.375874884426594
+      ],
+      "semantic_available": true,
+      "live": [
+        {
+          "selected": [
+            "Cactus Watering Reminder"
+          ],
+          "search_calls": 0,
+          "requests": 2,
+          "input_tokens": 8074,
+          "output_tokens": 172,
+          "provider_cost_usd": 0.026802,
+          "latency_ms": 3320.459374692291,
+          "errors": [],
+          "correct_route": true,
+          "unnecessary_creation": null,
+          "target_recall": null
+        }
+      ]
+    },
+    {
+      "case": "new_domain",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [],
+      "new_task": true,
+      "candidate_names": [
+        "Email to Alice Chen",
+        "Email to Bob Rivera",
+        "Team Meeting 0827",
+        "Team Meeting 0057",
+        "Team Meeting 0631",
+        "Team Meeting 0127",
+        "Team Meeting 0757",
+        "Team Meeting 0078"
+      ],
+      "recall": null,
+      "all_targets_present": null,
+      "candidate_precision": null,
+      "candidate_count": 8,
+      "roster_characters": 787,
+      "roster_token_proxy": 204,
+      "prompt_token_proxy": 236,
+      "first_query_preparation_ms": 32.59766707196832,
+      "warm_preparation_ms": [
+        11.162834241986275,
+        8.833709172904491,
+        8.146459236741066
+      ],
+      "semantic_available": true,
+      "live": [
+        {
+          "selected": [],
+          "search_calls": 0,
+          "requests": 2,
+          "input_tokens": 8051,
+          "output_tokens": 83,
+          "provider_cost_usd": 0.025398,
+          "latency_ms": 3336.3547502085567,
+          "errors": [],
+          "correct_route": false,
+          "unnecessary_creation": null,
+          "target_recall": null
+        }
+      ]
+    },
+    {
+      "case": "background_result",
+      "split": "development",
+      "size": 1000,
+      "expected": [
+        "General Magic Interview"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "General Magic Interview",
+        "Email to Alice Chen",
+        "Newsletter Review 0521",
+        "Newsletter Review 0633",
+        "Newsletter Review 0535",
+        "Newsletter Review 0514",
+        "Newsletter Review 0605",
+        "Newsletter Review 0619"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 884,
+      "roster_token_proxy": 210,
+      "prompt_token_proxy": 245,
+      "first_query_preparation_ms": 78.45545886084437,
+      "warm_preparation_ms": [
+        30.936457682400942,
+        29.71112495288253,
+        28.121749870479107
+      ],
+      "semantic_available": true,
+      "live": [
+        {
+          "selected": [
+            "General Magic Interview"
+          ],
+          "search_calls": 0,
+          "requests": 1,
+          "input_tokens": 3986,
+          "output_tokens": 100,
+          "provider_cost_usd": 0.013458,
+          "latency_ms": 1952.198333106935,
+          "errors": [],
+          "correct_route": true,
+          "unnecessary_creation": false,
+          "target_recall": 1.0
+        }
+      ]
+    },
+    {
+      "case": "background_email",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Email to Alice Chen"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Email to Alice Chen",
+        "Email to Alicia Chen",
+        "Weekly Inbox Summary",
+        "Daily Inbox Summary",
+        "Email to Bob Rivera",
+        "Newsletter Review 0017",
+        "Newsletter Review 0010",
+        "Newsletter Review 0423"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 897,
+      "roster_token_proxy": 214,
+      "prompt_token_proxy": 248,
+      "first_query_preparation_ms": 61.12325005233288,
+      "warm_preparation_ms": [
+        31.198082957416773,
+        29.288749676197767,
+        30.065791681408882
+      ],
+      "semantic_available": true,
+      "live": [
+        {
+          "selected": [],
+          "search_calls": 0,
+          "requests": 2,
+          "input_tokens": 8062,
+          "output_tokens": 70,
+          "provider_cost_usd": 0.025236,
+          "latency_ms": 2782.8200832009315,
+          "errors": [],
+          "correct_route": false,
+          "unnecessary_creation": false,
+          "target_recall": 0.0
+        }
+      ]
+    },
+    {
+      "case": "topic_switch",
+      "split": "development",
+      "size": 1000,
+      "expected": [
+        "Tokyo Travel Planning"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Quarterly Budget",
+        "Tokyo Travel Planning",
+        "Hotel Receipt 0152",
+        "Hotel Receipt 0166",
+        "Hotel Receipt 0159",
+        "Hotel Receipt 0173",
+        "Hotel Receipt 0117",
+        "Hotel Receipt 0103"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 783,
+      "roster_token_proxy": 196,
+      "prompt_token_proxy": 237,
+      "first_query_preparation_ms": 37.646499928086996,
+      "warm_preparation_ms": [
+        11.484625283628702,
+        9.249875321984291,
+        9.28562507033348
+      ],
+      "semantic_available": true,
+      "live": [
+        {
+          "selected": [],
+          "search_calls": 0,
+          "requests": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "provider_cost_usd": null,
+          "latency_ms": 162.88254177197814,
+          "errors": [
+            "HTTP 429"
+          ],
+          "correct_route": false,
+          "unnecessary_creation": false,
+          "target_recall": 0.0
+        }
+      ]
+    },
+    {
+      "case": "explicit_worker",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Conference Registration"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Conference Registration",
+        "Hotel Receipt 0866",
+        "Hotel Receipt 0670",
+        "Hotel Receipt 0796",
+        "Hotel Receipt 0887",
+        "Hotel Receipt 0607",
+        "Hotel Receipt 0740",
+        "Hotel Receipt 0789"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 786,
+      "roster_token_proxy": 198,
+      "prompt_token_proxy": 230,
+      "first_query_preparation_ms": 28.31754181534052,
+      "warm_preparation_ms": [
+        10.40920801460743,
+        10.353040881454945,
+        7.990292273461819
+      ],
+      "semantic_available": true,
+      "live": [
+        {
+          "selected": [],
+          "search_calls": 0,
+          "requests": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "provider_cost_usd": null,
+          "latency_ms": 262.0823751203716,
+          "errors": [
+            "HTTP 429"
+          ],
+          "correct_route": false,
+          "unnecessary_creation": false,
+          "target_recall": 0.0
+        }
+      ]
+    },
+    {
+      "case": "unrelated_recency",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Email to Bob Rivera"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Tokyo Travel Planning",
+        "Flight Refund",
+        "Email to Bob Rivera",
+        "Newsletter Review 0052",
+        "Newsletter Review 0311",
+        "Newsletter Review 0346",
+        "Newsletter Review 0241",
+        "Newsletter Review 0220"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 842,
+      "roster_token_proxy": 201,
+      "prompt_token_proxy": 232,
+      "first_query_preparation_ms": 33.511375077068806,
+      "warm_preparation_ms": [
+        12.353291735053062,
+        10.526124853640795,
+        9.04933363199234
+      ],
+      "semantic_available": true,
+      "live": [
+        {
+          "selected": [],
+          "search_calls": 0,
+          "requests": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "provider_cost_usd": null,
+          "latency_ms": 152.53204107284546,
+          "errors": [
+            "HTTP 429"
+          ],
+          "correct_route": false,
+          "unnecessary_creation": false,
+          "target_recall": 0.0
+        }
+      ]
+    }
+  ]
+}

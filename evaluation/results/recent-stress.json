@@ -1,0 +1,1172 @@
+{
+  "schema_version": 1,
+  "application_commit": "1dc05aee1a0cd199b2485e69894bf705a2bd8a70",
+  "application_dirty": true,
+  "repo": "/Users/artinmajd/CodingProjects/openpoke",
+  "evaluator_sha256": "361cd1d714a4989c49b80125fae5cd3adea13b74152cadb069fd43b028578c81",
+  "fixture_sha256": "9a5f8ca21f12f11122b5f56ca1dcff20776587a64bc4efe76f6560c1a693665f",
+  "python": "3.12.8",
+  "platform": "macOS-26.3.1-arm64-arm-64bit",
+  "model": "anthropic/claude-sonnet-4.6",
+  "retrieval_mode": "recent",
+  "token_measurement": "regex word/punctuation proxy; not provider billing tokens",
+  "live": false,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+  "application_source_sha256": "0908421bca942e141718b19b5e1e082179c01a19801a58edbe0f003dd56c2f5c",
+  "setup": [
+    {
+      "size": 50,
+      "cold_setup_ms": 2.2768331691622734
+    },
+    {
+      "size": 200,
+      "cold_setup_ms": 2.4720001965761185
+    },
+    {
+      "size": 1000,
+      "cold_setup_ms": 5.852417089045048
+    }
+  ],
+  "summary": [
+    {
+      "size": 50,
+      "cases": 11,
+      "mean_target_recall": 0.5,
+      "all_target_coverage": 0.5,
+      "mean_candidate_precision": 0.0625,
+      "mean_candidates": 8,
+      "mean_roster_token_proxy": 199.0909090909091,
+      "mean_prompt_token_proxy": 231.8181818181818,
+      "first_query_p50_ms": 0.34079188480973244,
+      "warm_p50_ms": 0.3396659158170223,
+      "warm_p95_ms": 0.37845876067876816,
+      "live_route_accuracy": null,
+      "live_unnecessary_creation_rate": null,
+      "live_input_tokens": null,
+      "live_provider_cost_usd": null,
+      "live_errors": null
+    },
+    {
+      "size": 200,
+      "cases": 11,
+      "mean_target_recall": 0.1,
+      "all_target_coverage": 0.1,
+      "mean_candidate_precision": 0.0125,
+      "mean_candidates": 8,
+      "mean_roster_token_proxy": 195.27272727272728,
+      "mean_prompt_token_proxy": 228,
+      "first_query_p50_ms": 0.8694580756127834,
+      "warm_p50_ms": 0.860957894474268,
+      "warm_p95_ms": 1.0621659457683563,
+      "live_route_accuracy": null,
+      "live_unnecessary_creation_rate": null,
+      "live_input_tokens": null,
+      "live_provider_cost_usd": null,
+      "live_errors": null
+    },
+    {
+      "size": 1000,
+      "cases": 11,
+      "mean_target_recall": 0.1,
+      "all_target_coverage": 0.1,
+      "mean_candidate_precision": 0.0125,
+      "mean_candidates": 8,
+      "mean_roster_token_proxy": 195.27272727272728,
+      "mean_prompt_token_proxy": 228,
+      "first_query_p50_ms": 3.7922076880931854,
+      "warm_p50_ms": 3.835749812424183,
+      "warm_p95_ms": 4.032874945551157,
+      "live_route_accuracy": null,
+      "live_unnecessary_creation_rate": null,
+      "live_input_tokens": null,
+      "live_provider_cost_usd": null,
+      "live_errors": null
+    }
+  ],
+  "cases": [
+    {
+      "case": "stress_tenancy",
+      "split": "holdout",
+      "size": 50,
+      "expected": [
+        "Case Cedar"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Case Ash",
+        "Case Beech",
+        "Case Birch",
+        "Case Cedar"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 837,
+      "roster_token_proxy": 199,
+      "prompt_token_proxy": 236,
+      "first_query_preparation_ms": 0.4330826923251152,
+      "warm_preparation_ms": [
+        0.37845876067876816,
+        0.3542918711900711,
+        0.41079195216298103
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "stress_airline",
+      "split": "holdout",
+      "size": 50,
+      "expected": [
+        "Case Pine"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Case Ash",
+        "Case Beech",
+        "Case Birch",
+        "Case Cedar"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 837,
+      "roster_token_proxy": 199,
+      "prompt_token_proxy": 231,
+      "first_query_preparation_ms": 0.35116681829094887,
+      "warm_preparation_ms": [
+        0.3464999608695507,
+        0.3500422462821007,
+        0.35575032234191895
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "stress_dentist",
+      "split": "holdout",
+      "size": 50,
+      "expected": [
+        "Case Birch"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Case Ash",
+        "Case Beech",
+        "Case Birch",
+        "Case Cedar"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 837,
+      "roster_token_proxy": 199,
+      "prompt_token_proxy": 233,
+      "first_query_preparation_ms": 0.3631250001490116,
+      "warm_preparation_ms": [
+        0.3527090884745121,
+        0.3396659158170223,
+        0.3449162468314171
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "stress_passport",
+      "split": "holdout",
+      "size": 50,
+      "expected": [
+        "Case Maple"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Case Ash",
+        "Case Beech",
+        "Case Birch",
+        "Case Cedar"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 837,
+      "roster_token_proxy": 199,
+      "prompt_token_proxy": 236,
+      "first_query_preparation_ms": 0.6714160554111004,
+      "warm_preparation_ms": [
+        0.3299587406218052,
+        0.32791588455438614,
+        0.33362535759806633
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "stress_warranty",
+      "split": "holdout",
+      "size": 50,
+      "expected": [
+        "Case Oak"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Case Ash",
+        "Case Beech",
+        "Case Birch",
+        "Case Cedar"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 837,
+      "roster_token_proxy": 199,
+      "prompt_token_proxy": 236,
+      "first_query_preparation_ms": 0.33462513238191605,
+      "warm_preparation_ms": [
+        0.32920902594923973,
+        0.3337920643389225,
+        0.32691657543182373
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "stress_person_and_meal",
+      "split": "holdout",
+      "size": 50,
+      "expected": [
+        "Case Ash"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Case Ash",
+        "Case Beech",
+        "Case Birch",
+        "Case Cedar"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 837,
+      "roster_token_proxy": 199,
+      "prompt_token_proxy": 230,
+      "first_query_preparation_ms": 0.33504096791148186,
+      "warm_preparation_ms": [
+        0.34675002098083496,
+        0.34291716292500496,
+        0.3238338977098465
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "stress_similar_person",
+      "split": "holdout",
+      "size": 50,
+      "expected": [
+        "Case Willow"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Case Ash",
+        "Case Beech",
+        "Case Birch",
+        "Case Cedar"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 837,
+      "roster_token_proxy": 199,
+      "prompt_token_proxy": 230,
+      "first_query_preparation_ms": 0.3197919577360153,
+      "warm_preparation_ms": [
+        0.33304188400506973,
+        0.3431667573750019,
+        0.3330833278596401
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "stress_insurance",
+      "split": "holdout",
+      "size": 50,
+      "expected": [
+        "Case Spruce"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Case Ash",
+        "Case Beech",
+        "Case Birch",
+        "Case Cedar"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 837,
+      "roster_token_proxy": 199,
+      "prompt_token_proxy": 233,
+      "first_query_preparation_ms": 0.3402908332645893,
+      "warm_preparation_ms": [
+        0.3408747725188732,
+        0.7311669178307056,
+        0.3227922134101391
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "stress_return",
+      "split": "holdout",
+      "size": 50,
+      "expected": [
+        "Case Beech"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Case Ash",
+        "Case Beech",
+        "Case Birch",
+        "Case Cedar"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 837,
+      "roster_token_proxy": 199,
+      "prompt_token_proxy": 232,
+      "first_query_preparation_ms": 0.3255000337958336,
+      "warm_preparation_ms": [
+        0.3204578533768654,
+        0.3174999728798866,
+        0.31679216772317886
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "stress_recent_only",
+      "split": "holdout",
+      "size": 50,
+      "expected": [
+        "Case Pear"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Case Pear",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Case Ash",
+        "Case Beech",
+        "Case Birch"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 836,
+      "roster_token_proxy": 200,
+      "prompt_token_proxy": 225,
+      "first_query_preparation_ms": 0.41999993845820427,
+      "warm_preparation_ms": [
+        0.37737516686320305,
+        0.3531249240040779,
+        0.3465833142399788
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "stress_new",
+      "split": "holdout",
+      "size": 50,
+      "expected": [],
+      "new_task": true,
+      "candidate_names": [
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Case Ash",
+        "Case Beech",
+        "Case Birch",
+        "Case Cedar"
+      ],
+      "recall": null,
+      "all_targets_present": null,
+      "candidate_precision": null,
+      "candidate_count": 8,
+      "roster_characters": 837,
+      "roster_token_proxy": 199,
+      "prompt_token_proxy": 228,
+      "first_query_preparation_ms": 0.34079188480973244,
+      "warm_preparation_ms": [
+        0.3309170715510845,
+        0.32520806416869164,
+        0.3226250410079956
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "stress_tenancy",
+      "split": "holdout",
+      "size": 200,
+      "expected": [
+        "Case Cedar"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048",
+        "Application Followup 0055"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 865,
+      "roster_token_proxy": 195,
+      "prompt_token_proxy": 232,
+      "first_query_preparation_ms": 0.9835828095674515,
+      "warm_preparation_ms": [
+        0.8713752031326294,
+        0.8650841191411018,
+        0.8630841039121151
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "stress_airline",
+      "split": "holdout",
+      "size": 200,
+      "expected": [
+        "Case Pine"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048",
+        "Application Followup 0055"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 865,
+      "roster_token_proxy": 195,
+      "prompt_token_proxy": 227,
+      "first_query_preparation_ms": 0.8704997599124908,
+      "warm_preparation_ms": [
+        0.8689998649060726,
+        0.8652093820273876,
+        0.8583748713135719
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "stress_dentist",
+      "split": "holdout",
+      "size": 200,
+      "expected": [
+        "Case Birch"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048",
+        "Application Followup 0055"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 865,
+      "roster_token_proxy": 195,
+      "prompt_token_proxy": 229,
+      "first_query_preparation_ms": 0.8694580756127834,
+      "warm_preparation_ms": [
+        0.8747908286750317,
+        1.0803337208926678,
+        0.8468329906463623
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "stress_passport",
+      "split": "holdout",
+      "size": 200,
+      "expected": [
+        "Case Maple"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048",
+        "Application Followup 0055"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 865,
+      "roster_token_proxy": 195,
+      "prompt_token_proxy": 232,
+      "first_query_preparation_ms": 0.849416945129633,
+      "warm_preparation_ms": [
+        0.853249803185463,
+        0.85462536662817,
+        0.8540418930351734
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "stress_warranty",
+      "split": "holdout",
+      "size": 200,
+      "expected": [
+        "Case Oak"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048",
+        "Application Followup 0055"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 865,
+      "roster_token_proxy": 195,
+      "prompt_token_proxy": 232,
+      "first_query_preparation_ms": 0.8427081629633904,
+      "warm_preparation_ms": [
+        0.8462090045213699,
+        0.8416669443249702,
+        0.8427919819951057
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "stress_person_and_meal",
+      "split": "holdout",
+      "size": 200,
+      "expected": [
+        "Case Ash"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048",
+        "Application Followup 0055"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 865,
+      "roster_token_proxy": 195,
+      "prompt_token_proxy": 226,
+      "first_query_preparation_ms": 1.6712499782443047,
+      "warm_preparation_ms": [
+        0.8712499402463436,
+        0.8627092465758324,
+        0.857125036418438
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "stress_similar_person",
+      "split": "holdout",
+      "size": 200,
+      "expected": [
+        "Case Willow"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048",
+        "Application Followup 0055"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 865,
+      "roster_token_proxy": 195,
+      "prompt_token_proxy": 226,
+      "first_query_preparation_ms": 0.857457984238863,
+      "warm_preparation_ms": [
+        0.8577080443501472,
+        0.8564582094550133,
+        0.8547920733690262
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "stress_insurance",
+      "split": "holdout",
+      "size": 200,
+      "expected": [
+        "Case Spruce"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048",
+        "Application Followup 0055"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 865,
+      "roster_token_proxy": 195,
+      "prompt_token_proxy": 229,
+      "first_query_preparation_ms": 0.8585420437157154,
+      "warm_preparation_ms": [
+        0.8512088097631931,
+        0.860957894474268,
+        1.0621659457683563
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "stress_return",
+      "split": "holdout",
+      "size": 200,
+      "expected": [
+        "Case Beech"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048",
+        "Application Followup 0055"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 865,
+      "roster_token_proxy": 195,
+      "prompt_token_proxy": 228,
+      "first_query_preparation_ms": 0.8612922392785549,
+      "warm_preparation_ms": [
+        0.8546658791601658,
+        0.8394159376621246,
+        0.841124914586544
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "stress_recent_only",
+      "split": "holdout",
+      "size": 200,
+      "expected": [
+        "Case Pear"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Case Pear",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 859,
+      "roster_token_proxy": 198,
+      "prompt_token_proxy": 223,
+      "first_query_preparation_ms": 0.9499997831881046,
+      "warm_preparation_ms": [
+        0.8916668593883514,
+        0.8856668137013912,
+        0.8722920902073383
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "stress_new",
+      "split": "holdout",
+      "size": 200,
+      "expected": [],
+      "new_task": true,
+      "candidate_names": [
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048",
+        "Application Followup 0055"
+      ],
+      "recall": null,
+      "all_targets_present": null,
+      "candidate_precision": null,
+      "candidate_count": 8,
+      "roster_characters": 865,
+      "roster_token_proxy": 195,
+      "prompt_token_proxy": 224,
+      "first_query_preparation_ms": 0.8943746797740459,
+      "warm_preparation_ms": [
+        1.1218329891562462,
+        0.8699172176420689,
+        0.8744588121771812
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "stress_tenancy",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Cedar"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048",
+        "Application Followup 0055"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 866,
+      "roster_token_proxy": 195,
+      "prompt_token_proxy": 232,
+      "first_query_preparation_ms": 3.9494168013334274,
+      "warm_preparation_ms": [
+        3.9890832267701626,
+        3.811958245933056,
+        3.8448330014944077
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "stress_airline",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Pine"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048",
+        "Application Followup 0055"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 866,
+      "roster_token_proxy": 195,
+      "prompt_token_proxy": 227,
+      "first_query_preparation_ms": 3.786083310842514,
+      "warm_preparation_ms": [
+        3.8277502171695232,
+        3.802207764238119,
+        3.835749812424183
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "stress_dentist",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Birch"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048",
+        "Application Followup 0055"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 866,
+      "roster_token_proxy": 195,
+      "prompt_token_proxy": 229,
+      "first_query_preparation_ms": 3.7845000624656677,
+      "warm_preparation_ms": [
+        3.7750829942524433,
+        3.7732501514256,
+        3.771707881242037
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "stress_passport",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Maple"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048",
+        "Application Followup 0055"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 866,
+      "roster_token_proxy": 195,
+      "prompt_token_proxy": 232,
+      "first_query_preparation_ms": 3.7922076880931854,
+      "warm_preparation_ms": [
+        3.861917182803154,
+        3.7785829044878483,
+        3.782167099416256
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "stress_warranty",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Oak"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048",
+        "Application Followup 0055"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 866,
+      "roster_token_proxy": 195,
+      "prompt_token_proxy": 232,
+      "first_query_preparation_ms": 3.7724999710917473,
+      "warm_preparation_ms": [
+        3.7732920609414577,
+        3.816666081547737,
+        3.9399578236043453
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "stress_person_and_meal",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Ash"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048",
+        "Application Followup 0055"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 866,
+      "roster_token_proxy": 195,
+      "prompt_token_proxy": 226,
+      "first_query_preparation_ms": 3.806500229984522,
+      "warm_preparation_ms": [
+        4.074874799698591,
+        4.032874945551157,
+        3.877209033817053
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "stress_similar_person",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Willow"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048",
+        "Application Followup 0055"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 866,
+      "roster_token_proxy": 195,
+      "prompt_token_proxy": 226,
+      "first_query_preparation_ms": 3.8652922958135605,
+      "warm_preparation_ms": [
+        4.08570934087038,
+        3.8457917980849743,
+        3.7924577482044697
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "stress_insurance",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Spruce"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048",
+        "Application Followup 0055"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 866,
+      "roster_token_proxy": 195,
+      "prompt_token_proxy": 229,
+      "first_query_preparation_ms": 3.7865410558879375,
+      "warm_preparation_ms": [
+        3.792624920606613,
+        3.8441247306764126,
+        3.912874963134527
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "stress_return",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Beech"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048",
+        "Application Followup 0055"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 866,
+      "roster_token_proxy": 195,
+      "prompt_token_proxy": 228,
+      "first_query_preparation_ms": 3.8298331201076508,
+      "warm_preparation_ms": [
+        3.7742499262094498,
+        3.75533290207386,
+        3.8075409829616547
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "stress_recent_only",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Pear"
+      ],
+      "new_task": false,
+      "candidate_names": [
+        "Case Pear",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 860,
+      "roster_token_proxy": 198,
+      "prompt_token_proxy": 223,
+      "first_query_preparation_ms": 3.7743342109024525,
+      "warm_preparation_ms": [
+        3.8594589568674564,
+        3.8846670649945736,
+        3.842500038444996
+      ],
+      "semantic_available": false
+    },
+    {
+      "case": "stress_new",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [],
+      "new_task": true,
+      "candidate_names": [
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Application Followup 0041",
+        "Application Followup 0048",
+        "Application Followup 0055"
+      ],
+      "recall": null,
+      "all_targets_present": null,
+      "candidate_precision": null,
+      "candidate_count": 8,
+      "roster_characters": 866,
+      "roster_token_proxy": 195,
+      "prompt_token_proxy": 224,
+      "first_query_preparation_ms": 3.940042108297348,
+      "warm_preparation_ms": [
+        3.8597499951720238,
+        3.807291854172945,
+        3.862957935780287
+      ],
+      "semantic_available": false
+    }
+  ]
+}

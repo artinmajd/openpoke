@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "note": "Action labels are distinct from retrieval relevance. Corrected after inspecting v1 scoring: keeping the daily schedule does not require delegating to its worker; a notification may be answered directly; a vague new request may be clarified. Raw v1 results remain saved. No application tuning follows from this scoring correction.",
+  "overrides": {
+    "specific_schedule": {"acceptable_existing_sets": [["Weekly Inbox Summary"]]},
+    "background_email": {"acceptable_existing_sets": [[]]},
+    "background_result": {"acceptable_existing_sets": [[], ["General Magic Interview"]]},
+    "new_domain": {"allow_clarification": true}
+  }
+}

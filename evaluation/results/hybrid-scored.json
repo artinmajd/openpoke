@@ -1,0 +1,275 @@
+{
+  "scoring_version": 2,
+  "rubric_sha256": "90e866ffda25bb847f2fb4aa1636d04f0d5437ff049d5afe8d3d8e49ebcf8a4a",
+  "primary": "evaluation/results/hybrid-live.json",
+  "retry_files": [
+    "evaluation/results/hybrid-live-retry.json"
+  ],
+  "cases": 18,
+  "correct": 18,
+  "route_accuracy": 1,
+  "initial_provider_errors": 3,
+  "final_provider_errors": 0,
+  "input_tokens": 92103,
+  "provider_cost_usd": 0.308904,
+  "median_model_routing_latency_ms": 2323.7207292113453,
+  "unnecessary_creation_rate": 0,
+  "decisions": [
+    {
+      "case": "exact_person",
+      "correct": true,
+      "selected": [
+        "Email to Alice Chen"
+      ],
+      "initial_errors": [],
+      "final_errors": [],
+      "input_tokens": 3980,
+      "provider_cost_usd": 0.01338,
+      "requests": 1,
+      "latency_ms": 1801.1354580521584,
+      "unnecessary_creation": false
+    },
+    {
+      "case": "similar_person",
+      "correct": true,
+      "selected": [
+        "Email to Alicia Chen"
+      ],
+      "initial_errors": [],
+      "final_errors": [],
+      "input_tokens": 8063,
+      "provider_cost_usd": 0.026799,
+      "requests": 2,
+      "latency_ms": 3760.4274158366024,
+      "unnecessary_creation": false
+    },
+    {
+      "case": "semantic_trip",
+      "correct": true,
+      "selected": [
+        "Tokyo Travel Planning"
+      ],
+      "initial_errors": [],
+      "final_errors": [],
+      "input_tokens": 8026,
+      "provider_cost_usd": 0.026688,
+      "requests": 2,
+      "latency_ms": 4107.419707812369,
+      "unnecessary_creation": false
+    },
+    {
+      "case": "semantic_lease",
+      "correct": true,
+      "selected": [
+        "Apartment Lease Renewal"
+      ],
+      "initial_errors": [],
+      "final_errors": [],
+      "input_tokens": 3977,
+      "provider_cost_usd": 0.013491,
+      "requests": 1,
+      "latency_ms": 2348.986375145614,
+      "unnecessary_creation": false
+    },
+    {
+      "case": "semantic_refund",
+      "correct": true,
+      "selected": [
+        "Flight Refund"
+      ],
+      "initial_errors": [],
+      "final_errors": [],
+      "input_tokens": 3967,
+      "provider_cost_usd": 0.013386,
+      "requests": 1,
+      "latency_ms": 2298.4550832770765,
+      "unnecessary_creation": false
+    },
+    {
+      "case": "old_worker",
+      "correct": true,
+      "selected": [
+        "Last Year's Fellowship"
+      ],
+      "initial_errors": [],
+      "final_errors": [],
+      "input_tokens": 3985,
+      "provider_cost_usd": 0.01398,
+      "requests": 1,
+      "latency_ms": 3509.2522082850337,
+      "unnecessary_creation": false
+    },
+    {
+      "case": "send_it",
+      "correct": true,
+      "selected": [
+        "Email to Alice Chen"
+      ],
+      "initial_errors": [],
+      "final_errors": [],
+      "input_tokens": 4041,
+      "provider_cost_usd": 0.013428,
+      "requests": 1,
+      "latency_ms": 1512.4975419603288,
+      "unnecessary_creation": false
+    },
+    {
+      "case": "change_time",
+      "correct": true,
+      "selected": [
+        "Dentist Appointment"
+      ],
+      "initial_errors": [],
+      "final_errors": [],
+      "input_tokens": 4026,
+      "provider_cost_usd": 0.013398,
+      "requests": 1,
+      "latency_ms": 1607.3315828107297,
+      "unnecessary_creation": false
+    },
+    {
+      "case": "two_workers",
+      "correct": true,
+      "selected": [
+        "Email to Alice Chen",
+        "Email to Bob Rivera"
+      ],
+      "initial_errors": [],
+      "final_errors": [],
+      "input_tokens": 3991,
+      "provider_cost_usd": 0.014838,
+      "requests": 1,
+      "latency_ms": 3087.6424997113645,
+      "unnecessary_creation": false
+    },
+    {
+      "case": "two_topics",
+      "correct": true,
+      "selected": [
+        "Passport Renewal",
+        "Flight Refund"
+      ],
+      "initial_errors": [],
+      "final_errors": [],
+      "input_tokens": 3981,
+      "provider_cost_usd": 0.015018,
+      "requests": 1,
+      "latency_ms": 3184.53950015828,
+      "unnecessary_creation": false
+    },
+    {
+      "case": "specific_schedule",
+      "correct": true,
+      "selected": [
+        "Weekly Inbox Summary"
+      ],
+      "initial_errors": [],
+      "final_errors": [],
+      "input_tokens": 3974,
+      "provider_cost_usd": 0.013482,
+      "requests": 1,
+      "latency_ms": 2214.260875247419,
+      "unnecessary_creation": false
+    },
+    {
+      "case": "new_task",
+      "correct": true,
+      "selected": [
+        "Cactus Watering Reminder"
+      ],
+      "initial_errors": [],
+      "final_errors": [],
+      "input_tokens": 8074,
+      "provider_cost_usd": 0.026802,
+      "requests": 2,
+      "latency_ms": 3320.459374692291,
+      "unnecessary_creation": null
+    },
+    {
+      "case": "new_domain",
+      "correct": true,
+      "selected": [],
+      "initial_errors": [],
+      "final_errors": [],
+      "input_tokens": 8051,
+      "provider_cost_usd": 0.025398,
+      "requests": 2,
+      "latency_ms": 3336.3547502085567,
+      "unnecessary_creation": null
+    },
+    {
+      "case": "background_result",
+      "correct": true,
+      "selected": [
+        "General Magic Interview"
+      ],
+      "initial_errors": [],
+      "final_errors": [],
+      "input_tokens": 3986,
+      "provider_cost_usd": 0.013458,
+      "requests": 1,
+      "latency_ms": 1952.198333106935,
+      "unnecessary_creation": false
+    },
+    {
+      "case": "background_email",
+      "correct": true,
+      "selected": [],
+      "initial_errors": [],
+      "final_errors": [],
+      "input_tokens": 8062,
+      "provider_cost_usd": 0.025236,
+      "requests": 2,
+      "latency_ms": 2782.8200832009315,
+      "unnecessary_creation": false
+    },
+    {
+      "case": "topic_switch",
+      "correct": true,
+      "selected": [
+        "Tokyo Travel Planning"
+      ],
+      "initial_errors": [
+        "HTTP 429"
+      ],
+      "final_errors": [],
+      "input_tokens": 3980,
+      "provider_cost_usd": 0.01332,
+      "requests": 1,
+      "latency_ms": 1772.9519587010145,
+      "unnecessary_creation": false
+    },
+    {
+      "case": "explicit_worker",
+      "correct": true,
+      "selected": [
+        "Conference Registration"
+      ],
+      "initial_errors": [
+        "HTTP 429"
+      ],
+      "final_errors": [],
+      "input_tokens": 3968,
+      "provider_cost_usd": 0.013239,
+      "requests": 1,
+      "latency_ms": 1708.784708287567,
+      "unnecessary_creation": false
+    },
+    {
+      "case": "unrelated_recency",
+      "correct": true,
+      "selected": [
+        "Email to Bob Rivera"
+      ],
+      "initial_errors": [
+        "HTTP 429"
+      ],
+      "final_errors": [],
+      "input_tokens": 3971,
+      "provider_cost_usd": 0.013563,
+      "requests": 1,
+      "latency_ms": 2162.288000341505,
+      "unnecessary_creation": false
+    }
+  ]
+}

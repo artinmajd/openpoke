@@ -51,9 +51,13 @@ async def live_route(agent, tool_module, messages, registry, key, model, repetit
     # Side-effect-free routing probe: run tool protocol but never invoke live tools.
     async with httpx.AsyncClient(timeout=90) as client:
         for iteration in range(4):
-            response = await client.post('https://openrouter.ai/api/v1/chat/completions',
-                headers={'Authorization':'Bearer '+key},
-                json={'model':model,'messages':history,'tools':schemas,'temperature':0,'max_tokens':700})
+            for attempt in range(4):
+                response = await client.post('https://openrouter.ai/api/v1/chat/completions',
+                    headers={'Authorization':'Bearer '+key},
+                    json={'model':model,'messages':history,'tools':schemas,'temperature':0,'max_tokens':700})
+                if response.status_code not in {429, 502, 503} or attempt == 3:
+                    break
+                await asyncio.sleep(5 * (attempt + 1))
             if response.status_code != 200:
                 errors.append('HTTP '+str(response.status_code))
                 break
@@ -103,6 +107,7 @@ def main():
     p.add_argument('--live',action='store_true')
     p.add_argument('--repeats',type=int,default=1)
     p.add_argument('--max-cases',type=int,default=100)
+    p.add_argument('--case-ids',nargs='+')
     args=p.parse_args()
     repo=args.repo.resolve()
     sys.path.insert(0,str(repo))
@@ -111,6 +116,8 @@ def main():
     fixture_path=args.fixture
     fixture=json.loads(fixture_path.read_text())
     cases=[c for c in fixture['cases'] if args.split=='all' or c['split']==args.split][:args.max_cases]
+    if args.case_ids:
+        cases=[c for c in cases if c['id'] in args.case_ids]
     workers=fixture['workers']
     try:
         from server.services.execution.retrieval import WorkerRouter, LocalEmbedder

@@ -80,3 +80,20 @@ The web app proxies API calls to the Python server using the values in `.env`, s
 
 ## License
 MIT — see [LICENSE](LICENSE).
+
+## Hybrid worker discovery (take-home implementation)
+
+The development branch replaces the full worker roster in Interaction Agent prompts with a bounded hybrid shortlist. The original and runnable baseline are preserved in separate Git worktrees; see [COMPARISON.md](COMPARISON.md).
+
+Install the local embedding runtime and download the pinned model once:
+
+```sh
+pip install -r server/requirements-retrieval.txt
+python -m server.services.execution.prepare_embeddings
+```
+
+`server/requirements-retrieval-lock.txt` records the exact tested development dependencies. The baseline dependency snapshot remains unchanged. Model files, worker metadata, and cached vectors live under ignored `server/data/`. No embedding API key or vector database service is required. Existing worker logs supply short purpose descriptions on first migration; migration can add cold-start time for a large old roster.
+
+By default, each turn exposes up to eight workers, including up to two recently dispatched workers, with a 5,000-character roster-section budget. `OPENPOKE_WORKER_SHORTLIST_SIZE` (1–20) and `OPENPOKE_WORKER_RECENT_SLOTS` control those limits. The Interaction Agent can use `search_workers` to discover workers beyond its initial shortlist. Clearing chat history also clears the retrieval metadata and vectors. If the local model is not installed, keyword/context search stays available and the prompt marks semantic retrieval as unavailable.
+
+Saved test cases, per-case metrics, paid-model routing results, limitations, and reproduction commands are in [evaluation/REPORT.md](evaluation/REPORT.md). Both worktrees are evaluated by the same suite; no evaluation files need to be copied into the pinned baseline.
