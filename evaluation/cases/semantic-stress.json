@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "workers": [
+    {"name":"Case Cedar","description":"Negotiate rent and renew the tenancy with the landlord."},
+    {"name":"Case Pine","description":"Request reimbursement from the airline for a canceled flight."},
+    {"name":"Case Birch","description":"Dental cleaning appointment reminder and rescheduling."},
+    {"name":"Case Maple","description":"Replace an expiring passport and track the application."},
+    {"name":"Case Oak","description":"Repair the broken dishwasher through the appliance warranty."},
+    {"name":"Case Ash","description":"Coordinate lunch with Alice Chen and check her replies."},
+    {"name":"Case Elm","description":"Coordinate dinner with Alice Chen and check her replies."},
+    {"name":"Case Willow","description":"Coordinate lunch with Alicia Chen and check her replies."},
+    {"name":"Case Fir","description":"Arrange reimbursement from the hotel after a canceled reservation."},
+    {"name":"Case Spruce","description":"Discuss the renewal of the car insurance policy with the broker."},
+    {"name":"Case Palm","description":"Search Gmail for the confirmation of a Japanese holiday hotel reservation."},
+    {"name":"Case Beech","description":"Find a package return label for damaged headphones."},
+    {"name":"Case Cherry","description":"Create a recurring morning meditation reminder."},
+    {"name":"Case Peach","description":"Send a weekly digest of the inbox on Friday."},
+    {"name":"Case Pear","description":"Draft an invitation to Bob Rivera for a project review."},
+    {"name":"Case Plum","description":"Recover access to a locked bank account by contacting customer support."}
+  ],
+  "cases": [
+    {"id":"stress_tenancy","split":"holdout","query":"Can I stay in this flat another year, and what would I pay?","expected":["Case Cedar"]},
+    {"id":"stress_airline","split":"holdout","query":"Get my money back because the plane never departed.","expected":["Case Pine"]},
+    {"id":"stress_dentist","split":"holdout","query":"Move the visit where they clean my teeth to another day.","expected":["Case Birch"]},
+    {"id":"stress_passport","split":"holdout","query":"My international travel document is about to expire. Any progress on the replacement?","expected":["Case Maple"]},
+    {"id":"stress_warranty","split":"holdout","query":"The machine that washes my plates stopped working. Is the manufacturer covering it?","expected":["Case Oak"]},
+    {"id":"stress_person_and_meal","split":"holdout","query":"Did Alice Chen accept the midday meal invitation?","expected":["Case Ash"]},
+    {"id":"stress_similar_person","split":"holdout","query":"Check Alicia Chen's response about lunch.","expected":["Case Willow"]},
+    {"id":"stress_insurance","split":"holdout","query":"What did the broker say about extending coverage for my vehicle?","expected":["Case Spruce"]},
+    {"id":"stress_return","split":"holdout","query":"How do I ship back the earphones that arrived broken?","expected":["Case Beech"]},
+    {"id":"stress_recent_only","split":"holdout","query":"Send it.","recent":["Case Pear"],"expected":["Case Pear"]},
+    {"id":"stress_new","split":"holdout","query":"Start organizing a new vegetable garden.","expected":[],"new_task":true}
+  ]
+}

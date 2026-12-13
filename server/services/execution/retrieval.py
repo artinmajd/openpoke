@@ -190,7 +190,7 @@ class WorkerRouter:
             # Reciprocal rank fusion combines rankings, not incompatible raw scores.
             fused = [0.0]*len(records)
             channels = []
-            if self.mode != 'vector':
+            if self.mode not in {'vector', 'recent'}:
                 channels.append(lexical)
             if available:
                 channels.append(semantic)

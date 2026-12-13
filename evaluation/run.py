@@ -96,6 +96,7 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument('--repo',type=Path,required=True)
     p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--fixture',type=Path,default=HERE/'cases/routing.json')
     p.add_argument('--sizes',type=int,nargs='+',default=[50,200,1000])
     p.add_argument('--mode',choices=['hybrid','keyword','vector','recent'],default='hybrid')
     p.add_argument('--split',choices=['all','development','holdout'],default='all')
@@ -107,7 +108,7 @@ def main():
     sys.path.insert(0,str(repo))
     from server.agents.interaction_agent import agent, tools
     from server.config import get_settings
-    fixture_path=HERE/'cases/routing.json'
+    fixture_path=args.fixture
     fixture=json.loads(fixture_path.read_text())
     cases=[c for c in fixture['cases'] if args.split=='all' or c['split']==args.split][:args.max_cases]
     workers=fixture['workers']
