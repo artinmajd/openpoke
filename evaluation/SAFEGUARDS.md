@@ -1,6 +1,6 @@
 # Agent loop safeguards — offline validation
 
-The development branch adds deterministic control-flow safeguards. The runnable baseline and original worktrees are unchanged. The earlier pilot in REPORT.md predates these additions. A separate frozen-case comparison now exercises the current Interaction Agent loop with real model calls and simulated worker actions; see `results/submission-comparison.json`. Budget exhaustion, callback cycles, and repeated-search stopping are validated deterministically offline.
+The development branch adds deterministic control-flow safeguards. The runnable baseline and original worktrees are unchanged. The earlier pilot in [PILOT.md](PILOT.md) predates these additions. A separate frozen-case comparison now exercises the current Interaction Agent loop with real model calls and simulated worker actions; see `results/submission-comparison.json`. Budget exhaustion, callback cycles, and repeated-search stopping are validated deterministically offline.
 
 ## Behavior
 

@@ -46,7 +46,7 @@ test_semantic_paraphrase (test_worker_retrieval.RetrievalTests.test_semantic_par
 test_two_targets (test_worker_retrieval.RetrievalTests.test_two_targets) ... ok
 
 ----------------------------------------------------------------------
-Ran 46 tests in 0.145s
+Ran 46 tests in 0.182s
 
 OK
 

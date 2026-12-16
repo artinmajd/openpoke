@@ -1,86 +1,91 @@
-# OpenPoke worker discovery evaluation
+# Worker discovery: final evaluation
 
-This is the earlier pilot, retained with its original results and rubric history. Subsequent safeguards are documented in [SAFEGUARDS.md](SAFEGUARDS.md). A separate comparison on new, predeclared cases exercises the current runtime; its raw measurements are indexed in [results/submission-comparison.json](results/submission-comparison.json) and the README. The live measurements below predate the safeguards.
+The hybrid shortlist preserved all expected workers in the saved retrieval cases at 50, 200, and 1,000 workers. In the separate paid comparison at 1,000 workers, it matched the expected routing action in 24/24 decisions, compared with 22/24 for the runnable baseline, while using 76.3% fewer provider-measured input tokens.
 
-## What changed
+These are results from a small synthetic benchmark, not production accuracy guarantees. This is the current evaluation. The [earlier pilot](PILOT.md), including its post-run rubric changes and provider retries, remains available separately.
 
-The Interaction Agent now receives at most eight workers and a 5,000-character escaped roster section, rather than every name. Names remain in the original JSON roster. A local SQLite sidecar caches a short purpose (from the first saved instruction), last-dispatch time, and embeddings. It is not a vector-search server. Old names-only rosters are migrated lazily without altering their identities or execution histories.
+## What the comparison tests
 
-The router combines BM25-style keyword ranking and exact cosine similarity over normalized local MiniLM embeddings with reciprocal-rank fusion. Exact full-name mentions and source workers in internal completion messages are protected. Up to two recently dispatched workers are retained for follow-ups. Short or referential queries also use a bounded recent conversation tail. A `search_workers` tool can query the entire catalog if the first shortlist misses an owner. It returns another bounded shortlist; it never creates or executes a worker.
+The original Interaction Agent receives every saved worker name. The hybrid receives up to eight names with short purpose descriptions and can search the complete catalog if needed. Both versions use the same model, synthetic requests, reference labels, worker registry, and evaluator.
 
-Embeddings run on CPU using `sentence-transformers/all-MiniLM-L6-v2`, pinned to revision `c9745ed1d9f207416be6d2e6f8de32d1f16199bf`. Worker vectors are cached by content and model fingerprint; query vectors have a bounded in-memory cache. Chat turns load only local model files. The explicit setup command downloads public model weights, not worker text. If weights or dependencies are unavailable, retrieval falls back to keyword/context ranking and reports `semantic_available=false` in the selection metadata. It never expands to the unbounded full roster as a fallback.
+The newest fixture, [submission-v1.json](cases/submission-v1.json), was committed before the paid runs. Its labels were authored with coding-assistant help; they are not independently reviewed human-expert ground truth. Baseline outputs never define the correct answer. The development code was not tuned or relabeled after these results.
 
-## Saved evidence
+The registry contains 16 distinct reference workers and 984 deterministically generated distractors at the largest size. The distractors repeat seven topic templates. This measures prompt growth and behavior under controlled distractions; it does not reproduce 1,000 diverse real tasks.
 
-- `cases/routing.json`: 18 conversational/routing cases, including two requests for new workers.
-- `cases/semantic-stress.json`: 11 additional cases, including opaque worker names, paraphrases, similar people, and one recency-only follow-up. Ten cases have an existing target.
-- `cases/routing-actions.json`: versioned action-scoring rubric.
-- `results/*-retrieval.json` and `results/*-stress.json`: per-case retrieval evidence and summaries at 50, 200, and 1,000 workers.
-- `results/baseline-live.json`, `hybrid-live.json`, `hybrid-live-retry.json`: raw paid-model routing probes, request counts, selected names, usage, cost, and errors.
-- `results/baseline-scored.json`, `hybrid-scored.json`: final routing-action scores.
-- `results/unit-tests.txt`: regression-test output.
+| Setting | Value |
+|---|---|
+| Model, both versions | `anthropic/claude-sonnet-4.6` |
+| Unique cases | 12 |
+| Repeats per case and version | 2 |
+| Worker count for paid runs | 1,000 |
+| Temperature | 0 |
+| Maximum output tokens per request | 700 |
+| Baseline application commit | `baebf3a9f1a422eec0863c9cf1265daf9f023518` |
+| Hybrid application commit | `44afe9977b809d61da91f75f5fc0c345bfa9051c` |
 
-The same external evaluator loads each worktree's actual prompt builder. Baseline application commit is `baebf3a9f1a422eec0863c9cf1265daf9f023518`; the original upstream commit remains `5b5f635935a64ab37884c025d70abb0ed731c094`. Every result stores application revision/source hash, fixture/evaluator hashes, model and machine details. Evaluation uses temporary catalogs and synthetic worker histories, never the real roster or inbox. Both live probes use the same development Python environment and Claude Sonnet 4.6 through OpenRouter.
+Later submission commits organize documentation and saved evidence; the evaluated server source hash is recorded in each result. Repeats at temperature zero can be highly correlated and are not 24 independent test scenarios.
 
-## Main results at 1,000 workers
+## Retrieval and routing measure different things
+
+**Retrieval recall** asks whether the shortlist contains the workers needed to understand a request. **Routing correctness** asks whether the Interaction Agent actually delegates to an acceptable set, creates a worker for a new task, or responds without unnecessary delegation when appropriate.
+
+For example, “Pause the weekly digest and leave the daily digest unchanged” requires both workers to be understood, but only the weekly worker should receive an action. A watcher notification can mention an existing worker while requiring only a user-facing reply. The fixture stores these distinctions explicitly in its `action` rules.
+
+The evaluator loads the selected worktree's real prompt builder and actual Interaction Agent runtime. It intercepts worker dispatch and other action tools. Local `search_workers` remains real. Conversation writes are captured in memory. No real Gmail, email sending, reminders, or worker execution occurs.
+
+The scorer checks selected worker names and, where required, the presence of a user reply. It does not judge the full meaning of that reply or whether a downstream task would succeed.
+
+## Paid comparison at 1,000 workers
 
 | Metric | Runnable baseline | Hybrid |
 |---|---:|---:|
 | Workers exposed per turn | 1,000 | 8 |
-| Mean target recall, 16 reuse/relevance cases | 100% | 100% |
-| All targets present in shortlist | 100% | 100% |
-| Mean roster token proxy | 11,002 | 204.8 |
-| Warm local prompt preparation, median | 0.16 ms | 6.83 ms |
-| First-query preparation with document vectors cached, median | 0.16 ms | 12.60 ms |
-| Live routing actions correct, rubric v2 | 18/18 | 18/18 |
-| Live unnecessary creation on reuse cases | 0 | 0 |
-| Actual live prompt tokens, all routing requests | 422,439 | 92,103 |
-| Provider-reported inference cost | $1.303422 | $0.308904 |
-| Median live routing probe duration | 2.96 s | 2.32 s |
+| Routing decisions matching expected actions | 22/24 (91.7%) | 24/24 (100%) |
+| Unnecessary new workers on reuse/relevance cases | 0 | 0 |
+| Provider-measured input tokens, all requests | 1,049,674 | 248,928 |
+| Provider-reported inference cost | $3.221172 | $0.806304 |
+| Successful model requests | 64 | 60 |
+| Unresolved provider/runtime errors | 0 | 0 |
+| Median routing duration | 4.91 s | 4.38 s |
 
-This is 99.2% fewer exposed worker names, about 98.1% less roster text by the fixed tokenizer proxy, 78.2% fewer provider-measured input tokens, and 76.3% lower reported inference cost for these probes. The local router adds computation; it does not beat full-roster serialization in local preparation time. Its benefit is reducing what is sent to the model while preserving relevant workers. These costs exclude OpenRouter credit-purchase fees and any full worker execution.
+Input tokens fell by **76.3%** and observed inference cost by **75.0%**. Combined reported cost was **$4.027476**, excluding credit-purchase fees and real worker execution. Costs include every measured successful request in these runs, including the baseline decisions that mismatched the reference. No case was selectively retried in this comparison.
 
-Three initial hybrid probes returned HTTP 429. Only those three were retried successfully; both initial failures and retry outputs remain saved. The final comparison uses one completed probe per case. Initial hybrid error rate was 3/18; final unresolved errors were zero. This is a one-repeat pilot, not a statistically established accuracy or latency improvement.
+The baseline's two mismatches were both repeats of `submission_paraphrase`: it contacted `Hotel Reservation Refund` as well as the expected `Lisbon Holiday` worker for a Portugal accommodation-confirmation request. The hybrid selected only `Lisbon Holiday` in both repeats. This is one distinctive failure case, not two independent demonstrations of general superiority.
 
-## Ablations: harder semantic stress set, 1,000 workers
+The hybrid changes both candidate selection and the information shown about candidates. These measurements cannot isolate the contribution of embeddings, descriptions, recency, and fewer names. The duration difference is descriptive; it is not a statistically established speedup.
 
-| Retrieval strategy | Target recall (10 existing-target cases) |
-|---|---:|
-| Keyword ranking | 20% |
-| Vector ranking | 90% |
-| Recency | 10% |
-| Hybrid + recency | 100% |
+## Local retrieval and setup
 
-Each ablation retains common exact-full-name/source protections and short-query transcript handling. Keyword/vector ablations omit dispatch-recency slots. The recency ablation uses recent workers then deterministic filler, without keyword/vector ranking. The vector miss is the follow-up with no transcript; dispatch recency supplies the missing reference. This small designed set demonstrates complementary mechanisms, not general superiority on real user traffic. The initial conversational set is easier: keyword, vector, and hybrid all achieve full target recall there.
+The [standalone hybrid retrieval run](results/submission-hybrid-retrieval.json) contains all 12 cases at 50, 200, and 1,000 workers. At every size it shows eight candidates, with 100% mean target recall and all expected workers present in every case that has an existing target. The baseline's recall is 100% by construction because it shows all names.
 
-## Scoring correction and limitations
+At 1,000 workers, the mean roster token proxy falls from 10,998 to 207.5. This fixed regex proxy measures worker-section text; it is not Claude's billing tokenizer and excludes other prompt components. Warm local preparation takes roughly 6.8 ms for hybrid versus 0.17 ms for the standalone baseline run. The router trades a little local computation for a smaller model input.
 
-Retrieval relevance and correct actions are different labels. Version 1 of the raw live evaluator incorrectly required delegation to both weekly and daily summary workers when the request was to pause only the weekly one, required a worker dispatch for an informational email notification, and rejected clarification of a vague new-domain request. The v2 action rubric fixes these semantic errors without changing model outputs or application routing. Raw v1 `live_route_accuracy` values are therefore not the final action scores. The final scorer is separately saved, tested, and reproducible; this correction is disclosed rather than silently replacing the original files.
+A fresh clone with a new Python environment passed all 46 deterministic tests with zero network attempts. Pinned dependency installation, `npm ci`, the frontend production build, backend startup/shutdown, and health/meta/history endpoints passed. Public embedding-model download succeeded; real vector inference then passed with socket connections blocked. See [clean-checkout.json](results/clean-checkout.json) for the evidence index.
 
-The baseline inherently has perfect candidate recall because it shows everything. Recall preservation and prompt reduction are the primary success criteria. Candidate precision is label-relative, not a human judgment that every other worker is irrelevant. New-task cases are excluded from retrieval-recall denominators; the live action rubric evaluates creation or clarification separately. Cached-query timing is reported separately from the first encoding of a query, and cold model/index setup time is in each JSON result.
+## Reproduce without paid calls
 
-Fixtures are small, English, synthetic, and largely use templated distractors. The opaque-name stress set specifically tests using stored purpose information; baseline names alone cannot communicate those purposes. Do not attribute that information advantage solely to vector search. Split labels are supplied for future development/holdout runs; current reports include both splits, so they are not an untouched external test set. No thresholds were tuned against the stress results. We have not validated real Gmail workflows, end-to-end task success, or large-scale multiuser operation here.
-
-Purposes currently retain the first instruction, so later scope changes may require a future metadata-refresh policy. Recent workers are single-user dispatch context, not full conversation ownership. More than eight simultaneously relevant workers require additional discovery/delegation steps. Overlong legacy names may be omitted to enforce the character budget. Existing JSON roster concurrency limitations remain upstream behavior. A fallback search is a recovery opportunity, not proof that every missed worker will be recovered.
-
-## Reproduce
-
-From the development worktree:
+Follow the [root README](../README.md) to install dependencies and download the public embedding model. Use the same environment and evaluator for both versions:
 
 ```sh
-.venv/bin/python -m unittest discover -s tests -v
-HF_HUB_OFFLINE=1 .venv/bin/python evaluation/run.py --repo ../openpoke-baseline --output evaluation/results/baseline-retrieval.json
-HF_HUB_OFFLINE=1 .venv/bin/python evaluation/run.py --repo . --output evaluation/results/hybrid-retrieval.json
-HF_HUB_OFFLINE=1 .venv/bin/python evaluation/run.py --repo . --mode keyword --fixture evaluation/cases/semantic-stress.json --output evaluation/results/keyword-stress.json
+.venv/bin/python tests/run_offline.py
+git worktree add --detach ../openpoke-baseline openpoke-baseline-v1
+.venv/bin/python evaluation/run.py --repo ../openpoke-baseline --fixture evaluation/cases/submission-v1.json --sizes 1000 --output /tmp/baseline.json
+HF_HUB_OFFLINE=1 .venv/bin/python evaluation/run.py --repo . --fixture evaluation/cases/submission-v1.json --sizes 50 200 1000 --output /tmp/hybrid.json
 ```
 
-Use `--mode vector`, `--mode recent`, or `--mode hybrid` for the other stress comparisons. Live requests cost money and require an OpenRouter key in the selected worktree's ignored `.env`:
+Create the baseline worktree only if it does not already exist. To rescore the saved paid decisions without calling the model:
 
 ```sh
-HF_HUB_OFFLINE=1 .venv/bin/python evaluation/run.py --repo ../openpoke-baseline --sizes 1000 --live --output evaluation/results/baseline-live.json
-HF_HUB_OFFLINE=1 .venv/bin/python evaluation/run.py --repo . --sizes 1000 --live --output evaluation/results/hybrid-live.json
-.venv/bin/python evaluation/score.py --input evaluation/results/baseline-live.json --output evaluation/results/baseline-scored.json
-.venv/bin/python evaluation/score.py --input evaluation/results/hybrid-live.json --retries evaluation/results/hybrid-live-retry.json --output evaluation/results/hybrid-scored.json
+.venv/bin/python evaluation/score.py --input evaluation/results/submission-baseline-live.json --fixture evaluation/cases/submission-v1.json --output /tmp/baseline-score.json
+.venv/bin/python evaluation/score.py --input evaluation/results/submission-hybrid-live.json --fixture evaluation/cases/submission-v1.json --output /tmp/hybrid-score.json
 ```
 
-For a fresh run, omit old retry files unless they correspond to that run's failed cases. The evaluator makes at most four routing iterations per case, with bounded retries for transient API errors. All action tools are intercepted: this tests routing decisions, not Gmail operations. An empty `selected` list can be the correct action for a notification or clarification.
+Optional new paid runs require an OpenRouter key. Add `--live --repeats 2 --max-cost-usd 4` for a baseline run, or a suitable limit for the hybrid. The spending stop uses observed provider usage and is soft: an in-flight request may exceed it. The same setting should be used when comparing output-token or temperature changes.
+
+## Evidence and remaining limits
+
+The [results index](results/README.md) identifies the canonical raw files. They preserve fixture/evaluator hashes, server source hashes, application commits, model identity, selections, replies, token usage, costs, and errors. [SAFEGUARDS.md](SAFEGUARDS.md) explains deterministic checks of repeated searches and shared budgets; the paid comparison does not deliberately exhaust every guard.
+
+Descriptions currently preserve the first worker instruction, which can become stale after a scope change. Exact similarity scoring and keyword ranking still scan the local catalog, so local retrieval grows with worker count even though model-visible context stays bounded. Old-log migration and embedding warmup add cold-start work. Budgets are process-local counts rather than wall-clock deadlines or account-wide spending caps.
+
+The next useful validation is independently reviewed, more diverse worker histories and genuinely unseen follow-ups, including a case where the initial shortlist misses the correct worker and fallback search recovers it. Full Gmail and reminder execution need separate end-to-end testing.

@@ -6,7 +6,7 @@ Original upstream commit: `5b5f635935a64ab37884c025d70abb0ed731c094`.
 
 - `openpoke-original`: detached at tag `openpoke-original`. Exact upstream code; no setup patches or credentials copied here.
 - `openpoke-baseline`: branch `codex/runnable-baseline`, initially pinned by tag `openpoke-baseline-v1`. Use that tag to recover the reference if the branch changes.
-- `openpoke`: branch `codex/agent-retrieval`, starts at the same baseline commit. Implement the overload fix here.
+- `openpoke`: branch `codex/agent-retrieval`, starts at the same baseline commit. Contains the overload fix; the ready version is also published on the fork’s `main` branch.
 
 Baseline code changes: use `anthropic/claude-sonnet-4.6` for all five model roles and use `connected_accounts.link` instead of the retired `initiate` flow. Agent routing and roster behavior are unchanged. The dependency snapshot and this guide are reproducibility additions.
 
@@ -32,7 +32,7 @@ Python 3.12.8 and Node 22.18.0 were used. `server/requirements-baseline.txt` cap
 
 Keep credentials in ignored `.env` files. Do not copy secrets into tracked files or evaluation fixtures. Each worktree has its own ignored `server/data` directory; do not symlink or share it.
 
-Run the same evaluation cases, roster fixtures, model configuration, and dependency versions against both versions. Save results with the Git commit, model ID, fixture identity, and run settings. For real-model comparisons, repeat cases to account for variability. For deterministic tests, mock model and Gmail responses. The shared suite and saved measurements are now in the development worktree under `evaluation/`; see `evaluation/REPORT.md`. Run its evaluator with `--repo ../openpoke-baseline` to load baseline code without changing the baseline worktree.
+Run the same evaluation cases, roster fixtures, model configuration, and dependency versions against both versions. Save results with the Git commit, model ID, fixture identity, and run settings. For real-model comparisons, repeat cases to account for variability. For deterministic tests, mock model and Gmail responses. The shared suite and saved measurements are in the development checkout under `evaluation/`; see [the current evaluation](evaluation/REPORT.md) and [the evidence index](evaluation/results/README.md). Run its evaluator with `--repo ../openpoke-baseline` to load baseline code without changing the baseline worktree.
 
 Useful comparisons:
 

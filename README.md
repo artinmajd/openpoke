@@ -4,6 +4,19 @@
 
 The original Interaction Agent receives every saved worker name on each turn. This take-home branch replaces that full roster with a small, relevant shortlist while preserving access to older workers.
 
+## Start here for the interview review
+
+| Review goal | Open this |
+|---|---|
+| Understand the fix and follow the code | [Architecture and changed files](docs/ARCHITECTURE.md) |
+| Assess current results and their limits | [Final evaluation](evaluation/REPORT.md) |
+| Inspect the expected answers | [Frozen test cases](evaluation/cases/submission-v1.json) |
+| Inspect raw measurements | [Evidence index](evaluation/results/README.md) |
+| Run or rescore the tests | [Evaluation instructions](evaluation/README.md) |
+| Compare with the original | [Baseline and worktree setup](COMPARISON.md) |
+
+The ready implementation is on this fork's `main` branch. The original and runnable baseline are preserved by tags; the implementation also remains on `codex/agent-retrieval`.
+
 ## What changed
 
 The router combines **keyword search, local MiniLM embeddings, and recent dispatch context**. It exposes up to eight workers within a 5,000-character roster budget. Exact worker names and callback sources are protected; short follow-ups can use recent conversation context. A `search_workers` fallback can discover workers outside the first shortlist without reserving slots for unrelated recent workers.
@@ -61,7 +74,7 @@ The latest saved paid comparison uses **12 new cases, twice each, at 1,000 worke
 
 This run used 76.3% fewer input tokens and 75.0% less inference spend. It is a small synthetic comparison: 16 distinct reference workers and 984 templated distractors. Labels are assistant-authored and not independently expert-reviewed. Two repeats do not establish production accuracy or statistically proven latency improvements. The hybrid also adds purpose descriptions, so this comparison does not isolate selection from richer metadata. Cost excludes real worker execution and credit-purchase fees.
 
-Raw measurements and provenance are in [evaluation/results/submission-comparison.json](evaluation/results/submission-comparison.json), `submission-*-live.json`, and `submission-*-scored.json`. Clean installation, frontend production build, backend startup, and local inference evidence are indexed in [clean-checkout.json](evaluation/results/clean-checkout.json). The [earlier pilot](evaluation/REPORT.md) remains separate, including its post-run rubric revisions.
+Raw measurements and provenance are in [evaluation/results/submission-comparison.json](evaluation/results/submission-comparison.json), `submission-*-live.json`, and `submission-*-scored.json`. Clean installation, frontend production build, backend startup, and local inference evidence are indexed in [clean-checkout.json](evaluation/results/clean-checkout.json). The [final evaluation](evaluation/REPORT.md) explains the current results. The [earlier pilot](evaluation/PILOT.md) remains separate, including its post-run rubric revisions.
 
 To recompute a saved score:
 
