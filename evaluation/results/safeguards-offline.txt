@@ -1,6 +1,12 @@
 test_new_task_cannot_reuse_unrelated_existing_worker (test_evaluation_scoring.ScoringTests.test_new_task_cannot_reuse_unrelated_existing_worker) ... ok
 test_notification_is_not_required_to_delegate (test_evaluation_scoring.ScoringTests.test_notification_is_not_required_to_delegate) ... ok
 test_provider_failure_never_counts_as_correct (test_evaluation_scoring.ScoringTests.test_provider_failure_never_counts_as_correct) ... ok
+test_empty_response_is_not_clarification (test_evaluation_scoring.SubmissionScoringTests.test_empty_response_is_not_clarification) ... ok
+test_mismatched_fixture_is_rejected (test_evaluation_scoring.SubmissionScoringTests.test_mismatched_fixture_is_rejected) ... ok
+test_multiple_repeats_are_all_scored (test_evaluation_scoring.SubmissionScoringTests.test_multiple_repeats_are_all_scored) ... ok
+test_saved_action_labels_override_retrieval_relevance (test_evaluation_scoring.SubmissionScoringTests.test_saved_action_labels_override_retrieval_relevance) ... ok
+test_current_runtime_repeat_guard_is_exercised (test_live_evaluator.LiveEvaluatorTests.test_current_runtime_repeat_guard_is_exercised) ... ok
+test_uses_real_runtime_but_never_dispatches_a_worker (test_live_evaluator.LiveEvaluatorTests.test_uses_real_runtime_but_never_dispatches_a_worker) ... ok
 test_dispatch_preserves_existing_name_and_records_recency (test_routing_integration.RoutingIntegrationTests.test_dispatch_preserves_existing_name_and_records_recency) ... ok
 test_user_and_background_runtime_use_new_context_builder (test_routing_integration.RoutingIntegrationTests.test_user_and_background_runtime_use_new_context_builder) ... ok
 test_failed_transport_attempt_still_consumes_budget (test_work_safeguards.AdditionalBudgetTests.test_failed_transport_attempt_still_consumes_budget) ... ok
@@ -26,8 +32,10 @@ test_tool_budget_stops_large_single_response (test_work_safeguards.RuntimeSafegu
 test_cache_and_invalidation (test_worker_retrieval.RetrievalTests.test_cache_and_invalidation) ... ok
 test_concurrent_dispatch_and_selection (test_worker_retrieval.RetrievalTests.test_concurrent_dispatch_and_selection) ... ok
 test_discovery_tool_can_retrieve_nonrecent_worker_without_dispatch (test_worker_retrieval.RetrievalTests.test_discovery_tool_can_retrieve_nonrecent_worker_without_dispatch) ... ok
+test_embedding_failure_recovers_after_fixed_cooldown_under_traffic (test_worker_retrieval.RetrievalTests.test_embedding_failure_recovers_after_fixed_cooldown_under_traffic) ... ok
 test_empty_roster_and_clear (test_worker_retrieval.RetrievalTests.test_empty_roster_and_clear) ... ok
 test_exact_name_and_source_protected (test_worker_retrieval.RetrievalTests.test_exact_name_and_source_protected) ... ok
+test_fallback_search_does_not_reserve_unrelated_recent_workers (test_worker_retrieval.RetrievalTests.test_fallback_search_does_not_reserve_unrelated_recent_workers) ... ok
 test_legacy_migration_only_once_and_deleted_workers_removed (test_worker_retrieval.RetrievalTests.test_legacy_migration_only_once_and_deleted_workers_removed) ... ok
 test_model_change_invalidates_vectors (test_worker_retrieval.RetrievalTests.test_model_change_invalidates_vectors) ... ok
 test_offline_fallback_is_bounded_and_observable (test_worker_retrieval.RetrievalTests.test_offline_fallback_is_bounded_and_observable) ... ok
@@ -38,7 +46,7 @@ test_semantic_paraphrase (test_worker_retrieval.RetrievalTests.test_semantic_par
 test_two_targets (test_worker_retrieval.RetrievalTests.test_two_targets) ... ok
 
 ----------------------------------------------------------------------
-Ran 38 tests in 0.066s
+Ran 46 tests in 0.145s
 
 OK
 

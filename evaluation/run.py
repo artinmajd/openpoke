@@ -42,7 +42,7 @@ def names_in(text):
     return [unescape(x) for x in re.findall(r'<agent name="([^"]*)"', text)]
 
 
-async def live_route(agent, tool_module, messages, registry, key, model, repetitions):
+async def live_route(agent, tool_module, messages, registry, key, model, repetitions, message_type="user"):
     """Exercise the actual application loop; intercept every action tool."""
     import httpx
     from server.agents.interaction_agent import runtime as runtime_module
@@ -102,7 +102,8 @@ async def live_route(agent, tool_module, messages, registry, key, model, repetit
     runtime._execute_tool = safe_tool
     with patch.object(runtime_module, 'prepare_message_with_history', return_value=deepcopy(messages)), patch.object(httpx.AsyncClient, 'post', new=measured_post):
         try:
-            result = await runtime.execute('Synthetic evaluation input; real context was prepared from the fixture.')
+            entry = runtime.handle_agent_message if message_type == 'agent' else runtime.execute
+            result = await entry('Synthetic evaluation input; real context was prepared from the fixture.')
             if not result.success:
                 errors.append(result.error or 'runtime_failed')
         except Exception as exc:
@@ -146,9 +147,9 @@ def main():
     if args.case_ids:
         cases=[c for c in cases if c['id'] in args.case_ids]
     workers=fixture['workers']
-    try:
+    if (repo/'server/services/execution/retrieval.py').exists():
         from server.services.execution.retrieval import WorkerRouter, LocalEmbedder
-    except ImportError:
+    else:
         WorkerRouter=None
     settings=get_settings()
     rows=[]
@@ -211,7 +212,7 @@ def main():
                     if args.live:
                         row['live']=[]
                         for repeat in range(args.repeats):
-                            result=asyncio.run(live_route(agent,tools,messages,registry,settings.openrouter_api_key,settings.interaction_agent_model,repeat))
+                            result=asyncio.run(live_route(agent,tools,messages,registry,settings.openrouter_api_key,settings.interaction_agent_model,repeat,case.get('message_type','user')))
                             chosen=set(result['selected'])
                             result['repeat']=repeat
                             result['correct_route']=judge({**row,'all_worker_names':list(registry)}, result, {case['id']:case.get('action',{})})
@@ -228,15 +229,15 @@ def main():
         lat=[x for r in group for x in r['warm_preparation_ms']]
         live=[l for r in group for l in r.get('live',[])]
         summaries.append({'size':size,'cases':len(group),'mean_target_recall':statistics.mean(r['recall'] for r in reuse) if reuse else None,
-          'all_target_coverage':statistics.mean(r['all_targets_present'] for r in reuse),
-          'mean_candidate_precision':statistics.mean(r['candidate_precision'] for r in reuse),
+          'all_target_coverage':statistics.mean(r['all_targets_present'] for r in reuse) if reuse else None,
+          'mean_candidate_precision':statistics.mean(r['candidate_precision'] for r in reuse) if reuse else None,
           'mean_candidates':statistics.mean(r['candidate_count'] for r in group),
           'mean_roster_token_proxy':statistics.mean(r['roster_token_proxy'] for r in group),
           'mean_prompt_token_proxy':statistics.mean(r['prompt_token_proxy'] for r in group),
           'first_query_p50_ms':statistics.median(r['first_query_preparation_ms'] for r in group),
           'warm_p50_ms':statistics.median(lat),'warm_p95_ms':percentile(lat,.95),
           'live_route_accuracy':statistics.mean(l['correct_route'] for l in live) if live else None,
-          'live_unnecessary_creation_rate':statistics.mean(l['unnecessary_creation'] for l in live if l['unnecessary_creation'] is not None) if live else None,
+          'live_unnecessary_creation_rate':statistics.mean(l['unnecessary_creation'] for l in live if l['unnecessary_creation'] is not None) if any(l['unnecessary_creation'] is not None for l in live) else None,
           'live_input_tokens':sum(l['input_tokens'] for l in live) if live else None,
           'live_provider_cost_usd':sum(l['provider_cost_usd'] for l in live) if live and all(l['provider_cost_usd'] is not None for l in live) else None,
           'live_errors':sum(bool(l['errors']) for l in live) if live else None})
