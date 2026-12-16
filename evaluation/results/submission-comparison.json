@@ -1,0 +1,46 @@
+{
+  "fixture": "evaluation/cases/submission-v1.json",
+  "fixture_sha256": "9e57129bee42dc1268645b6cbad507853f5baf64347715318a29fb4abd55e38a",
+  "evaluator_sha256": "071a88037fe1b6ad2748b1bb9ecbeed884f4e2ff0e121ad16592e2949da2914f",
+  "model": "anthropic/claude-sonnet-4.6",
+  "application_commits": {
+    "baseline": "baebf3a9f1a422eec0863c9cf1265daf9f023518",
+    "hybrid": "44afe9977b809d61da91f75f5fc0c345bfa9051c"
+  },
+  "worker_count": 1000,
+  "distinct_reference_workers": 16,
+  "templated_distractors": 984,
+  "unique_cases": 12,
+  "repeats": 2,
+  "temperature": 0,
+  "max_output_tokens_per_request": 700,
+  "label_source": "Assistant-authored expected actions, frozen before paid execution; not independently expert-reviewed.",
+  "baseline": {
+    "correct": 22,
+    "cases": 24,
+    "route_accuracy": 0.9166666666666666,
+    "input_tokens": 1049674,
+    "provider_cost_usd": 3.221172,
+    "final_provider_errors": 0
+  },
+  "hybrid": {
+    "correct": 24,
+    "cases": 24,
+    "route_accuracy": 1,
+    "input_tokens": 248928,
+    "provider_cost_usd": 0.806304,
+    "final_provider_errors": 0
+  },
+  "input_token_reduction_fraction": 0.7628520855046423,
+  "observed_cost_reduction_fraction": 0.7496861390822968,
+  "combined_observed_cost_usd": 4.027476,
+  "limitations": [
+    "Synthetic roster: 16 distinct reference workers plus 984 templated distractors.",
+    "Two repeats of 12 cases; repeated responses are correlated and do not establish statistical significance.",
+    "Actual Interaction Agent loop and local fallback search; worker execution, conversation writes, and email actions are stubbed.",
+    "Hybrid adds purpose descriptions as well as selection; the comparison cannot isolate each contribution.",
+    "Observed inference spend excludes credit-purchase fees and real worker execution; not a prediction for future usage.",
+    "Automated action scoring checks selected names and presence of replies, not full reply semantics or task completion.",
+    "Earlier pilot labels were revised after results; this separate fixture was frozen before these runs."
+  ]
+}

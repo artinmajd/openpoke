@@ -1,0 +1,9 @@
+{
+  "routes": {
+    "/api/v1/health": 200,
+    "/api/v1/meta": 200,
+    "/api/v1/chat/history": 200
+  },
+  "network_attempts": 0,
+  "startup_and_shutdown": "passed"
+}

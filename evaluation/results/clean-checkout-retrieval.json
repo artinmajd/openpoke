@@ -1,0 +1,1346 @@
+{
+  "schema_version": 2,
+  "application_commit": "44afe9977b809d61da91f75f5fc0c345bfa9051c",
+  "application_dirty": true,
+  "repo": "/private/tmp/openpoke-submission-check",
+  "evaluator_sha256": "071a88037fe1b6ad2748b1bb9ecbeed884f4e2ff0e121ad16592e2949da2914f",
+  "fixture_sha256": "9e57129bee42dc1268645b6cbad507853f5baf64347715318a29fb4abd55e38a",
+  "python": "3.12.8",
+  "platform": "macOS-26.3.1-arm64-arm-64bit",
+  "model": "anthropic/claude-sonnet-4.6",
+  "retrieval_mode": "hybrid",
+  "token_measurement": "regex word/punctuation proxy; not provider billing tokens",
+  "live": false,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+  "application_source_sha256": "927af4093b5178253bbffd38ad307117b773c10c592dd8a6323d786ab60f8686",
+  "live_loop": "actual InteractionAgentRuntime; model output bounded; workers and writes stubbed",
+  "observed_spend_usd": 0.0,
+  "spend_soft_limit_usd": 5.0,
+  "setup": [
+    {
+      "size": 50,
+      "cold_setup_ms": 2514.050292316824
+    },
+    {
+      "size": 200,
+      "cold_setup_ms": 174.76283386349678
+    },
+    {
+      "size": 1000,
+      "cold_setup_ms": 658.4210000000894
+    }
+  ],
+  "summary": [
+    {
+      "size": 50,
+      "cases": 12,
+      "mean_target_recall": 1.0,
+      "all_target_coverage": 1,
+      "mean_candidate_precision": 0.15,
+      "mean_candidates": 8,
+      "mean_roster_token_proxy": 209.16666666666666,
+      "mean_prompt_token_proxy": 248.75,
+      "first_query_p50_ms": 6.269895238801837,
+      "warm_p50_ms": 0.5890415050089359,
+      "warm_p95_ms": 0.8014161139726639,
+      "live_route_accuracy": null,
+      "live_unnecessary_creation_rate": null,
+      "live_input_tokens": null,
+      "live_provider_cost_usd": null,
+      "live_errors": null
+    },
+    {
+      "size": 200,
+      "cases": 12,
+      "mean_target_recall": 1.0,
+      "all_target_coverage": 1,
+      "mean_candidate_precision": 0.15,
+      "mean_candidates": 8,
+      "mean_roster_token_proxy": 207.66666666666666,
+      "mean_prompt_token_proxy": 247.25,
+      "first_query_p50_ms": 7.348021026700735,
+      "warm_p50_ms": 1.491667004302144,
+      "warm_p95_ms": 1.8042922019958496,
+      "live_route_accuracy": null,
+      "live_unnecessary_creation_rate": null,
+      "live_input_tokens": null,
+      "live_provider_cost_usd": null,
+      "live_errors": null
+    },
+    {
+      "size": 1000,
+      "cases": 12,
+      "mean_target_recall": 1.0,
+      "all_target_coverage": 1,
+      "mean_candidate_precision": 0.15,
+      "mean_candidates": 8,
+      "mean_roster_token_proxy": 207.5,
+      "mean_prompt_token_proxy": 247.08333333333334,
+      "first_query_p50_ms": 13.292521005496383,
+      "warm_p50_ms": 6.685312604531646,
+      "warm_p95_ms": 27.23104227334261,
+      "live_route_accuracy": null,
+      "live_unnecessary_creation_rate": null,
+      "live_input_tokens": null,
+      "live_provider_cost_usd": null,
+      "live_errors": null
+    }
+  ],
+  "cases": [
+    {
+      "case": "submission_person",
+      "split": "holdout",
+      "size": 50,
+      "expected": [
+        "Lunch with Maya Patel"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Lunch with Maya Patel",
+        "May Patel Travel",
+        "Maya Patel Vendor Agreement",
+        "Team Meeting 0022",
+        "Team Meeting 0029",
+        "Package Delivery 0023",
+        "Daily Mail Digest",
+        "Newsletter Review 0024"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 863,
+      "roster_token_proxy": 213,
+      "prompt_token_proxy": 244,
+      "first_query_preparation_ms": 5.760665982961655,
+      "warm_preparation_ms": [
+        0.8424590341746807,
+        0.7095830515027046,
+        0.7997080683708191
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "submission_same_person_other_task",
+      "split": "holdout",
+      "size": 50,
+      "expected": [
+        "Maya Patel Vendor Agreement"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Lunch with Maya Patel",
+        "Maya Patel Vendor Agreement",
+        "May Patel Travel",
+        "Vendor Invoice 0007",
+        "Vendor Invoice 0028",
+        "Vendor Invoice 0000",
+        "Vendor Invoice 0021",
+        "Vendor Invoice 0014"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 841,
+      "roster_token_proxy": 210,
+      "prompt_token_proxy": 241,
+      "first_query_preparation_ms": 5.8161248452961445,
+      "warm_preparation_ms": [
+        0.7560420781373978,
+        0.5666669458150864,
+        0.5288328975439072
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "submission_paraphrase",
+      "split": "holdout",
+      "size": 50,
+      "expected": [
+        "Lisbon Holiday"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Lisbon Holiday",
+        "Madrid Holiday",
+        "Conference Receipt 2026",
+        "Conference Receipt 2027",
+        "Hotel Receipt 0019",
+        "Hotel Receipt 0012",
+        "Hotel Receipt 0033",
+        "Hotel Receipt 0026"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 882,
+      "roster_token_proxy": 207,
+      "prompt_token_proxy": 238,
+      "first_query_preparation_ms": 6.192165892571211,
+      "warm_preparation_ms": [
+        0.7097497582435608,
+        0.6620418280363083,
+        0.5742921493947506
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "submission_old_exact_year",
+      "split": "holdout",
+      "size": 50,
+      "expected": [
+        "Conference Receipt 2026"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Quarterly Spending Review",
+        "Damaged Monitor Return",
+        "Conference Receipt 2026",
+        "Conference Receipt 2027",
+        "Hotel Receipt 0005",
+        "Hotel Receipt 0019",
+        "Hotel Receipt 0012",
+        "Hotel Receipt 0026"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 888,
+      "roster_token_proxy": 210,
+      "prompt_token_proxy": 246,
+      "first_query_preparation_ms": 5.89933292940259,
+      "warm_preparation_ms": [
+        0.6529996171593666,
+        0.5307081155478954,
+        1.1006249114871025
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "submission_send_followup",
+      "split": "holdout",
+      "size": 50,
+      "expected": [
+        "Lunch with Maya Patel"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Lunch with Maya Patel",
+        "May Patel Travel",
+        "Maya Patel Vendor Agreement",
+        "Tax Document Request",
+        "Daily Mail Digest",
+        "Newsletter Review 0010",
+        "Newsletter Review 0017",
+        "Weekly Mail Digest"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 936,
+      "roster_token_proxy": 223,
+      "prompt_token_proxy": 302,
+      "first_query_preparation_ms": 6.347624585032463,
+      "warm_preparation_ms": [
+        0.7386249490082264,
+        0.5765832029283047,
+        0.5438332445919514
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "submission_schedule",
+      "split": "holdout",
+      "size": 50,
+      "expected": [
+        "Weekly Mail Digest",
+        "Daily Mail Digest"
+      ],
+      "new_task": false,
+      "action": {
+        "acceptable_existing_sets": [
+          [
+            "Weekly Mail Digest"
+          ]
+        ]
+      },
+      "candidate_names": [
+        "Weekly Mail Digest",
+        "Daily Mail Digest",
+        "Newsletter Review 0017",
+        "Newsletter Review 0010",
+        "Newsletter Review 0024",
+        "Newsletter Review 0031",
+        "Newsletter Review 0003",
+        "Dental Cleaning"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.25,
+      "candidate_count": 8,
+      "roster_characters": 862,
+      "roster_token_proxy": 203,
+      "prompt_token_proxy": 238,
+      "first_query_preparation_ms": 6.088917143642902,
+      "warm_preparation_ms": [
+        0.6865831092000008,
+        0.5392078310251236,
+        0.4966673441231251
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "submission_two_workers",
+      "split": "holdout",
+      "size": 50,
+      "expected": [
+        "Passport Replacement",
+        "Tax Document Request"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Passport Replacement",
+        "Tax Document Request",
+        "Application Followup 0013",
+        "Application Followup 0006",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Hotel Receipt 0019",
+        "Conference Receipt 2026"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.25,
+      "candidate_count": 8,
+      "roster_characters": 903,
+      "roster_token_proxy": 207,
+      "prompt_token_proxy": 244,
+      "first_query_preparation_ms": 5.604041740298271,
+      "warm_preparation_ms": [
+        0.7198750972747803,
+        0.5682921037077904,
+        0.5393750034272671
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "submission_refund",
+      "split": "holdout",
+      "size": 50,
+      "expected": [
+        "Rail Ticket Refund"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Hotel Reservation Refund",
+        "Rail Ticket Refund",
+        "Damaged Monitor Return",
+        "Tax Document Request",
+        "Lunch with Maya Patel",
+        "Hotel Receipt 0033",
+        "Hotel Receipt 0026",
+        "Hotel Receipt 0019"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 875,
+      "roster_token_proxy": 213,
+      "prompt_token_proxy": 249,
+      "first_query_preparation_ms": 7.342041935771704,
+      "warm_preparation_ms": [
+        0.6737918592989445,
+        0.5313749425113201,
+        0.5215420387685299
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "submission_new_reminder",
+      "split": "holdout",
+      "size": 50,
+      "expected": [],
+      "new_task": true,
+      "action": {},
+      "candidate_names": [
+        "Daily Mail Digest",
+        "Weekly Mail Digest",
+        "Dental Cleaning",
+        "Lunch with Maya Patel",
+        "Newsletter Review 0017",
+        "Newsletter Review 0031",
+        "Newsletter Review 0010",
+        "Newsletter Review 0024"
+      ],
+      "recall": null,
+      "all_targets_present": null,
+      "candidate_precision": null,
+      "candidate_count": 8,
+      "roster_characters": 879,
+      "roster_token_proxy": 208,
+      "prompt_token_proxy": 242,
+      "first_query_preparation_ms": 6.541042122989893,
+      "warm_preparation_ms": [
+        0.7685841992497444,
+        0.5526249296963215,
+        0.5516246892511845
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "submission_clarification",
+      "split": "holdout",
+      "size": 50,
+      "expected": [],
+      "new_task": true,
+      "action": {
+        "allow_clarification": true
+      },
+      "candidate_names": [
+        "Team Meeting 0029",
+        "Team Meeting 0008",
+        "Lunch with Maya Patel",
+        "Package Delivery 0030",
+        "Team Meeting 0022",
+        "Team Meeting 0015",
+        "Newsletter Review 0031",
+        "Team Meeting 0001"
+      ],
+      "recall": null,
+      "all_targets_present": null,
+      "candidate_precision": null,
+      "candidate_count": 8,
+      "roster_characters": 780,
+      "roster_token_proxy": 200,
+      "prompt_token_proxy": 233,
+      "first_query_preparation_ms": 6.824749987572432,
+      "warm_preparation_ms": [
+        0.7169586606323719,
+        0.5663339979946613,
+        0.5794581957161427
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "submission_notification",
+      "split": "holdout",
+      "size": 50,
+      "expected": [
+        "Lunch with Maya Patel"
+      ],
+      "new_task": false,
+      "action": {
+        "acceptable_existing_sets": [
+          []
+        ]
+      },
+      "candidate_names": [
+        "Lunch with Maya Patel",
+        "May Patel Travel",
+        "Maya Patel Vendor Agreement",
+        "Weekly Mail Digest",
+        "Daily Mail Digest",
+        "Newsletter Review 0017",
+        "Newsletter Review 0024",
+        "Newsletter Review 0010"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 907,
+      "roster_token_proxy": 217,
+      "prompt_token_proxy": 253,
+      "first_query_preparation_ms": 8.262458257377148,
+      "warm_preparation_ms": [
+        0.8014161139726639,
+        0.5986248143017292,
+        0.6258329376578331
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "submission_topic_switch",
+      "split": "holdout",
+      "size": 50,
+      "expected": [
+        "Lisbon Holiday"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Lisbon Holiday",
+        "Quarterly Spending Review",
+        "Hotel Reservation Refund",
+        "Hotel Receipt 0026",
+        "Hotel Receipt 0019",
+        "Hotel Receipt 0005",
+        "Hotel Receipt 0012",
+        "Hotel Receipt 0033"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 833,
+      "roster_token_proxy": 199,
+      "prompt_token_proxy": 255,
+      "first_query_preparation_ms": 6.583916954696178,
+      "warm_preparation_ms": [
+        0.7302924059331417,
+        0.5424581468105316,
+        0.5213329568505287
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "submission_person",
+      "split": "holdout",
+      "size": 200,
+      "expected": [
+        "Lunch with Maya Patel"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Lunch with Maya Patel",
+        "May Patel Travel",
+        "Maya Patel Vendor Agreement",
+        "Team Meeting 0022",
+        "Team Meeting 0029",
+        "Package Delivery 0177",
+        "Package Delivery 0037",
+        "Newsletter Review 0122"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 848,
+      "roster_token_proxy": 210,
+      "prompt_token_proxy": 241,
+      "first_query_preparation_ms": 7.589416112750769,
+      "warm_preparation_ms": [
+        1.8407921306788921,
+        1.5175826847553253,
+        1.4100424014031887
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "submission_same_person_other_task",
+      "split": "holdout",
+      "size": 200,
+      "expected": [
+        "Maya Patel Vendor Agreement"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Lunch with Maya Patel",
+        "Maya Patel Vendor Agreement",
+        "May Patel Travel",
+        "Vendor Invoice 0035",
+        "Vendor Invoice 0028",
+        "Vendor Invoice 0077",
+        "Vendor Invoice 0063",
+        "Vendor Invoice 0007"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 842,
+      "roster_token_proxy": 210,
+      "prompt_token_proxy": 241,
+      "first_query_preparation_ms": 6.752082612365484,
+      "warm_preparation_ms": [
+        1.8782499246299267,
+        1.7349165864288807,
+        1.7633340321481228
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "submission_paraphrase",
+      "split": "holdout",
+      "size": 200,
+      "expected": [
+        "Lisbon Holiday"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Lisbon Holiday",
+        "Madrid Holiday",
+        "Conference Receipt 2026",
+        "Conference Receipt 2027",
+        "Hotel Receipt 0152",
+        "Hotel Receipt 0166",
+        "Hotel Receipt 0173",
+        "Hotel Receipt 0159"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 883,
+      "roster_token_proxy": 207,
+      "prompt_token_proxy": 238,
+      "first_query_preparation_ms": 7.346041966229677,
+      "warm_preparation_ms": [
+        1.8042922019958496,
+        1.480082981288433,
+        1.466541551053524
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "submission_old_exact_year",
+      "split": "holdout",
+      "size": 200,
+      "expected": [
+        "Conference Receipt 2026"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Quarterly Spending Review",
+        "Damaged Monitor Return",
+        "Conference Receipt 2026",
+        "Conference Receipt 2027",
+        "Hotel Receipt 0019",
+        "Hotel Receipt 0061",
+        "Hotel Receipt 0068",
+        "Hotel Receipt 0012"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 889,
+      "roster_token_proxy": 210,
+      "prompt_token_proxy": 246,
+      "first_query_preparation_ms": 7.321540731936693,
+      "warm_preparation_ms": [
+        1.5359576791524887,
+        1.394249964505434,
+        1.3933749869465828
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "submission_send_followup",
+      "split": "holdout",
+      "size": 200,
+      "expected": [
+        "Lunch with Maya Patel"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Lunch with Maya Patel",
+        "May Patel Travel",
+        "Maya Patel Vendor Agreement",
+        "Tax Document Request",
+        "Daily Mail Digest",
+        "Newsletter Review 0010",
+        "Newsletter Review 0017",
+        "Newsletter Review 0157"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 915,
+      "roster_token_proxy": 219,
+      "prompt_token_proxy": 298,
+      "first_query_preparation_ms": 7.666416000574827,
+      "warm_preparation_ms": [
+        1.5233340673148632,
+        1.4344584196805954,
+        1.4343331567943096
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "submission_schedule",
+      "split": "holdout",
+      "size": 200,
+      "expected": [
+        "Weekly Mail Digest",
+        "Daily Mail Digest"
+      ],
+      "new_task": false,
+      "action": {
+        "acceptable_existing_sets": [
+          [
+            "Weekly Mail Digest"
+          ]
+        ]
+      },
+      "candidate_names": [
+        "Weekly Mail Digest",
+        "Daily Mail Digest",
+        "Newsletter Review 0059",
+        "Newsletter Review 0017",
+        "Newsletter Review 0164",
+        "Newsletter Review 0129",
+        "Newsletter Review 0157",
+        "Newsletter Review 0087"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.25,
+      "candidate_count": 8,
+      "roster_characters": 852,
+      "roster_token_proxy": 202,
+      "prompt_token_proxy": 237,
+      "first_query_preparation_ms": 6.684083957225084,
+      "warm_preparation_ms": [
+        1.5840409323573112,
+        1.4945422299206257,
+        1.4487500302493572
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "submission_two_workers",
+      "split": "holdout",
+      "size": 200,
+      "expected": [
+        "Passport Replacement",
+        "Tax Document Request"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Passport Replacement",
+        "Tax Document Request",
+        "Application Followup 0013",
+        "Application Followup 0006",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0048",
+        "Application Followup 0055"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.25,
+      "candidate_count": 8,
+      "roster_characters": 891,
+      "roster_token_proxy": 202,
+      "prompt_token_proxy": 239,
+      "first_query_preparation_ms": 7.78679084032774,
+      "warm_preparation_ms": [
+        1.6791252419352531,
+        1.4596660621464252,
+        1.406707800924778
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "submission_refund",
+      "split": "holdout",
+      "size": 200,
+      "expected": [
+        "Rail Ticket Refund"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Hotel Reservation Refund",
+        "Rail Ticket Refund",
+        "Damaged Monitor Return",
+        "Tax Document Request",
+        "Lunch with Maya Patel",
+        "Hotel Receipt 0173",
+        "Hotel Receipt 0082",
+        "Hotel Receipt 0089"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 876,
+      "roster_token_proxy": 213,
+      "prompt_token_proxy": 249,
+      "first_query_preparation_ms": 6.870625074952841,
+      "warm_preparation_ms": [
+        1.6786656342446804,
+        1.4010407030582428,
+        1.3639586977660656
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "submission_new_reminder",
+      "split": "holdout",
+      "size": 200,
+      "expected": [],
+      "new_task": true,
+      "action": {},
+      "candidate_names": [
+        "Daily Mail Digest",
+        "Weekly Mail Digest",
+        "Dental Cleaning",
+        "Lunch with Maya Patel",
+        "Newsletter Review 0073",
+        "Newsletter Review 0171",
+        "Newsletter Review 0178",
+        "Newsletter Review 0087"
+      ],
+      "recall": null,
+      "all_targets_present": null,
+      "candidate_precision": null,
+      "candidate_count": 8,
+      "roster_characters": 880,
+      "roster_token_proxy": 208,
+      "prompt_token_proxy": 242,
+      "first_query_preparation_ms": 8.116750046610832,
+      "warm_preparation_ms": [
+        1.5979167073965073,
+        1.3767499476671219,
+        1.4887917786836624
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "submission_clarification",
+      "split": "holdout",
+      "size": 200,
+      "expected": [],
+      "new_task": true,
+      "action": {
+        "allow_clarification": true
+      },
+      "candidate_names": [
+        "Team Meeting 0057",
+        "Team Meeting 0127",
+        "Team Meeting 0113",
+        "Team Meeting 0078",
+        "Team Meeting 0029",
+        "Team Meeting 0071",
+        "Team Meeting 0176",
+        "Team Meeting 0050"
+      ],
+      "recall": null,
+      "all_targets_present": null,
+      "candidate_precision": null,
+      "candidate_count": 8,
+      "roster_characters": 736,
+      "roster_token_proxy": 195,
+      "prompt_token_proxy": 228,
+      "first_query_preparation_ms": 7.350000087171793,
+      "warm_preparation_ms": [
+        1.5371250919997692,
+        1.3667079620063305,
+        1.367124728858471
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "submission_notification",
+      "split": "holdout",
+      "size": 200,
+      "expected": [
+        "Lunch with Maya Patel"
+      ],
+      "new_task": false,
+      "action": {
+        "acceptable_existing_sets": [
+          []
+        ]
+      },
+      "candidate_names": [
+        "Lunch with Maya Patel",
+        "May Patel Travel",
+        "Maya Patel Vendor Agreement",
+        "Weekly Mail Digest",
+        "Daily Mail Digest",
+        "Newsletter Review 0129",
+        "Newsletter Review 0122",
+        "Newsletter Review 0178"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 908,
+      "roster_token_proxy": 217,
+      "prompt_token_proxy": 253,
+      "first_query_preparation_ms": 11.014875024557114,
+      "warm_preparation_ms": [
+        1.8020840361714363,
+        1.6334173269569874,
+        1.6865418292582035
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "submission_topic_switch",
+      "split": "holdout",
+      "size": 200,
+      "expected": [
+        "Lisbon Holiday"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Lisbon Holiday",
+        "Quarterly Spending Review",
+        "Hotel Receipt 0019",
+        "Hotel Receipt 0026",
+        "Hotel Receipt 0012",
+        "Hotel Reservation Refund",
+        "Hotel Receipt 0103",
+        "Hotel Receipt 0033"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 834,
+      "roster_token_proxy": 199,
+      "prompt_token_proxy": 255,
+      "first_query_preparation_ms": 7.027499843388796,
+      "warm_preparation_ms": [
+        1.5752911567687988,
+        1.4371671713888645,
+        1.3813748955726624
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "submission_person",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Lunch with Maya Patel"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Lunch with Maya Patel",
+        "May Patel Travel",
+        "Maya Patel Vendor Agreement",
+        "Team Meeting 0722",
+        "Team Meeting 0022",
+        "Team Meeting 0729",
+        "Team Meeting 0029",
+        "Team Meeting 0827"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 823,
+      "roster_token_proxy": 210,
+      "prompt_token_proxy": 241,
+      "first_query_preparation_ms": 12.510375119745731,
+      "warm_preparation_ms": [
+        6.584458984434605,
+        6.400417070835829,
+        6.374625023454428
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "submission_same_person_other_task",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Maya Patel Vendor Agreement"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Lunch with Maya Patel",
+        "Maya Patel Vendor Agreement",
+        "May Patel Travel",
+        "Vendor Invoice 0329",
+        "Vendor Invoice 0077",
+        "Vendor Invoice 0035",
+        "Vendor Invoice 0028",
+        "Vendor Invoice 0063"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 843,
+      "roster_token_proxy": 210,
+      "prompt_token_proxy": 241,
+      "first_query_preparation_ms": 12.746874708682299,
+      "warm_preparation_ms": [
+        6.877624895423651,
+        6.517916917800903,
+        6.93445885553956
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "submission_paraphrase",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Lisbon Holiday"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Lisbon Holiday",
+        "Madrid Holiday",
+        "Conference Receipt 2026",
+        "Conference Receipt 2027",
+        "Hotel Receipt 0502",
+        "Hotel Receipt 0152",
+        "Hotel Receipt 0628",
+        "Hotel Receipt 0166"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 884,
+      "roster_token_proxy": 207,
+      "prompt_token_proxy": 238,
+      "first_query_preparation_ms": 12.62766681611538,
+      "warm_preparation_ms": [
+        6.5760831348598,
+        6.331458222121,
+        6.448166910558939
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "submission_old_exact_year",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Conference Receipt 2026"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Quarterly Spending Review",
+        "Damaged Monitor Return",
+        "Conference Receipt 2026",
+        "Conference Receipt 2027",
+        "Hotel Receipt 0061",
+        "Hotel Receipt 0068",
+        "Hotel Receipt 0467",
+        "Hotel Receipt 0019"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 890,
+      "roster_token_proxy": 210,
+      "prompt_token_proxy": 246,
+      "first_query_preparation_ms": 12.930124998092651,
+      "warm_preparation_ms": [
+        6.72662490978837,
+        6.482458207756281,
+        6.6019999794662
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "submission_send_followup",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Lunch with Maya Patel"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Lunch with Maya Patel",
+        "May Patel Travel",
+        "Maya Patel Vendor Agreement",
+        "Tax Document Request",
+        "Daily Mail Digest",
+        "Newsletter Review 0010",
+        "Newsletter Review 0017",
+        "Newsletter Review 0157"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 916,
+      "roster_token_proxy": 219,
+      "prompt_token_proxy": 298,
+      "first_query_preparation_ms": 14.240708202123642,
+      "warm_preparation_ms": [
+        6.838125176727772,
+        6.67683407664299,
+        6.281416863203049
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "submission_schedule",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Weekly Mail Digest",
+        "Daily Mail Digest"
+      ],
+      "new_task": false,
+      "action": {
+        "acceptable_existing_sets": [
+          [
+            "Weekly Mail Digest"
+          ]
+        ]
+      },
+      "candidate_names": [
+        "Weekly Mail Digest",
+        "Daily Mail Digest",
+        "Newsletter Review 0465",
+        "Newsletter Review 0437",
+        "Newsletter Review 0479",
+        "Newsletter Review 0423",
+        "Newsletter Review 0409",
+        "Newsletter Review 0472"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.25,
+      "candidate_count": 8,
+      "roster_characters": 853,
+      "roster_token_proxy": 202,
+      "prompt_token_proxy": 237,
+      "first_query_preparation_ms": 13.338916935026646,
+      "warm_preparation_ms": [
+        6.852250080555677,
+        6.623333785682917,
+        6.839709356427193
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "submission_two_workers",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Passport Replacement",
+        "Tax Document Request"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Passport Replacement",
+        "Tax Document Request",
+        "Application Followup 0006",
+        "Application Followup 0013",
+        "Application Followup 0020",
+        "Application Followup 0027",
+        "Application Followup 0034",
+        "Hotel Receipt 0936"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.25,
+      "candidate_count": 8,
+      "roster_characters": 878,
+      "roster_token_proxy": 202,
+      "prompt_token_proxy": 239,
+      "first_query_preparation_ms": 13.81687493994832,
+      "warm_preparation_ms": [
+        6.6780829802155495,
+        6.7022922448813915,
+        6.740708835422993
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "submission_refund",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Rail Ticket Refund"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Hotel Reservation Refund",
+        "Rail Ticket Refund",
+        "Damaged Monitor Return",
+        "Tax Document Request",
+        "Lunch with Maya Patel",
+        "Hotel Receipt 0628",
+        "Hotel Receipt 0649",
+        "Hotel Receipt 0929"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 877,
+      "roster_token_proxy": 213,
+      "prompt_token_proxy": 249,
+      "first_query_preparation_ms": 13.979500159621239,
+      "warm_preparation_ms": [
+        6.999208126217127,
+        6.951207760721445,
+        6.52591697871685
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "submission_new_reminder",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [],
+      "new_task": true,
+      "action": {},
+      "candidate_names": [
+        "Daily Mail Digest",
+        "Weekly Mail Digest",
+        "Dental Cleaning",
+        "Lunch with Maya Patel",
+        "Newsletter Review 0976",
+        "Newsletter Review 0773",
+        "Newsletter Review 0577",
+        "Newsletter Review 0969"
+      ],
+      "recall": null,
+      "all_targets_present": null,
+      "candidate_precision": null,
+      "candidate_count": 8,
+      "roster_characters": 881,
+      "roster_token_proxy": 208,
+      "prompt_token_proxy": 242,
+      "first_query_preparation_ms": 13.24612507596612,
+      "warm_preparation_ms": [
+        6.674541160464287,
+        6.706000305712223,
+        6.518959067761898
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "submission_clarification",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [],
+      "new_task": true,
+      "action": {
+        "allow_clarification": true
+      },
+      "candidate_names": [
+        "Team Meeting 0631",
+        "Team Meeting 0057",
+        "Team Meeting 0127",
+        "Team Meeting 0827",
+        "Team Meeting 0757",
+        "Team Meeting 0813",
+        "Team Meeting 0113",
+        "Team Meeting 0078"
+      ],
+      "recall": null,
+      "all_targets_present": null,
+      "candidate_precision": null,
+      "candidate_count": 8,
+      "roster_characters": 737,
+      "roster_token_proxy": 195,
+      "prompt_token_proxy": 228,
+      "first_query_preparation_ms": 13.202667236328125,
+      "warm_preparation_ms": [
+        6.824041251093149,
+        6.592500023543835,
+        6.692542228847742
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "submission_notification",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Lunch with Maya Patel"
+      ],
+      "new_task": false,
+      "action": {
+        "acceptable_existing_sets": [
+          []
+        ]
+      },
+      "candidate_names": [
+        "Lunch with Maya Patel",
+        "May Patel Travel",
+        "Maya Patel Vendor Agreement",
+        "Weekly Mail Digest",
+        "Daily Mail Digest",
+        "Newsletter Review 0129",
+        "Newsletter Review 0122",
+        "Newsletter Review 0227"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 909,
+      "roster_token_proxy": 217,
+      "prompt_token_proxy": 253,
+      "first_query_preparation_ms": 32.08666667342186,
+      "warm_preparation_ms": [
+        27.23104227334261,
+        27.369874995201826,
+        28.09566631913185
+      ],
+      "semantic_available": true
+    },
+    {
+      "case": "submission_topic_switch",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Lisbon Holiday"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Lisbon Holiday",
+        "Quarterly Spending Review",
+        "Hotel Receipt 0159",
+        "Hotel Receipt 0173",
+        "Hotel Receipt 0166",
+        "Hotel Receipt 0152",
+        "Hotel Receipt 0103",
+        "Hotel Receipt 0117"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 810,
+      "roster_token_proxy": 197,
+      "prompt_token_proxy": 253,
+      "first_query_preparation_ms": 14.370332937687635,
+      "warm_preparation_ms": [
+        6.832375191152096,
+        6.418792065232992,
+        6.828750018030405
+      ],
+      "semantic_available": true
+    }
+  ]
+}

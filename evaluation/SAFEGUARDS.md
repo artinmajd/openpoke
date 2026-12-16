@@ -1,6 +1,6 @@
 # Agent loop safeguards — offline validation
 
-The development branch adds deterministic control-flow safeguards. The runnable baseline and original worktrees are unchanged. These additions have not been evaluated with new live model calls; the earlier paid routing comparison in REPORT.md predates them.
+The development branch adds deterministic control-flow safeguards. The runnable baseline and original worktrees are unchanged. The earlier pilot in REPORT.md predates these additions. A separate frozen-case comparison now exercises the current Interaction Agent loop with real model calls and simulated worker actions; see `results/submission-comparison.json`. Budget exhaustion, callback cycles, and repeated-search stopping are validated deterministically offline.
 
 ## Behavior
 
@@ -41,4 +41,4 @@ Tests cover:
 - Worker tools are not executed if the chain stops while a model response is pending.
 - Earlier retrieval, prompt-construction, routing-integration, and evaluator-scoring regression tests.
 
-Tests validate stopping behavior and accounting, not the quality of the real model's responses to the warning. No new claim of model accuracy or cost reduction is made for these safeguards, and no paid evaluation was rerun.
+The 46-test suite validates stopping behavior and accounting with zero network attempts. The new paid routing comparison covers normal routing through the guarded runtime; it does not deliberately force every safeguard or validate the quality of real-model responses to stop warnings. Cost and action-score changes cannot be attributed to safeguards alone.

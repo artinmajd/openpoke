@@ -1,0 +1,59 @@
+{
+  "application_commit": "44afe9977b809d61da91f75f5fc0c345bfa9051c",
+  "python": "3.12.8",
+  "node": "v22.18.0",
+  "npm": "10.9.3",
+  "source": "Fresh local git clone of codex/agent-retrieval into /private/tmp/openpoke-submission-check",
+  "credentials_or_existing_runtime_data_copied": false,
+  "checks": [
+    {
+      "command": "python3.12 -m venv .venv",
+      "status": "passed"
+    },
+    {
+      "command": ".venv/bin/python -m pip install -r server/requirements-retrieval-lock.txt",
+      "status": "passed"
+    },
+    {
+      "command": ".venv/bin/python tests/run_offline.py",
+      "status": "passed",
+      "tests": 46,
+      "network_attempts": 0,
+      "evidence": "clean-checkout-tests.txt"
+    },
+    {
+      "command": "npm ci --prefix web",
+      "status": "passed"
+    },
+    {
+      "command": "npm run build --prefix web",
+      "status": "passed",
+      "evidence": "clean-checkout-build.txt"
+    },
+    {
+      "command": ".venv/bin/python -m server.services.execution.prepare_embeddings",
+      "status": "passed",
+      "download": "Pinned public model files; no paid inference"
+    },
+    {
+      "command": "HF_HUB_OFFLINE=1 .venv/bin/python evaluation/run.py --repo . --fixture evaluation/cases/submission-v1.json --sizes 50 200 1000 --output /tmp/retrieval.json",
+      "status": "passed",
+      "evidence": "clean-checkout-retrieval.json"
+    },
+    {
+      "check": "FastAPI startup/shutdown and health/meta/history endpoints with sockets blocked",
+      "status": "passed",
+      "evidence": "clean-checkout-smoke.json"
+    },
+    {
+      "check": "Real local vector retrieval with socket connections blocked",
+      "status": "passed",
+      "network_attempts": 0,
+      "evidence": "clean-checkout-local-embeddings.json"
+    }
+  ],
+  "tracked_changes_after_checks": [
+    "evaluation/results/safeguards-offline.txt (test output timing only)"
+  ],
+  "application_source_sha256": "927af4093b5178253bbffd38ad307117b773c10c592dd8a6323d786ab60f8686"
+}

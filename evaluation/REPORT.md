@@ -1,6 +1,6 @@
 # OpenPoke worker discovery evaluation
 
-Subsequent loop safeguards and their offline validation are documented in [SAFEGUARDS.md](SAFEGUARDS.md). The live measurements below predate those safeguards and have not been rerun.
+This is the earlier pilot, retained with its original results and rubric history. Subsequent safeguards are documented in [SAFEGUARDS.md](SAFEGUARDS.md). A separate comparison on new, predeclared cases exercises the current runtime; its raw measurements are indexed in [results/submission-comparison.json](results/submission-comparison.json) and the README. The live measurements below predate the safeguards.
 
 ## What changed
 

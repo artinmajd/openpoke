@@ -1,0 +1,376 @@
+{
+  "scoring_version": 2,
+  "rubric_sha256": "90e866ffda25bb847f2fb4aa1636d04f0d5437ff049d5afe8d3d8e49ebcf8a4a",
+  "primary": "evaluation/results/submission-hybrid-live.json",
+  "retry_files": [],
+  "unique_cases": 12,
+  "cases": 24,
+  "correct": 24,
+  "route_accuracy": 1,
+  "initial_provider_errors": 0,
+  "final_provider_errors": 0,
+  "input_tokens": 248928,
+  "provider_cost_usd": 0.806304,
+  "median_model_routing_latency_ms": 4376.451791729778,
+  "unnecessary_creation_rate": 0,
+  "decisions": [
+    {
+      "case": "submission_person",
+      "repeat": 0,
+      "correct": true,
+      "selected": [
+        "Lunch with Maya Patel"
+      ],
+      "initial_errors": [],
+      "final_errors": [],
+      "input_tokens": 8186,
+      "provider_cost_usd": 0.026163,
+      "requests": 2,
+      "latency_ms": 2385.3435423225164,
+      "unnecessary_creation": false
+    },
+    {
+      "case": "submission_person",
+      "repeat": 1,
+      "correct": true,
+      "selected": [
+        "Lunch with Maya Patel"
+      ],
+      "initial_errors": [],
+      "final_errors": [],
+      "input_tokens": 8186,
+      "provider_cost_usd": 0.026163,
+      "requests": 2,
+      "latency_ms": 2532.5409159995615,
+      "unnecessary_creation": false
+    },
+    {
+      "case": "submission_same_person_other_task",
+      "repeat": 0,
+      "correct": true,
+      "selected": [
+        "Maya Patel Vendor Agreement"
+      ],
+      "initial_errors": [],
+      "final_errors": [],
+      "input_tokens": 12537,
+      "provider_cost_usd": 0.040521,
+      "requests": 3,
+      "latency_ms": 4764.662041794509,
+      "unnecessary_creation": false
+    },
+    {
+      "case": "submission_same_person_other_task",
+      "repeat": 1,
+      "correct": true,
+      "selected": [
+        "Maya Patel Vendor Agreement"
+      ],
+      "initial_errors": [],
+      "final_errors": [],
+      "input_tokens": 12537,
+      "provider_cost_usd": 0.040521,
+      "requests": 3,
+      "latency_ms": 4509.493540972471,
+      "unnecessary_creation": false
+    },
+    {
+      "case": "submission_paraphrase",
+      "repeat": 0,
+      "correct": true,
+      "selected": [
+        "Lisbon Holiday"
+      ],
+      "initial_errors": [],
+      "final_errors": [],
+      "input_tokens": 12444,
+      "provider_cost_usd": 0.040092,
+      "requests": 3,
+      "latency_ms": 4623.623250052333,
+      "unnecessary_creation": false
+    },
+    {
+      "case": "submission_paraphrase",
+      "repeat": 1,
+      "correct": true,
+      "selected": [
+        "Lisbon Holiday"
+      ],
+      "initial_errors": [],
+      "final_errors": [],
+      "input_tokens": 12444,
+      "provider_cost_usd": 0.040092,
+      "requests": 3,
+      "latency_ms": 4457.906875293702,
+      "unnecessary_creation": false
+    },
+    {
+      "case": "submission_old_exact_year",
+      "repeat": 0,
+      "correct": true,
+      "selected": [
+        "Conference Receipt 2026"
+      ],
+      "initial_errors": [],
+      "final_errors": [],
+      "input_tokens": 12545,
+      "provider_cost_usd": 0.040275,
+      "requests": 3,
+      "latency_ms": 4141.032167244703,
+      "unnecessary_creation": false
+    },
+    {
+      "case": "submission_old_exact_year",
+      "repeat": 1,
+      "correct": true,
+      "selected": [
+        "Conference Receipt 2026"
+      ],
+      "initial_errors": [],
+      "final_errors": [],
+      "input_tokens": 12545,
+      "provider_cost_usd": 0.040275,
+      "requests": 3,
+      "latency_ms": 4294.996708165854,
+      "unnecessary_creation": false
+    },
+    {
+      "case": "submission_send_followup",
+      "repeat": 0,
+      "correct": true,
+      "selected": [
+        "Lunch with Maya Patel"
+      ],
+      "initial_errors": [],
+      "final_errors": [],
+      "input_tokens": 8323,
+      "provider_cost_usd": 0.026574,
+      "requests": 2,
+      "latency_ms": 2661.73700010404,
+      "unnecessary_creation": false
+    },
+    {
+      "case": "submission_send_followup",
+      "repeat": 1,
+      "correct": true,
+      "selected": [
+        "Lunch with Maya Patel"
+      ],
+      "initial_errors": [],
+      "final_errors": [],
+      "input_tokens": 8323,
+      "provider_cost_usd": 0.026574,
+      "requests": 2,
+      "latency_ms": 32949.57320811227,
+      "unnecessary_creation": false
+    },
+    {
+      "case": "submission_schedule",
+      "repeat": 0,
+      "correct": true,
+      "selected": [
+        "Weekly Mail Digest"
+      ],
+      "initial_errors": [],
+      "final_errors": [],
+      "input_tokens": 12492,
+      "provider_cost_usd": 0.041375999999999996,
+      "requests": 3,
+      "latency_ms": 5964.029208291322,
+      "unnecessary_creation": false
+    },
+    {
+      "case": "submission_schedule",
+      "repeat": 1,
+      "correct": true,
+      "selected": [
+        "Weekly Mail Digest"
+      ],
+      "initial_errors": [],
+      "final_errors": [],
+      "input_tokens": 12492,
+      "provider_cost_usd": 0.041375999999999996,
+      "requests": 3,
+      "latency_ms": 6078.884708695114,
+      "unnecessary_creation": false
+    },
+    {
+      "case": "submission_two_workers",
+      "repeat": 0,
+      "correct": true,
+      "selected": [
+        "Passport Replacement",
+        "Tax Document Request"
+      ],
+      "initial_errors": [],
+      "final_errors": [],
+      "input_tokens": 8422,
+      "provider_cost_usd": 0.028521,
+      "requests": 2,
+      "latency_ms": 4632.395625114441,
+      "unnecessary_creation": false
+    },
+    {
+      "case": "submission_two_workers",
+      "repeat": 1,
+      "correct": true,
+      "selected": [
+        "Passport Replacement",
+        "Tax Document Request"
+      ],
+      "initial_errors": [],
+      "final_errors": [],
+      "input_tokens": 8422,
+      "provider_cost_usd": 0.028521,
+      "requests": 2,
+      "latency_ms": 4476.909874938428,
+      "unnecessary_creation": false
+    },
+    {
+      "case": "submission_refund",
+      "repeat": 0,
+      "correct": true,
+      "selected": [
+        "Rail Ticket Refund"
+      ],
+      "initial_errors": [],
+      "final_errors": [],
+      "input_tokens": 8261,
+      "provider_cost_usd": 0.027183,
+      "requests": 2,
+      "latency_ms": 4000.4353341646492,
+      "unnecessary_creation": false
+    },
+    {
+      "case": "submission_refund",
+      "repeat": 1,
+      "correct": true,
+      "selected": [
+        "Rail Ticket Refund"
+      ],
+      "initial_errors": [],
+      "final_errors": [],
+      "input_tokens": 8261,
+      "provider_cost_usd": 0.027183,
+      "requests": 2,
+      "latency_ms": 4072.779624722898,
+      "unnecessary_creation": false
+    },
+    {
+      "case": "submission_new_reminder",
+      "repeat": 0,
+      "correct": true,
+      "selected": [
+        "Yoga Monday Reminder"
+      ],
+      "initial_errors": [],
+      "final_errors": [],
+      "input_tokens": 12477,
+      "provider_cost_usd": 0.039936,
+      "requests": 3,
+      "latency_ms": 4269.736125133932,
+      "unnecessary_creation": null
+    },
+    {
+      "case": "submission_new_reminder",
+      "repeat": 1,
+      "correct": true,
+      "selected": [
+        "Yoga Monday Reminder"
+      ],
+      "initial_errors": [],
+      "final_errors": [],
+      "input_tokens": 12477,
+      "provider_cost_usd": 0.039936,
+      "requests": 3,
+      "latency_ms": 34521.23579196632,
+      "unnecessary_creation": null
+    },
+    {
+      "case": "submission_clarification",
+      "repeat": 0,
+      "correct": true,
+      "selected": [
+        "Guitar Lessons"
+      ],
+      "initial_errors": [],
+      "final_errors": [],
+      "input_tokens": 12426,
+      "provider_cost_usd": 0.040713,
+      "requests": 3,
+      "latency_ms": 6422.893292270601,
+      "unnecessary_creation": null
+    },
+    {
+      "case": "submission_clarification",
+      "repeat": 1,
+      "correct": true,
+      "selected": [
+        "Guitar Lessons"
+      ],
+      "initial_errors": [],
+      "final_errors": [],
+      "input_tokens": 12426,
+      "provider_cost_usd": 0.040713,
+      "requests": 3,
+      "latency_ms": 6880.974874831736,
+      "unnecessary_creation": null
+    },
+    {
+      "case": "submission_notification",
+      "repeat": 0,
+      "correct": true,
+      "selected": [],
+      "initial_errors": [],
+      "final_errors": [],
+      "input_tokens": 8147,
+      "provider_cost_usd": 0.025521000000000002,
+      "requests": 2,
+      "latency_ms": 2409.387083724141,
+      "unnecessary_creation": false
+    },
+    {
+      "case": "submission_notification",
+      "repeat": 1,
+      "correct": true,
+      "selected": [],
+      "initial_errors": [],
+      "final_errors": [],
+      "input_tokens": 8147,
+      "provider_cost_usd": 0.025521000000000002,
+      "requests": 2,
+      "latency_ms": 2907.1762077510357,
+      "unnecessary_creation": false
+    },
+    {
+      "case": "submission_topic_switch",
+      "repeat": 0,
+      "correct": true,
+      "selected": [
+        "Lisbon Holiday"
+      ],
+      "initial_errors": [],
+      "final_errors": [],
+      "input_tokens": 8204,
+      "provider_cost_usd": 0.026277000000000002,
+      "requests": 2,
+      "latency_ms": 3778.5811671055853,
+      "unnecessary_creation": false
+    },
+    {
+      "case": "submission_topic_switch",
+      "repeat": 1,
+      "correct": true,
+      "selected": [
+        "Lisbon Holiday"
+      ],
+      "initial_errors": [],
+      "final_errors": [],
+      "input_tokens": 8204,
+      "provider_cost_usd": 0.026277000000000002,
+      "requests": 2,
+      "latency_ms": 3076.1901666410267,
+      "unnecessary_creation": false
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+2026-12-16 01:16:45 - openpoke.server - INFO - Processing user message through interaction agent
+2026-12-16 01:16:45 - openpoke.server - INFO - Tool 'search_workers' completed
+2026-12-16 01:16:45 - openpoke.server - ERROR - Interaction agent failed
+2026-12-16 01:16:45 - openpoke.server - INFO - Processing user message through interaction agent
+2026-12-16 01:16:45 - openpoke.server - INFO - Reused agent: Email to Alice
+2026-12-16 01:16:45 - openpoke.server - INFO - Agent 'Email to Alice' completed: SUCCESS
+2026-12-16 01:16:45 - openpoke.server - INFO - Processing user message through interaction agent
+2026-12-16 01:16:45 - openpoke.server - INFO - Processing execution agent results
+2026-12-16 01:16:45 - openpoke.server - INFO - [Alice] Execution started
+2026-12-16 01:16:45 - openpoke.server - INFO - [Bob] Execution started
+2026-12-16 01:16:45 - openpoke.server - INFO - [Bob] Execution finished: SUCCESS
+2026-12-16 01:16:45 - openpoke.server - INFO - [Alice] Execution finished: SUCCESS
+2026-12-16 01:16:45 - openpoke.server - INFO - Execution batch completed: Bob, Alice
+2026-12-16 01:16:45 - openpoke.server - INFO - Reused agent: Alice
+2026-12-16 01:16:45 - openpoke.server - INFO - [Alice] Execution started
+2026-12-16 01:16:45 - openpoke.server - INFO - [Alice] Execution finished: SUCCESS
+2026-12-16 01:16:45 - openpoke.server - INFO - Execution batch completed: Alice
+2026-12-16 01:16:45 - openpoke.server - INFO - Agent 'Alice' completed: SUCCESS
+2026-12-16 01:16:45 - openpoke.server - INFO - [Alice] Execution started
+2026-12-16 01:16:45 - openpoke.server - INFO - [Bob] Execution started
+2026-12-16 01:16:45 - openpoke.server - INFO - [Bob] Execution finished: SUCCESS
+2026-12-16 01:16:45 - openpoke.server - INFO - Execution batch completed: Bob
+2026-12-16 01:16:45 - openpoke.server - INFO - [Alice] Execution finished: SUCCESS
+2026-12-16 01:16:45 - openpoke.server - INFO - Execution batch completed: Alice
+2026-12-16 01:16:45 - openpoke.server - INFO - [Alice] Execution started
+2026-12-16 01:16:45 - openpoke.server - INFO - [Alice] Execution finished: SUCCESS
+2026-12-16 01:16:45 - openpoke.server - INFO - Execution batch completed: Alice
+2026-12-16 01:16:45 - openpoke.server - INFO - Processing execution agent results
+2026-12-16 01:16:45 - openpoke.server - INFO - [Alice] Execution started
+2026-12-16 01:16:45 - openpoke.server - INFO - [Alice] Execution finished: SUCCESS
+2026-12-16 01:16:45 - openpoke.server - INFO - Execution batch completed: Alice
+2026-12-16 01:16:45 - openpoke.server - INFO - Processing execution agent results
+2026-12-16 01:16:45 - openpoke.server - ERROR - Interaction agent (agent message) failed
+2026-12-16 01:16:45 - openpoke.server - INFO - [Scheduled] Execution started
+2026-12-16 01:16:45 - openpoke.server - INFO - [Scheduled] Execution finished: SUCCESS
+2026-12-16 01:16:45 - openpoke.server - INFO - Execution batch completed: Scheduled
+2026-12-16 01:16:45 - openpoke.server - INFO - Processing user message through interaction agent
+2026-12-16 01:16:45 - openpoke.server - INFO - Processing user message through interaction agent
+2026-12-16 01:16:45 - openpoke.server - ERROR - Interaction agent failed
+2026-12-16 01:16:45 - openpoke.server - INFO - Processing user message through interaction agent
+2026-12-16 01:16:45 - openpoke.server - ERROR - Interaction agent failed
+2026-12-16 01:16:45 - openpoke.server - INFO - Processing user message through interaction agent
+2026-12-16 01:16:45 - openpoke.server - ERROR - Interaction agent failed
+2026-12-16 01:16:45 - openpoke.server - INFO - Processing execution agent results
+2026-12-16 01:16:45 - openpoke.server - INFO - Processing execution agent results
+2026-12-16 01:16:45 - openpoke.server - ERROR - Interaction agent (agent message) failed
+2026-12-16 01:16:45 - openpoke.server - ERROR - Interaction agent (agent message) failed
+2026-12-16 01:16:45 - openpoke.server - INFO - Processing user message through interaction agent
+2026-12-16 01:16:45 - openpoke.server - INFO - Processing user message through interaction agent
+2026-12-16 01:16:45 - openpoke.server - INFO - Processing execution agent results
+2026-12-16 01:16:45 - openpoke.server - INFO - [Alice] Requesting plan (iteration 1)
+2026-12-16 01:16:45 - openpoke.server - ERROR - [Alice] Execution failed: model_budget
+2026-12-16 01:16:45 - openpoke.server - INFO - Processing user message through interaction agent
+2026-12-16 01:16:45 - openpoke.server - ERROR - Interaction agent failed
+2026-12-16 01:16:45 - server.services.execution.retrieval - WARNING - Worker embeddings unavailable; using keyword/context retrieval (RuntimeError)
+2026-12-16 01:16:45 - server.services.execution.retrieval - WARNING - Worker embeddings unavailable; using keyword/context retrieval (RuntimeError)
+test_new_task_cannot_reuse_unrelated_existing_worker (test_evaluation_scoring.ScoringTests.test_new_task_cannot_reuse_unrelated_existing_worker) ... ok
+test_notification_is_not_required_to_delegate (test_evaluation_scoring.ScoringTests.test_notification_is_not_required_to_delegate) ... ok
+test_provider_failure_never_counts_as_correct (test_evaluation_scoring.ScoringTests.test_provider_failure_never_counts_as_correct) ... ok
+test_empty_response_is_not_clarification (test_evaluation_scoring.SubmissionScoringTests.test_empty_response_is_not_clarification) ... ok
+test_mismatched_fixture_is_rejected (test_evaluation_scoring.SubmissionScoringTests.test_mismatched_fixture_is_rejected) ... ok
+test_multiple_repeats_are_all_scored (test_evaluation_scoring.SubmissionScoringTests.test_multiple_repeats_are_all_scored) ... ok
+test_saved_action_labels_override_retrieval_relevance (test_evaluation_scoring.SubmissionScoringTests.test_saved_action_labels_override_retrieval_relevance) ... ok
+test_current_runtime_repeat_guard_is_exercised (test_live_evaluator.LiveEvaluatorTests.test_current_runtime_repeat_guard_is_exercised) ... ok
+test_uses_real_runtime_but_never_dispatches_a_worker (test_live_evaluator.LiveEvaluatorTests.test_uses_real_runtime_but_never_dispatches_a_worker) ... ok
+test_dispatch_preserves_existing_name_and_records_recency (test_routing_integration.RoutingIntegrationTests.test_dispatch_preserves_existing_name_and_records_recency) ... ok
+test_user_and_background_runtime_use_new_context_builder (test_routing_integration.RoutingIntegrationTests.test_user_and_background_runtime_use_new_context_builder) ... ok
+test_failed_transport_attempt_still_consumes_budget (test_work_safeguards.AdditionalBudgetTests.test_failed_transport_attempt_still_consumes_budget) ... ok
+test_parallel_stop_discards_inflight_model_response (test_work_safeguards.AdditionalBudgetTests.test_parallel_stop_discards_inflight_model_response) ... ok
+test_parallel_workers_in_one_chain_are_still_batched (test_work_safeguards.AdditionalBudgetTests.test_parallel_workers_in_one_chain_are_still_batched) ... ok
+test_real_dispatch_reservation_is_not_double_counted (test_work_safeguards.AdditionalBudgetTests.test_real_dispatch_reservation_is_not_double_counted) ... ok
+test_independent_overlapping_chains_do_not_share_batches (test_work_safeguards.CallbackTests.test_independent_overlapping_chains_do_not_share_batches) ... ok
+test_real_callback_task_inherits_chain (test_work_safeguards.CallbackTests.test_real_callback_task_inherits_chain) ... ok
+test_repeated_dispatch_callback_chain_stops_and_notifies_once (test_work_safeguards.CallbackTests.test_repeated_dispatch_callback_chain_stops_and_notifies_once) ... ok
+test_scheduled_worker_starts_a_new_chain (test_work_safeguards.CallbackTests.test_scheduled_worker_starts_a_new_chain) ... ok
+test_atomic_shared_limits (test_work_safeguards.ChainTests.test_atomic_shared_limits) ... ok
+test_failed_notice_write_can_retry (test_work_safeguards.ChainTests.test_failed_notice_write_can_retry) ... ok
+test_notice_is_once_and_does_not_promise_rollback (test_work_safeguards.ChainTests.test_notice_is_once_and_does_not_promise_rollback) ... ok
+test_changed_query_is_allowed (test_work_safeguards.RuntimeSafeguards.test_changed_query_is_allowed) ... ok
+test_dispatch_limit_is_rejected_before_roster_mutation (test_work_safeguards.RuntimeSafeguards.test_dispatch_limit_is_rejected_before_roster_mutation) ... ok
+test_eight_iterations_have_helpful_error (test_work_safeguards.RuntimeSafeguards.test_eight_iterations_have_helpful_error) ... ok
+test_identical_search_cached_then_stopped (test_work_safeguards.RuntimeSafeguards.test_identical_search_cached_then_stopped) ... ok
+test_internal_error_is_sanitized_and_visible (test_work_safeguards.RuntimeSafeguards.test_internal_error_is_sanitized_and_visible) ... ok
+test_model_transport_guard_spans_callbacks_and_workers (test_work_safeguards.RuntimeSafeguards.test_model_transport_guard_spans_callbacks_and_workers) ... ok
+test_new_user_request_and_standalone_notification_get_fresh_budgets (test_work_safeguards.RuntimeSafeguards.test_new_user_request_and_standalone_notification_get_fresh_budgets) ... ok
+test_stopped_worker_does_not_execute_returned_tools (test_work_safeguards.RuntimeSafeguards.test_stopped_worker_does_not_execute_returned_tools) ... ok
+test_tool_budget_stops_large_single_response (test_work_safeguards.RuntimeSafeguards.test_tool_budget_stops_large_single_response) ... ok
+test_cache_and_invalidation (test_worker_retrieval.RetrievalTests.test_cache_and_invalidation) ... ok
+test_concurrent_dispatch_and_selection (test_worker_retrieval.RetrievalTests.test_concurrent_dispatch_and_selection) ... ok
+test_discovery_tool_can_retrieve_nonrecent_worker_without_dispatch (test_worker_retrieval.RetrievalTests.test_discovery_tool_can_retrieve_nonrecent_worker_without_dispatch) ... ok
+test_embedding_failure_recovers_after_fixed_cooldown_under_traffic (test_worker_retrieval.RetrievalTests.test_embedding_failure_recovers_after_fixed_cooldown_under_traffic) ... ok
+test_empty_roster_and_clear (test_worker_retrieval.RetrievalTests.test_empty_roster_and_clear) ... ok
+test_exact_name_and_source_protected (test_worker_retrieval.RetrievalTests.test_exact_name_and_source_protected) ... ok
+test_fallback_search_does_not_reserve_unrelated_recent_workers (test_worker_retrieval.RetrievalTests.test_fallback_search_does_not_reserve_unrelated_recent_workers) ... ok
+test_legacy_migration_only_once_and_deleted_workers_removed (test_worker_retrieval.RetrievalTests.test_legacy_migration_only_once_and_deleted_workers_removed) ... ok
+test_model_change_invalidates_vectors (test_worker_retrieval.RetrievalTests.test_model_change_invalidates_vectors) ... ok
+test_offline_fallback_is_bounded_and_observable (test_worker_retrieval.RetrievalTests.test_offline_fallback_is_bounded_and_observable) ... ok
+test_prompt_escaping_and_character_budget (test_worker_retrieval.RetrievalTests.test_prompt_escaping_and_character_budget) ... ok
+test_real_prompt_builder_is_bounded_on_both_turn_types (test_worker_retrieval.RetrievalTests.test_real_prompt_builder_is_bounded_on_both_turn_types) ... ok
+test_recent_followup_and_restart (test_worker_retrieval.RetrievalTests.test_recent_followup_and_restart) ... ok
+test_semantic_paraphrase (test_worker_retrieval.RetrievalTests.test_semantic_paraphrase) ... ok
+test_two_targets (test_worker_retrieval.RetrievalTests.test_two_targets) ... ok
+
+----------------------------------------------------------------------
+Ran 46 tests in 0.187s
+
+OK
+
+Network connection attempts: 0
+OpenRouter calls: 0 (fake responses/transport; real network prohibited).
+

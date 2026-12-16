@@ -1,12 +1,20 @@
-# OpenPoke take-home: bounded worker discovery
+# OpenPoke: bounded worker discovery
 
-The original Interaction Agent receives every saved worker name on each turn. This branch replaces that full roster with a small, relevant shortlist while preserving access to older workers.
+[OpenPoke](https://github.com/shlokkhemani/openpoke) is an open-source personal assistant with a FastAPI backend, a Next.js chat interface, persistent execution agents, reminders, and Gmail integration. The Interaction Agent talks with the user and delegates work to those execution agents (workers).
 
-The solution combines **keyword search, local MiniLM embeddings, and recent dispatch context**. It exposes up to eight workers within a 5,000-character roster budget. A fallback search can discover workers outside the first shortlist. Shared request/callback budgets and repeated-search detection bound runaway work and provide helpful errors.
+The original Interaction Agent receives every saved worker name on each turn. This take-home branch replaces that full roster with a small, relevant shortlist while preserving access to older workers.
+
+## What changed
+
+The router combines **keyword search, local MiniLM embeddings, and recent dispatch context**. It exposes up to eight workers within a 5,000-character roster budget. Exact worker names and callback sources are protected; short follow-ups can use recent conversation context. A `search_workers` fallback can discover workers outside the first shortlist without reserving slots for unrelated recent workers.
+
+The original JSON roster still owns worker identity. An ignored local SQLite file caches purpose descriptions, recency, and embeddings. Embeddings run on CPU; no vector database service or embedding API is required. If embeddings fail, keyword/context retrieval remains available and semantic search retries after a cooldown. Clearing chat history clears the cache too.
+
+Shared model-call, dispatch, and tool budgets bound a request and its callbacks. Repeated identical searches reuse a result once, then stop on the third attempt. Stops produce one helpful notice per chain. See [safeguard behavior and limits](evaluation/SAFEGUARDS.md).
 
 ## Review and test without API keys
 
-Tested with **Python 3.12 and Node 22**. From this branch's checkout:
+The clean setup was verified with **Python 3.12 and Node 22**. From this branch's checkout:
 
 ```sh
 python3.12 -m venv .venv
@@ -14,144 +22,78 @@ python3.12 -m venv .venv
 .venv/bin/python tests/run_offline.py
 ```
 
-The tests block network connections, substitute dummy credentials, and use simulated model responses and worker actions. No OpenRouter account or Gmail connection is needed. Results are saved under `evaluation/results/`.
+All **46 tests pass with zero network attempts**. The runner substitutes dummy credentials, blocks connections before test discovery, and simulates model responses and worker actions. No OpenRouter account or Gmail connection is needed.
 
-To evaluate actual local semantic retrieval, download the pinned public model once, then run the saved cases:
+To evaluate real local semantic retrieval, download the pinned public model once, then run the saved cases:
 
 ```sh
 .venv/bin/python -m server.services.execution.prepare_embeddings
-HF_HUB_OFFLINE=1 .venv/bin/python evaluation/run.py --repo . --fixture evaluation/cases/submission-v1.json --output /tmp/openpoke-retrieval.json
+HF_HUB_OFFLINE=1 .venv/bin/python evaluation/run.py --repo . --fixture evaluation/cases/submission-v1.json --sizes 50 200 1000 --output /tmp/openpoke-hybrid.json
 ```
 
-This runs embeddings locally and does not call OpenRouter. The download transfers public model files only.
+The download transfers public model files only. Subsequent embedding inference was also verified with socket connections blocked. Model/cache files live under ignored `server/data/`.
 
-For the same comparison against the unchanged runnable baseline:
+## Compare with the baseline
+
+`openpoke-original` preserves exact upstream code. `openpoke-baseline-v1` adds model/API setup compatibility changes and reproducibility files, with original routing behavior. Use the same evaluator and fixture for both; do not copy evaluation code into the baseline. See [COMPARISON.md](COMPARISON.md) for separate app ports and worktrees.
+
+If a baseline checkout does not already exist:
 
 ```sh
 git worktree add --detach ../openpoke-baseline openpoke-baseline-v1
-HF_HUB_OFFLINE=1 .venv/bin/python evaluation/run.py --repo ../openpoke-baseline --fixture evaluation/cases/submission-v1.json --output /tmp/openpoke-baseline.json
 ```
 
-Live evaluation is optional and costs money. `--live` exercises the selected worktree's actual Interaction Agent loop while stubbing worker execution, email operations, and conversation writes. Expected actions are saved in the fixture before running; do not infer them from baseline output. `--max-cost-usd` stops after observed provider spend reaches a soft limit; an in-flight request may exceed it.
+Then run:
 
-## What to inspect
+```sh
+.venv/bin/python evaluation/run.py --repo ../openpoke-baseline --fixture evaluation/cases/submission-v1.json --sizes 1000 --output /tmp/openpoke-baseline.json
+```
 
-- `server/agents/interaction_agent/agent.py`: the entry point replacing full-roster rendering.
-- `server/services/execution/retrieval.py`: keyword/vector fusion, recent context, local cache, and fallback behavior.
-- `server/work_chain.py`: shared model/dispatch/tool budgets and once-per-chain stop notices.
-- `tests/`: deterministic regression tests; `evaluation/cases/`: saved reference cases.
-- `evaluation/results/`: raw measurements. The earlier pilot and its limitations are described in `evaluation/REPORT.md`; safeguards are described in `evaluation/SAFEGUARDS.md`.
+The latest saved paid comparison uses **12 new cases, twice each, at 1,000 workers**. Expected actions were frozen before execution; baseline choices are not ground truth. Both variants use Claude Sonnet 4.6 through their actual Interaction Agent loop. Worker execution, email operations, and conversation writes are simulated.
 
-`openpoke-original` preserves the exact upstream commit. `openpoke-baseline-v1` adds only setup compatibility changes and reproducibility files; see `COMPARISON.md`. The first-instruction worker descriptions can become stale, and current evaluations are synthetic. We do not claim production accuracy or statistically proven latency improvements.
+| Metric | Runnable baseline | Hybrid |
+|---|---:|---:|
+| Workers shown per turn | 1,000 | 8 |
+| Routing actions matching expectations | 22/24 | 24/24 |
+| Provider-measured input tokens | 1,049,674 | 248,928 |
+| Observed inference spend | $3.221172 | $0.806304 |
+| Provider errors | 0 | 0 |
 
----
+This run used 76.3% fewer input tokens and 75.0% less inference spend. It is a small synthetic comparison: 16 distinct reference workers and 984 templated distractors. Labels are assistant-authored and not independently expert-reviewed. Two repeats do not establish production accuracy or statistically proven latency improvements. The hybrid also adds purpose descriptions, so this comparison does not isolate selection from richer metadata. Cost excludes real worker execution and credit-purchase fees.
 
-# OpenPoke 🌴
+Raw measurements and provenance are in [evaluation/results/submission-comparison.json](evaluation/results/submission-comparison.json), `submission-*-live.json`, and `submission-*-scored.json`. Clean installation, frontend production build, backend startup, and local inference evidence are indexed in [clean-checkout.json](evaluation/results/clean-checkout.json). The [earlier pilot](evaluation/REPORT.md) remains separate, including its post-run rubric revisions.
 
-OpenPoke is a simplified, open-source take on [Interaction Company’s](https://interaction.co/about) [Poke](https://poke.com/) assistant—built to show how a multi-agent orchestration stack can feel genuinely useful. It keeps the handful of things Poke is great at (email triage, reminders, and persistent agents) while staying easy to spin up locally.
+To recompute a saved score:
 
-- Multi-agent FastAPI backend that mirrors Poke's interaction/execution split, powered by [OpenRouter](https://openrouter.ai/).
-- Gmail tooling via [Composio](https://composio.dev/) for drafting/replying/forwarding without leaving chat.
-- Trigger scheduler and background watchers for reminders and "important email" alerts.
-- Next.js web UI that proxies everything through the shared `.env`, so plugging in API keys is the only setup.
+```sh
+.venv/bin/python evaluation/score.py --input evaluation/results/submission-hybrid-live.json --fixture evaluation/cases/submission-v1.json --output /tmp/openpoke-hybrid-score.json
+```
 
-## Requirements
-- Python 3.10+
-- Node.js 18+
-- npm 9+
+Live evaluation is optional and costs money. Add `--live --repeats 2 --max-cost-usd 2` to an evaluator command to exercise the actual model loop with actions simulated. The dollar limit is a soft stop based on observed provider usage; an in-flight request may exceed it. Test behavior without `--live` first.
 
-## Quickstart
-1. **Clone and enter the repo.**
-   ```bash
-   git clone https://github.com/shlokkhemani/OpenPoke
-   cd OpenPoke
-   ```
-2. **Create a shared env file.** Copy the template and open it in your editor:
-   ```bash
-   cp .env.example .env
-   ```
-3. **Get your API keys and add them to `.env`:**
-   
-   **OpenRouter (Required)**
-   - Create an account at [openrouter.ai](https://openrouter.ai/)
-   - Generate an API key
-   - Replace `your_openrouter_api_key_here` with your actual key in `.env`
-   
-   **Composio (Required for Gmail)**
-   - Sign in at [composio.dev](https://composio.dev/)
-   - Create an API key
-   - Set up Gmail integration and get your auth config ID
-   - Replace `your_composio_api_key_here` and `your_gmail_auth_config_id_here` in `.env`
-4. **(Required) Create and activate a Python 3.10+ virtualenv:**
-   ```bash
-   # Ensure you're using Python 3.10+
-   python3.10 -m venv .venv
-   source .venv/bin/activate
-   
-   # Verify Python version (should show 3.10+)
-   python --version
-   ```
-   On Windows (PowerShell):
-   ```powershell
-   # Use Python 3.10+ (adjust path as needed)
-   python3.10 -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   
-   # Verify Python version
-   python --version
-   ```
+## Run the app
 
-5. **Install backend dependencies:**
-   ```bash
-   pip install -r server/requirements.txt
-   ```
-6. **Install frontend dependencies:**
-   ```bash
-   npm install --prefix web
-   ```
-7. **Start the FastAPI server:**
-   ```bash
-   python -m server.server --reload
-   ```
-8. **Start the Next.js app (new terminal):**
-   ```bash
-   npm run dev --prefix web
-   ```
-9. **Connect Gmail for email workflows.** With both services running, open [http://localhost:3000](http://localhost:3000), head to *Settings → Gmail*, and complete the Composio OAuth flow. This step is required for email drafting, replies, and the important-email monitor.
+After installing the backend dependencies above:
 
-The web app proxies API calls to the Python server using the values in `.env`, so keeping both processes running is required for end-to-end flows.
+1. Copy `.env.example` to `.env` and add an OpenRouter key. Add Composio credentials to use Gmail; keep credentials out of tracked files.
+2. Run `.venv/bin/python -m server.services.execution.prepare_embeddings` once. Without the model, keyword/context fallback remains available.
+3. Run `npm ci --prefix web`.
+4. Start the backend: `.venv/bin/python -m server.server --host 127.0.0.1 --port 8001`.
+5. In another terminal, start the frontend: `npm run dev --prefix web -- --hostname 127.0.0.1 --port 3000`.
+6. Open [localhost:3000](http://localhost:3000). For email workflows, connect Gmail under **Settings → Gmail**.
 
-## Project Layout
-- `server/` – FastAPI application and agents
-- `web/` – Next.js app
-- `server/data/` – runtime data (ignored by git)
+The web app reads the shared `.env`; set `PY_SERVER_URL=http://127.0.0.1:8001` if needed. Run only one Gmail-connected backend at a time, because each starts its own watcher and reminder scheduler.
 
-## License
+`OPENPOKE_WORKER_SHORTLIST_SIZE` (1–20, default 8) and `OPENPOKE_WORKER_RECENT_SLOTS` (default 2, capped at half the shortlist) configure selection. Restart the backend after configuration or code changes.
+
+## Where to read the code
+
+- `server/agents/interaction_agent/agent.py`: replaces full-roster rendering in prompt preparation.
+- `server/services/execution/retrieval.py`: local cache, keyword/vector fusion, recency, and bounded rendering.
+- `server/agents/interaction_agent/tools.py`: fallback search and dispatch metadata.
+- `server/work_chain.py` and the agent runtimes: shared budgets, repeated-search handling, and helpful stop notices.
+- `tests/`: deterministic regression cases. `evaluation/cases/`: saved reference labels. `evaluation/run.py` and `score.py`: measurement and action scoring.
+
+Remaining limits: descriptions come from the first worker instruction and can become stale; old-roster migration and embedding warmup add cold-start work; exact vector search is linear in roster size; budgets are process-local operation counts, not wall-clock or account-wide spending limits. Routing tests do not prove Gmail delivery or full task completion. These limits are explicit follow-up work rather than hidden accuracy guarantees.
+
 MIT — see [LICENSE](LICENSE).
-
-## Hybrid worker discovery (take-home implementation)
-
-The development branch replaces the full worker roster in Interaction Agent prompts with a bounded hybrid shortlist. The original and runnable baseline are preserved in separate Git worktrees; see [COMPARISON.md](COMPARISON.md).
-
-Install the local embedding runtime and download the pinned model once:
-
-```sh
-pip install -r server/requirements-retrieval.txt
-python -m server.services.execution.prepare_embeddings
-```
-
-`server/requirements-retrieval-lock.txt` records the exact tested development dependencies. The baseline dependency snapshot remains unchanged. Model files, worker metadata, and cached vectors live under ignored `server/data/`. No embedding API key or vector database service is required. Existing worker logs supply short purpose descriptions on first migration; migration can add cold-start time for a large old roster.
-
-By default, each turn exposes up to eight workers, including up to two recently dispatched workers, with a 5,000-character roster-section budget. `OPENPOKE_WORKER_SHORTLIST_SIZE` (1–20) and `OPENPOKE_WORKER_RECENT_SLOTS` control those limits. The Interaction Agent can use `search_workers` to discover workers beyond its initial shortlist. Clearing chat history also clears the retrieval metadata and vectors. If the local model is not installed, keyword/context search stays available and the prompt marks semantic retrieval as unavailable.
-
-Saved test cases, per-case metrics, paid-model routing results, limitations, and reproduction commands are in [evaluation/REPORT.md](evaluation/REPORT.md). Both worktrees are evaluated by the same suite; no evaluation files need to be copied into the pinned baseline.
-
-## Agent loop safeguards
-
-The development version bounds a request and its worker callbacks with shared model-call, dispatch, and coordinator-tool budgets. Repeated identical worker searches within a run reuse the first result once, then stop on the third attempt. Stops produce one helpful chat notice per chain. See [evaluation/SAFEGUARDS.md](evaluation/SAFEGUARDS.md) for defaults, remaining limitations, and tests.
-
-Run all regression tests with network connections prohibited:
-
-```sh
-.venv/bin/python tests/run_offline.py
-```
