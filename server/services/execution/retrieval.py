@@ -10,7 +10,6 @@ from dataclasses import dataclass
 from functools import lru_cache
 from hashlib import sha256
 from html import escape
-import json
 import logging
 import math
 from pathlib import Path
@@ -121,11 +120,11 @@ class WorkerRouter:
             db.execute('DELETE FROM workers')
             db.execute('DELETE FROM embeddings')
             self._query_cache.clear()
+            self._retry_after = 0.0
+            self.last_error = None
 
     def _vectors(self, records: list[Worker], query: str):
         import numpy as np
-        if time.monotonic() < self._retry_after:
-            raise RuntimeError('Local embedding model unavailable; retry deferred')
         key = self.embedder.key
         texts = [w.name + '\n' + w.description for w in records]
         fingerprints = [sha256((key + '\n' + text).encode()).hexdigest() for text in texts]
@@ -150,7 +149,7 @@ class WorkerRouter:
             raise ValueError('Non-finite embedding similarity')
         return scores.tolist()
 
-    def select(self, query: str, transcript: str = '', message_type: str = 'user', limit: int | None = None) -> Selection:
+    def select(self, query: str, transcript: str = '', message_type: str = 'user', limit: int | None = None, include_recent: bool = True) -> Selection:
         with self._lock:
             with self._db() as db:
                 records = [Worker(*r) for r in db.execute('SELECT name,description,last_used FROM workers ORDER BY name')]
@@ -178,11 +177,12 @@ class WorkerRouter:
                 lexical.append(score)
             semantic = [0.0]*len(records)
             available = False
-            if self.mode not in {'keyword','recent'}:
+            if self.mode not in {'keyword','recent'} and time.monotonic() >= self._retry_after:
                 try:
                     semantic = self._vectors(records, search_text)
                     available = True
                     self.last_error = None
+                    self._retry_after = 0.0
                 except Exception as exc:
                     self.last_error = type(exc).__name__
                     self._retry_after = time.monotonic() + 60
@@ -206,7 +206,7 @@ class WorkerRouter:
                 source = [i for i,w in enumerate(records) if re.search(r'\[(?:SUCCESS|FAILED)\] '+re.escape(w.name)+r':', query)]
             recent = sorted([i for i,w in enumerate(records) if w.last_used], key=lambda i: -records[i].last_used)
             protected = list(dict.fromkeys(source + explicit))
-            if self.mode == 'hybrid':
+            if self.mode == 'hybrid' and include_recent:
                 protected += [i for i in recent[:self.recent_slots] if i not in protected]
             order = sorted(range(len(records)), key=lambda i: (-fused[i],records[i].name))
             if self.mode == 'recent':

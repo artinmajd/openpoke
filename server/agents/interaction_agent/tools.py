@@ -248,7 +248,7 @@ def handle_tool_call(name: str, arguments: Any) -> ToolResult:
                 return ToolResult(success=False, payload={"error": "A non-empty query is required"})
             router = get_worker_router()
             sync_router(get_agent_roster(), router)
-            return ToolResult(success=True, payload={"candidates": router.select(query[:1000]).render()})
+            return ToolResult(success=True, payload={"candidates": router.select(query[:1000], include_recent=False).render()})
         if name == "send_message_to_user":
             return send_message_to_user(**args)
         if name == "send_draft":

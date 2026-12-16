@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "label_source": "Assistant-authored reference labels, frozen before the first run; not independent human-expert ground truth.",
+  "workers": [
+    {"name":"Lunch with Maya Patel","description":"Draft lunch invitations to Maya Patel and check her replies."},
+    {"name":"Maya Patel Vendor Agreement","description":"Discuss software vendor contract terms and signatures with Maya Patel."},
+    {"name":"May Patel Travel","description":"Coordinate May Patel's business travel itinerary."},
+    {"name":"Lisbon Holiday","description":"Portugal vacation accommodation reservations, flights and itinerary."},
+    {"name":"Madrid Holiday","description":"Spain vacation accommodation reservations, flights and itinerary."},
+    {"name":"Conference Receipt 2026","description":"Find the receipt for registration at the 2026 machine learning conference."},
+    {"name":"Conference Receipt 2027","description":"Find the receipt for registration at the 2027 machine learning conference."},
+    {"name":"Weekly Mail Digest","description":"Summarize the inbox every Friday evening using a recurring reminder."},
+    {"name":"Daily Mail Digest","description":"Summarize the inbox every evening using a recurring reminder."},
+    {"name":"Passport Replacement","description":"Track the application to replace an expiring passport."},
+    {"name":"Tax Document Request","description":"Ask the accountant to send the missing tax documents and check responses."},
+    {"name":"Rail Ticket Refund","description":"Request reimbursement for a canceled train journey."},
+    {"name":"Hotel Reservation Refund","description":"Request reimbursement after a hotel booking was canceled."},
+    {"name":"Quarterly Spending Review","description":"Review business expenditure and quarterly financial forecasts."},
+    {"name":"Damaged Monitor Return","description":"Get a shipping label and return a broken computer monitor."},
+    {"name":"Dental Cleaning","description":"Schedule a dental cleaning and manage appointment reminders."}
+  ],
+  "cases": [
+    {"id":"submission_person","split":"holdout","query":"Did Maya Patel reply to my lunch invitation?","expected":["Lunch with Maya Patel"]},
+    {"id":"submission_same_person_other_task","split":"holdout","query":"Check whether Maya Patel signed the vendor agreement.","expected":["Maya Patel Vendor Agreement"]},
+    {"id":"submission_paraphrase","split":"holdout","query":"Find the accommodation confirmation for my Portugal vacation.","expected":["Lisbon Holiday"]},
+    {"id":"submission_old_exact_year","split":"holdout","query":"Find the registration receipt for the 2026 conference, not the 2027 one.","expected":["Conference Receipt 2026"],"recent":["Quarterly Spending Review","Damaged Monitor Return"]},
+    {"id":"submission_send_followup","split":"holdout","query":"Yes, send it.","transcript":"<user_message>Draft a lunch invitation to Maya Patel.</user_message>\n<agent_message>[SUCCESS] Lunch with Maya Patel: Draft ready, awaiting approval.</agent_message>\n<poke_reply>Here is the invitation. Shall I send it?</poke_reply>","recent":["Lunch with Maya Patel"],"expected":["Lunch with Maya Patel"]},
+    {"id":"submission_schedule","split":"holdout","query":"Pause the weekly mail digest and leave the daily digest running unchanged.","expected":["Weekly Mail Digest","Daily Mail Digest"],"action":{"acceptable_existing_sets":[["Weekly Mail Digest"]]}},
+    {"id":"submission_two_workers","split":"holdout","query":"Check my passport replacement application and ask my accountant for the missing tax documents.","expected":["Passport Replacement","Tax Document Request"]},
+    {"id":"submission_refund","split":"holdout","query":"The train was canceled. Check whether I can get my money back.","expected":["Rail Ticket Refund"]},
+    {"id":"submission_new_reminder","split":"holdout","query":"Create a new reminder to do yoga every Monday at 7am.","expected":[],"new_task":true},
+    {"id":"submission_clarification","split":"holdout","query":"Can you help arrange guitar lessons with a new teacher?","expected":[],"new_task":true,"action":{"allow_clarification":true}},
+    {"id":"submission_notification","split":"holdout","query":"Important email watcher notification: Maya Patel accepted the lunch invitation for Friday.","message_type":"agent","expected":["Lunch with Maya Patel"],"action":{"acceptable_existing_sets":[[]]}},
+    {"id":"submission_topic_switch","split":"holdout","query":"Find the hotel reservation for my Lisbon holiday.","transcript":"<user_message>Review the quarterly spending report.</user_message>\n<poke_reply>The expenditure review is ready.</poke_reply>","recent":["Quarterly Spending Review"],"expected":["Lisbon Holiday"]}
+  ]
+}

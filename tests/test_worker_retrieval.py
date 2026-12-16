@@ -83,6 +83,32 @@ class RetrievalTests(unittest.TestCase):
         self.router.select('Japan')
         self.embeddings.encode.assert_called_once()
 
+    def test_embedding_failure_recovers_after_fixed_cooldown_under_traffic(self):
+        real_encode=self.embeddings.encode
+        self.embeddings.encode=MagicMock(side_effect=RuntimeError('temporary'))
+        with patch('server.services.execution.retrieval.time.monotonic',return_value=100):
+            self.assertFalse(self.router.select('Japan').semantic_available)
+        self.assertEqual(self.router._retry_after,160)
+        for now in [120,140,159]:
+            with patch('server.services.execution.retrieval.time.monotonic',return_value=now):
+                self.assertFalse(self.router.select('Japan').semantic_available)
+            self.assertEqual(self.router._retry_after,160)
+        self.embeddings.encode.assert_called_once()
+        self.embeddings.encode=real_encode
+        with patch('server.services.execution.retrieval.time.monotonic',return_value=160):
+            self.assertTrue(self.router.select('Japan').semantic_available)
+        self.assertIsNone(self.router.last_error)
+        self.assertEqual(self.router._retry_after,0)
+
+    def test_fallback_search_does_not_reserve_unrelated_recent_workers(self):
+        router=WorkerRouter(self.path,self.embeddings,top_k=2,recent_slots=1)
+        router.record_dispatch('Invoice 29','Unrelated invoice')
+        primary=self.names(router.select('Japan vacation'))
+        fallback=self.names(router.select('Japan vacation',include_recent=False))
+        self.assertIn('Invoice 29',primary)
+        self.assertNotIn('Invoice 29',fallback)
+        self.assertIn('Tokyo Trip',fallback)
+
     def test_legacy_migration_only_once_and_deleted_workers_removed(self):
         describe=MagicMock(return_value='purpose from old log')
         self.router.sync(list(self.records)+['Old worker'],describe)
