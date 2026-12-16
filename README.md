@@ -97,3 +97,13 @@ python -m server.services.execution.prepare_embeddings
 By default, each turn exposes up to eight workers, including up to two recently dispatched workers, with a 5,000-character roster-section budget. `OPENPOKE_WORKER_SHORTLIST_SIZE` (1–20) and `OPENPOKE_WORKER_RECENT_SLOTS` control those limits. The Interaction Agent can use `search_workers` to discover workers beyond its initial shortlist. Clearing chat history also clears the retrieval metadata and vectors. If the local model is not installed, keyword/context search stays available and the prompt marks semantic retrieval as unavailable.
 
 Saved test cases, per-case metrics, paid-model routing results, limitations, and reproduction commands are in [evaluation/REPORT.md](evaluation/REPORT.md). Both worktrees are evaluated by the same suite; no evaluation files need to be copied into the pinned baseline.
+
+## Agent loop safeguards
+
+The development version bounds a request and its worker callbacks with shared model-call, dispatch, and coordinator-tool budgets. Repeated identical worker searches within a run reuse the first result once, then stop on the third attempt. Stops produce one helpful chat notice per chain. See [evaluation/SAFEGUARDS.md](evaluation/SAFEGUARDS.md) for defaults, remaining limitations, and tests.
+
+Run all regression tests with network connections prohibited:
+
+```sh
+.venv/bin/python tests/run_offline.py
+```

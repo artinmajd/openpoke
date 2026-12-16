@@ -1,5 +1,7 @@
 # OpenPoke worker discovery evaluation
 
+Subsequent loop safeguards and their offline validation are documented in [SAFEGUARDS.md](SAFEGUARDS.md). The live measurements below predate those safeguards and have not been rerun.
+
 ## What changed
 
 The Interaction Agent now receives at most eight workers and a 5,000-character escaped roster section, rather than every name. Names remain in the original JSON roster. A local SQLite sidecar caches a short purpose (from the first saved instruction), last-dispatch time, and embeddings. It is not a vector-search server. Old names-only rosters are migrated lazily without altering their identities or execution histories.

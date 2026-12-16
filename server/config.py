@@ -71,6 +71,11 @@ class Settings(BaseModel):
     worker_shortlist_size: int = Field(default=_env_int("OPENPOKE_WORKER_SHORTLIST_SIZE", 8), ge=1, le=20)
     worker_recent_slots: int = Field(default=_env_int("OPENPOKE_WORKER_RECENT_SLOTS", 2), ge=0, le=10)
 
+    # Shared request/callback budgets; model attempts include execution/search calls.
+    chain_model_calls: int = Field(default=_env_int("OPENPOKE_CHAIN_MODEL_CALLS", 24), ge=1)
+    chain_dispatches: int = Field(default=_env_int("OPENPOKE_CHAIN_DISPATCHES", 12), ge=1)
+    chain_tool_calls: int = Field(default=_env_int("OPENPOKE_CHAIN_TOOL_CALLS", 64), ge=1)
+
     # Summarisation controls
     conversation_summary_threshold: int = Field(default=100)
     conversation_summary_tail_size: int = Field(default=10)

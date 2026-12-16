@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from .agent import ExecutionAgent
 from .tools import get_tool_schemas, get_tool_registry
 from ...config import get_settings
+from ...work_chain import current_chain
 from ...openrouter_client import request_chat_completion
 from ...logging_config import logger
 
@@ -77,6 +78,9 @@ class ExecutionAgentRuntime:
                     break
 
                 for tool_call in parsed_tool_calls:
+                    chain = current_chain.get()
+                    if chain is not None:
+                        chain.check()
                     tool_name = tool_call.get("name", "")
                     tool_args = tool_call.get("arguments", {})
                     call_id = tool_call.get("id")

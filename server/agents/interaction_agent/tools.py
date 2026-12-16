@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from typing import Any, Optional
 
 from ...logging_config import logger
+from ...work_chain import current_chain, WorkStopped
 from ...services.conversation import get_conversation_log
 from ...services.execution import get_agent_roster, get_execution_agent_logs
 from ...services.execution.retrieval import get_worker_router, sync_router
@@ -120,6 +121,10 @@ _EXECUTION_BATCH_MANAGER = ExecutionBatchManager()
 # Create or reuse execution agent and dispatch instructions asynchronously
 def send_message_to_agent(agent_name: str, instructions: str) -> ToolResult:
     """Send instructions to an execution agent."""
+    # Reject before creating roster records or scheduling any background work.
+    chain = current_chain.get()
+    if chain is not None:
+        chain.take_dispatch()
     roster = get_agent_roster()
     roster.load()
     existing_agents = set(roster.get_agents())
@@ -136,7 +141,7 @@ def send_message_to_agent(agent_name: str, instructions: str) -> ToolResult:
 
     async def _execute_async() -> None:
         try:
-            result = await _EXECUTION_BATCH_MANAGER.execute_agent(agent_name, instructions)
+            result = await _EXECUTION_BATCH_MANAGER.execute_agent(agent_name, instructions, dispatch_reserved=chain is not None)
             status = "SUCCESS" if result.success else "FAILED"
             logger.info(f"Agent '{agent_name}' completed: {status}")
         except Exception as exc:  # pragma: no cover - defensive
@@ -257,6 +262,8 @@ def handle_tool_call(name: str, arguments: Any) -> ToolResult:
         return ToolResult(success=False, payload={"error": "Invalid JSON"})
     except TypeError as exc:
         return ToolResult(success=False, payload={"error": f"Missing required arguments: {exc}"})
+    except WorkStopped:
+        raise
     except Exception as exc:  # pragma: no cover - defensive
         logger.error("tool call failed", extra={"tool": name, "error": str(exc)})
         return ToolResult(success=False, payload={"error": "Failed to execute"})

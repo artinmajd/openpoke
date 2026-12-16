@@ -6,6 +6,7 @@ from typing import Any, Dict, List, Optional
 import httpx
 
 from ..config import get_settings
+from ..work_chain import current_chain
 
 OpenRouterBaseURL = "https://openrouter.ai/api/v1"
 
@@ -57,6 +58,10 @@ async def request_chat_completion(
 ) -> Dict[str, Any]:
     """Request a chat completion and return the raw JSON payload."""
 
+    chain = current_chain.get()
+    if chain is not None:
+        chain.take_model_call()  # Reserve before opening a connection, including failed attempts.
+
     payload: Dict[str, object] = {
         "model": model,
         "messages": _build_messages(messages, system),
@@ -79,7 +84,10 @@ async def request_chat_completion(
                 response.raise_for_status()
             except httpx.HTTPStatusError as exc:
                 _handle_response_error(exc)
-            return response.json()
+            data = response.json()
+            if chain is not None:
+                chain.check()  # Another parallel worker may have stopped the chain while we awaited.
+            return data
         except httpx.HTTPStatusError as exc:  # pragma: no cover - handled above
             _handle_response_error(exc)
         except httpx.HTTPError as exc:

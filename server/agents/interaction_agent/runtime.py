@@ -8,6 +8,7 @@ from typing import Any, Dict, List, Optional, Set
 from .agent import build_system_prompt, prepare_message_with_history
 from .tools import ToolResult, get_tool_schemas, handle_tool_call
 from ...config import get_settings
+from ...work_chain import current_chain, new_chain, WorkStopped
 from ...services.conversation import get_conversation_log, get_working_memory_log
 from ...openrouter_client import request_chat_completion
 from ...logging_config import logger
@@ -66,7 +67,10 @@ class InteractionAgentRuntime:
     async def execute(self, user_message: str) -> InteractionResult:
         """Handle a user-authored message."""
 
+        chain = new_chain()
+        token = current_chain.set(chain)
         try:
+            chain.check()
             transcript_before = self._load_conversation_transcript()
             self.conversation_log.record_user_message(user_message)
 
@@ -91,19 +95,20 @@ class InteractionAgentRuntime:
 
         except Exception as exc:
             logger.error("Interaction agent failed", extra={"error": str(exc)})
-            return InteractionResult(
-                success=False,
-                response="",
-                error=str(exc),
-            )
+            return self._failure(chain, exc)
+        finally:
+            current_chain.reset(token)
 
     # Handle incoming messages from execution agents and generate appropriate responses
     async def handle_agent_message(self, agent_message: str) -> InteractionResult:
         """Process a status update emitted by an execution agent."""
 
+        chain = current_chain.get() or new_chain()
+        token = current_chain.set(chain)
         try:
             transcript_before = self._load_conversation_transcript()
             self.conversation_log.record_agent_message(agent_message)
+            chain.check()  # Keep completion evidence even when no more model work is allowed.
 
             system_prompt = build_system_prompt()
             messages = await asyncio.to_thread(prepare_message_with_history,
@@ -126,11 +131,15 @@ class InteractionAgentRuntime:
 
         except Exception as exc:
             logger.error("Interaction agent (agent message) failed", extra={"error": str(exc)})
-            return InteractionResult(
-                success=False,
-                response="",
-                error=str(exc),
-            )
+            return self._failure(chain, exc)
+        finally:
+            current_chain.reset(token)
+
+    def _failure(self, chain, exc):
+        if not isinstance(exc, WorkStopped):
+            chain.stop('processing_error')
+        message = chain.notify_once(self.conversation_log.record_reply)
+        return InteractionResult(success=False, response=message, error=chain.stop_reason)
 
     # Core interaction loop that handles LLM calls and tool executions until completion
     async def _run_interaction_loop(
@@ -141,9 +150,16 @@ class InteractionAgentRuntime:
         """Iteratively query the LLM until it issues a final response."""
 
         summary = _LoopSummary()
+        chain = current_chain.get()
+        searches = {}  # Scope to this run; a new user request may search again.
+        search_counts = {}
 
         for iteration in range(self.MAX_TOOL_ITERATIONS):
+            if chain is not None:
+                chain.check()
             response = await self._make_llm_call(system_prompt, messages)
+            if chain is not None:
+                chain.check()
             assistant_message = self._extract_assistant_message(response)
 
             assistant_content = (assistant_message.get("content") or "").strip()
@@ -165,6 +181,8 @@ class InteractionAgentRuntime:
                 break
 
             for tool_call in parsed_tool_calls:
+                if chain is not None:
+                    chain.take_tool_call()
                 summary.tool_names.append(tool_call.name)
 
                 if tool_call.name == "send_message_to_agent":
@@ -173,7 +191,22 @@ class InteractionAgentRuntime:
                         summary.execution_agents.add(agent_name)
 
                 if tool_call.name == "search_workers":
-                    result = await asyncio.to_thread(self._execute_tool, tool_call)
+                    query = tool_call.arguments.get("query")
+                    key = " ".join(query[:1000].casefold().split()) if isinstance(query, str) else None
+                    search_counts[key] = search_counts.get(key, 0) + 1
+                    if search_counts[key] > 2:
+                        if chain is not None:
+                            raise chain.stop('repeated_search')
+                        raise WorkStopped('repeated_search')
+                    if key in searches:
+                        cached = searches[key]
+                        result = ToolResult(success=cached.success, payload={
+                            "cached_result": cached.payload,
+                            "notice": "This identical search was already run. Use the result, change the query, or ask for clarification. Another identical search will stop this run.",
+                        })
+                    else:
+                        result = await asyncio.to_thread(self._execute_tool, tool_call)
+                        searches[key] = result
                 else:
                     result = self._execute_tool(tool_call)
 
@@ -187,7 +220,9 @@ class InteractionAgentRuntime:
                 }
                 messages.append(tool_message)
         else:
-            raise RuntimeError("Reached tool iteration limit without final response")
+            if chain is not None:
+                raise chain.stop('iteration_limit')
+            raise WorkStopped('iteration_limit')
 
         if not summary.user_messages and not summary.last_assistant_text:
             logger.warning("Interaction loop exited without assistant content")
@@ -299,6 +334,8 @@ class InteractionAgentRuntime:
         try:
             self._log_tool_invocation(tool_call, stage="start")
             result = handle_tool_call(tool_call.name, tool_call.arguments)
+        except WorkStopped:
+            raise
         except Exception as exc:  # pragma: no cover - defensive
             logger.error(
                 "Tool execution crashed",

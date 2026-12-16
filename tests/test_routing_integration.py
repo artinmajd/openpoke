@@ -21,7 +21,7 @@ class RoutingIntegrationTests(unittest.IsolatedAsyncioTestCase):
                 await asyncio.sleep(0)
                 self.assertFalse(result.payload['new_agent_created'])
                 roster.add_agent.assert_not_called()
-                done.assert_awaited_once_with('Email to Alice','Check lunch replies')
+                done.assert_awaited_once_with('Email to Alice','Check lunch replies',dispatch_reserved=False)
                 logs.record_request.assert_called_once()
                 self.assertEqual(router.select('Send it').workers[0].name,'Email to Alice')
 

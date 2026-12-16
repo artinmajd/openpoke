@@ -10,6 +10,7 @@ from typing import Dict, List, Optional
 
 from .runtime import ExecutionAgentRuntime, ExecutionResult
 from ...logging_config import logger
+from ...work_chain import current_chain, new_chain
 
 
 @dataclass
@@ -41,10 +42,22 @@ class ExecutionBatchManager:
         self.timeout_seconds = timeout_seconds
         self._pending: Dict[str, PendingExecution] = {}
         self._batch_lock = asyncio.Lock()
-        self._batch_state: Optional[_BatchState] = None
+        self._batch_states: Dict[str, _BatchState] = {}
 
     # Run execution agent with timeout handling and batch coordination for interaction agent
-    async def execute_agent(
+    async def execute_agent(self, agent_name, instructions, request_id=None, *, dispatch_reserved=False):
+        inherited = current_chain.get()
+        chain = inherited or new_chain()
+        token = current_chain.set(chain)
+        try:
+            chain.check()
+            if not dispatch_reserved or inherited is None:
+                chain.take_dispatch()
+            return await self._execute_agent(agent_name, instructions, request_id)
+        finally:
+            current_chain.reset(token)
+
+    async def _execute_agent(
         self,
         agent_name: str,
         instructions: str,
@@ -98,13 +111,12 @@ class ExecutionBatchManager:
         """Attach a new execution to the active batch, opening one when required."""
 
         async with self._batch_lock:
-            if self._batch_state is None:
-                batch_id = str(uuid.uuid4())
-                self._batch_state = _BatchState(batch_id=batch_id)
-            else:
-                batch_id = self._batch_state.batch_id
-
-            self._batch_state.pending += 1
+            chain_id = current_chain.get().id
+            if chain_id not in self._batch_states:
+                self._batch_states[chain_id] = _BatchState(batch_id=str(uuid.uuid4()))
+            state = self._batch_states[chain_id]
+            batch_id = state.batch_id
+            state.pending += 1
             self._pending[request_id] = PendingExecution(
                 request_id=request_id,
                 agent_name=agent_name,
@@ -126,7 +138,8 @@ class ExecutionBatchManager:
         dispatch_payload: Optional[str] = None
 
         async with self._batch_lock:
-            state = self._batch_state
+            chain_id = current_chain.get().id
+            state = self._batch_states.get(chain_id)
             if state is None or state.batch_id != batch_id:
                 logger.warning(f"[{agent_name}] Dropping result for unknown batch")
                 return
@@ -138,7 +151,7 @@ class ExecutionBatchManager:
                 dispatch_payload = self._format_batch_payload(state.results)
                 agent_names = [entry.agent_name for entry in state.results]
                 logger.info(f"Execution batch completed: {', '.join(agent_names)}")
-                self._batch_state = None
+                del self._batch_states[chain_id]
 
         if dispatch_payload:
             await self._dispatch_to_interaction_agent(dispatch_payload)
@@ -164,7 +177,7 @@ class ExecutionBatchManager:
 
         self._pending.clear()
         async with self._batch_lock:
-            self._batch_state = None
+            self._batch_states.clear()
 
     # Format multiple execution results into single message for interaction agent
     def _format_batch_payload(self, results: List[ExecutionResult]) -> str:
