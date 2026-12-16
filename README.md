@@ -9,6 +9,7 @@ The original Interaction Agent receives every saved worker name on each turn. Th
 | Review goal | Open this |
 |---|---|
 | Understand the fix and follow the code | [Architecture and changed files](docs/ARCHITECTURE.md) |
+| Review the additional engineering fixes | [Problems, code, and regression tests](#additional-problems-identified-and-fixed) |
 | Assess current results and their limits | [Final evaluation](evaluation/REPORT.md) |
 | Inspect the expected answers | [Frozen test cases](evaluation/cases/submission-v1.json) |
 | Inspect raw measurements | [Evidence index](evaluation/results/README.md) |
@@ -23,7 +24,30 @@ The router combines **keyword search, local MiniLM embeddings, and recent dispat
 
 The original JSON roster still owns worker identity. An ignored local SQLite file caches purpose descriptions, recency, and embeddings. Embeddings run on CPU; no vector database service or embedding API is required. If embeddings fail, keyword/context retrieval remains available and semantic search retries after a cooldown. Clearing chat history clears the cache too.
 
-Shared model-call, dispatch, and tool budgets bound a request and its callbacks. Repeated identical searches reuse a result once, then stop on the third attempt. Stops produce one helpful notice per chain. See [safeguard behavior and limits](evaluation/SAFEGUARDS.md).
+## Additional problems identified and fixed
+
+Beyond roster selection, this submission addresses callback-loop and failure-reporting gaps, and guards against repeated use of the new fallback-search tool. These fixes are implemented in the application and exercised by deterministic tests.
+
+### 1. Worker callbacks could keep restarting the coordinator
+
+The original eight-iteration limit applies to one Interaction Agent run; worker-result callbacks can start new runs. A shared work chain now limits the entire request and its callbacks to **24 model-call attempts, 12 worker dispatches, and 64 Interaction Agent tool calls** by default.
+
+**Code:** [shared chain budget](server/work_chain.py#L13); [callback propagation](server/agents/execution_agent/batch_manager.py#L48). **Tests:** [callback cycle stops at the shared budget](tests/test_work_safeguards.py#L173); [model budget spans workers and callbacks](tests/test_work_safeguards.py#L128).
+
+### 2. The fallback-search tool could repeat the same query without progress
+
+Within a run, the first normalized query executes, the second identical query reuses its result with a warning, and the third stops the chain. Different queries remain allowed. This prevents a failure mode introduced by the new search tool; it is not a claim that upstream already had that tool.
+
+**Code:** [Interaction Agent loop](server/agents/interaction_agent/runtime.py#L145). **Tests:** [identical searches execute once, then stop](tests/test_work_safeguards.py#L66); [different queries remain allowed](tests/test_work_safeguards.py#L79).
+
+### 3. Stops and internal failures could leave the user without a useful explanation
+
+The Interaction Agent now writes a sanitized stop message, at most once per chain, including for iteration exhaustion and internal errors. It warns that earlier actions may already have completed before the user retries.
+
+**Code:** [failure handler](server/agents/interaction_agent/runtime.py#L138); [once-per-chain notice](server/work_chain.py#L51). **Tests:** [iteration limit produces a useful reply](tests/test_work_safeguards.py#L85); [internal errors do not expose raw details](tests/test_work_safeguards.py#L95); [one notice warns about earlier actions](tests/test_work_safeguards.py#L46).
+
+**Validation:** the full 46-test suite passes with network connections blocked. These tests verify control flow and error reporting; the paid routing comparison does not deliberately exhaust every guard. See [safeguard behavior and remaining limits](evaluation/SAFEGUARDS.md) and [saved offline output](evaluation/results/safeguards-offline.txt). These are process-local operation budgets, not dollar caps or wall-clock deadlines.
+
 
 ## Review and test without API keys
 

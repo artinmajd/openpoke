@@ -4,6 +4,46 @@ The hybrid shortlist preserved all expected workers in the saved retrieval cases
 
 These are results from a small synthetic benchmark, not production accuracy guarantees. This is the current evaluation. The [earlier pilot](PILOT.md), including its post-run rubric changes and provider retries, remains available separately.
 
+## Additional problems identified and fixed
+
+The additional code changes address two gaps in the original callback/error behavior and a failure mode introduced by the new fallback search. They are evaluated with deterministic control-flow tests, separately from the paid routing-action benchmark below.
+
+### 1. A per-run limit did not bound worker-result callback chains
+
+**Problem:** the original Interaction Agent allows eight iterations per run, but a worker result starts another run. Repeated delegation and callbacks can therefore exceed the protection provided by that single-run limit.
+
+**Implemented fix:** one shared chain follows an initiating request through worker dispatches and result callbacks. Its defaults are 24 model-call attempts, 12 dispatches, and 64 Interaction Agent tool calls. Failed model attempts count; reservations happen before work. Independent requests have separate budgets and batches. The original per-run limit remains.
+
+**Code:** [shared chain budget](../server/work_chain.py#L13); [callback propagation](../server/agents/execution_agent/batch_manager.py#L48); [model-call accounting](../server/openrouter_client/client.py).
+
+**Tests:** [callback cycle stops at the shared budget](../tests/test_work_safeguards.py#L173) simulates a two-dispatch limit and verifies that the next callback stops with exactly one notice. [model budget spans workers and callbacks](../tests/test_work_safeguards.py#L128) exercises the real shared client with fake transport and verifies that worker calls and later callbacks consume the same counter.
+
+### 2. Repeated fallback searches could consume rounds without progress
+
+**Problem:** adding `search_workers` creates a new way for the coordinator to loop: it can repeatedly issue an identical query and receive the same candidates. This is a risk in the new retrieval flow, rather than an existing upstream search feature.
+
+**Implemented fix:** queries are normalized by case/whitespace within one run. The first executes, the second returns the cached result with a warning, and the third stops the chain. Distinct queries remain valid. Later callbacks may search again, but remain subject to the shared chain budget.
+
+**Code:** [Interaction Agent loop](../server/agents/interaction_agent/runtime.py#L145).
+
+**Tests:** [identical searches execute once, then stop](../tests/test_work_safeguards.py#L66) uses three case/whitespace variants, verifies one actual search and three model rounds, and checks the stop reason. [different queries remain allowed](../tests/test_work_safeguards.py#L79) verifies that two genuinely different searches are both executed. [The evaluator interception test](../tests/test_live_evaluator.py) also exercises this guard through the current runtime with fake HTTP responses.
+
+### 3. Iteration exhaustion and internal errors lacked helpful chat feedback
+
+**Problem:** the original loop could reach its iteration limit with only a log warning; exception paths returned an empty response and a raw internal error. The user could be left without a useful completion or explanation.
+
+**Implemented fix:** guarded failures write a sanitized, actionable message into chat, once per chain even when multiple callbacks arrive. Worker completion evidence remains logged. The notice warns that prior actions may have completed; it does not claim to roll them back.
+
+**Code:** [failure handler](../server/agents/interaction_agent/runtime.py#L138); [once-per-chain notice](../server/work_chain.py#L51).
+
+**Tests:** [iteration limit produces a useful reply](../tests/test_work_safeguards.py#L85) verifies a visible failure after eight rounds. [internal errors do not expose raw details](../tests/test_work_safeguards.py#L95) checks that an internal diagnostic is absent from the user reply. [one notice warns about earlier actions](../tests/test_work_safeguards.py#L46) checks both notice deduplication and the partial-completion warning.
+
+### Evidence and scope
+
+The [full offline suite](../tests/run_offline.py) passes **46 tests with zero network attempts and zero OpenRouter calls**; [saved output](results/safeguards-offline.txt) names each regression test. Fake model responses and workers make loop exhaustion, repeated searches, and callback cycles deterministic and inexpensive to reproduce.
+
+The paid comparison runs through the guarded Interaction Agent during normal routing, but does not intentionally trigger every safeguard. Its token/cost changes cannot be attributed to these controls alone. Shared limits live in one process and do not provide a monetary cap, a total deadline, restart persistence, or rollback of an in-flight external action. [SAFEGUARDS.md](SAFEGUARDS.md) gives full behavior and configuration.
+
 ## What the comparison tests
 
 The original Interaction Agent receives every saved worker name. The hybrid receives up to eight names with short purpose descriptions and can search the complete catalog if needed. Both versions use the same model, synthetic requests, reference labels, worker registry, and evaluator.
