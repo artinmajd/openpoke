@@ -5,8 +5,8 @@ Original upstream commit: `5b5f635935a64ab37884c025d70abb0ed731c094`.
 ## Git references and folders
 
 - `openpoke-original`: detached at tag `openpoke-original`. Exact upstream code; no setup patches or credentials copied here.
-- `openpoke-baseline`: branch `codex/runnable-baseline`, initially pinned by tag `openpoke-baseline-v1`. Use that tag to recover the reference if the branch changes.
-- `openpoke`: branch `codex/agent-retrieval`, starts at the same baseline commit. Implement the overload fix here.
+- `openpoke-baseline`: branch `runnable-baseline`, initially pinned by tag `openpoke-baseline-v1`. Use that tag to recover the reference if the branch changes.
+- `openpoke`: branch `agent-retrieval`, starts at the same baseline commit. Implement the overload fix here.
 
 Baseline code changes: use `anthropic/claude-sonnet-4.6` for all five model roles and use `connected_accounts.link` instead of the retired `initiate` flow. Agent routing and roster behavior are unchanged. The dependency snapshot and this guide are reproducibility additions.
 
@@ -38,7 +38,7 @@ Useful comparisons:
 
 ```sh
 git diff openpoke-original openpoke-baseline-v1 -- server/
-git diff openpoke-baseline-v1 codex/agent-retrieval --
+git diff openpoke-baseline-v1 agent-retrieval --
 git worktree list
 ```
 
