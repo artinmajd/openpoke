@@ -3,7 +3,7 @@
   "python": "3.12.8",
   "node": "v22.18.0",
   "npm": "10.9.3",
-  "source": "Fresh local git clone of codex/agent-retrieval into /private/tmp/openpoke-submission-check",
+  "source": "Fresh local git clone of the implementation branch into /private/tmp/openpoke-submission-check",
   "credentials_or_existing_runtime_data_copied": false,
   "checks": [
     {

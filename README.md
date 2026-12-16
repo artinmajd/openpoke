@@ -15,7 +15,7 @@ The original Interaction Agent receives every saved worker name on each turn. Th
 | Run or rescore the tests | [Evaluation instructions](evaluation/README.md) |
 | Compare with the original | [Baseline and worktree setup](COMPARISON.md) |
 
-The ready implementation is on this fork's `main` branch. The original and runnable baseline are preserved by tags; the implementation also remains on `codex/agent-retrieval`.
+The ready implementation is on this fork's `main` branch. The original and runnable baseline are preserved by tags; the implementation also remains on `agent-retrieval`.
 
 ## What changed
 
