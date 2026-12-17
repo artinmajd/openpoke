@@ -11,6 +11,7 @@ The original Interaction Agent receives every saved worker name on each turn. Th
 | Understand the fix and follow the code | [Architecture and changed files](docs/ARCHITECTURE.md) |
 | Review the additional engineering fixes | [Problems, code, and regression tests](#additional-problems-identified-and-fixed) |
 | Assess current results and their limits | [Final evaluation](evaluation/REPORT.md) |
+| Inspect the expanded 100-case local benchmark | [Grouped results and every miss](evaluation/results/retrieval-100-v1/README.md) |
 | Inspect the expected answers | [Frozen test cases](evaluation/cases/submission-v1.json) |
 | Inspect raw measurements | [Evidence index](evaluation/results/README.md) |
 | Run or rescore the tests | [Evaluation instructions](evaluation/README.md) |
@@ -65,7 +66,7 @@ To evaluate real local semantic retrieval, download the pinned public model once
 
 ```sh
 .venv/bin/python -m server.services.execution.prepare_embeddings
-HF_HUB_OFFLINE=1 .venv/bin/python evaluation/run.py --repo . --fixture evaluation/cases/submission-v1.json --sizes 50 200 1000 --output /tmp/openpoke-hybrid.json
+.venv/bin/python evaluation/run_retrieval_offline.py --repo . --fixture evaluation/cases/retrieval-100-v1.json --size 1000 --output /tmp/openpoke-retrieval100-hybrid.json
 ```
 
 The download transfers public model files only. Subsequent embedding inference was also verified with socket connections blocked. Model/cache files live under ignored `server/data/`.
@@ -83,10 +84,12 @@ git worktree add --detach ../openpoke-baseline openpoke-baseline-v1
 Then run:
 
 ```sh
-.venv/bin/python evaluation/run.py --repo ../openpoke-baseline --fixture evaluation/cases/submission-v1.json --sizes 1000 --output /tmp/openpoke-baseline.json
+.venv/bin/python evaluation/run_retrieval_offline.py --repo ../openpoke-baseline --fixture evaluation/cases/retrieval-100-v1.json --size 1000 --output /tmp/openpoke-retrieval100-baseline.json
 ```
 
-The latest saved paid comparison uses **12 new cases, twice each, at 1,000 workers**. Expected actions were frozen before execution; baseline choices are not ground truth. Both variants use Claude Sonnet 4.6 through their actual Interaction Agent loop. Worker execution, email operations, and conversation writes are simulated.
+The new [100-case local retrieval benchmark](evaluation/results/retrieval-100-v1/README.md) uses 1,000 workers and no network or paid model calls. It exposes eight workers per case, with all expected targets present in **88/100 cases** and **88.5% mean case recall**. All 12 misses and category scores are saved. This broader result qualifies the earlier small-fixture coverage result; it is not a new routing-accuracy or API-cost measurement.
+
+The earlier saved paid comparison uses **12 cases, twice each, at 1,000 workers**. Expected actions were frozen before execution; baseline choices are not ground truth. Both variants use Claude Sonnet 4.6 through their actual Interaction Agent loop. Worker execution, email operations, and conversation writes are simulated.
 
 | Metric | Runnable baseline | Hybrid |
 |---|---:|---:|
@@ -106,7 +109,7 @@ To recompute a saved score:
 .venv/bin/python evaluation/score.py --input evaluation/results/submission-hybrid-live.json --fixture evaluation/cases/submission-v1.json --output /tmp/openpoke-hybrid-score.json
 ```
 
-Live evaluation is optional and costs money. Add `--live --repeats 2 --max-cost-usd 2` to an evaluator command to exercise the actual model loop with actions simulated. The dollar limit is a soft stop based on observed provider usage; an in-flight request may exceed it. Test behavior without `--live` first.
+The new local runner blocks network connections and exposes no live-model option. Optional paid reproduction of the earlier routing benchmark uses `evaluation/run.py` and is documented in the [evaluation instructions](evaluation/README.md#optional-new-paid-runs). The 100-case offline results do not measure new model-routing accuracy or billed API-cost savings.
 
 ## Run the app
 

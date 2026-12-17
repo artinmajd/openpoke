@@ -1,14 +1,26 @@
 # Evaluate worker discovery
 
-Read the [current results](REPORT.md), then inspect the [reference cases](cases/submission-v1.json) and [raw evidence index](results/README.md).
+Read the [current results](REPORT.md), the [new 100-case retrieval benchmark](results/retrieval-100-v1/README.md), and the [raw evidence index](results/README.md). The 100-case local fixture and 12-case paid fixture are separate evaluations.
 
 ## One evaluator for both versions
 
 `run.py --repo PATH` imports that checkout's real application code. Keep this evaluator in the submission checkout and point it at the baseline; do not create divergent copies of the tests. The pinned original and runnable baseline remain unchanged.
 
-The latest fixture has 12 cases with expected relevance and routing actions frozen before paid execution. Its 16 reference workers are expanded with deterministic synthetic distractors. Labels are never included as instructions in model input. Baseline prompt construction exposes names only; hybrid adds short purposes as its real implementation does.
+The earlier paid fixture has 12 cases with expected relevance and routing actions frozen before paid execution. Its 16 reference workers are expanded with deterministic synthetic distractors. Labels are never included as instructions in model input. Baseline prompt construction exposes names only; hybrid adds short purposes as its real implementation does.
 
 The earlier `routing.json` and `semantic-stress.json` fixtures support development history and ablations. Their holdout labels should not be treated as fresh once used during development. See [PILOT.md](PILOT.md) for that history.
+
+## Expanded retrieval benchmark with network blocked
+
+[retrieval-100-v1.json](cases/retrieval-100-v1.json) defines 100 positive-owner cases in ten categories and all 1,000 workers explicitly. Expected owners and rationales were frozen before the runs. The [offline runner](run_retrieval_offline.py) blocks socket connections before loading the app/model, injects dummy credentials, requires real local embeddings for hybrid, and does not offer a `--live` option.
+
+```sh
+.venv/bin/python evaluation/run_retrieval_offline.py --repo ../openpoke-baseline --fixture evaluation/cases/retrieval-100-v1.json --size 1000 --output /tmp/retrieval100-baseline.json
+.venv/bin/python evaluation/run_retrieval_offline.py --repo . --fixture evaluation/cases/retrieval-100-v1.json --size 1000 --output /tmp/retrieval100-hybrid.json
+.venv/bin/python evaluation/compare_retrieval.py --baseline /tmp/retrieval100-baseline.json --hybrid /tmp/retrieval100-hybrid.json --fixture evaluation/cases/retrieval-100-v1.json --output /tmp/retrieval100-comparison.json
+```
+
+Use fresh output paths. The comparator checks fixture/evaluator identities and reports case-average and pooled recall, all-target coverage, per-category metrics, and every miss. Read the [grouped report](results/retrieval-100-v1/README.md) for the expected-target definition, limitations, and measured 88/100 complete hybrid shortlists. These calls do not execute the paid coordinator loop or measure fallback recovery.
 
 ## Run without API charges
 

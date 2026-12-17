@@ -1,0 +1,682 @@
+{
+  "evaluation": "retrieval-100-v1",
+  "scope": "Initial shortlist retrieval only; no paid model routing, automatic fallback recovery, or downstream task execution",
+  "fixture": "evaluation/cases/retrieval-100-v1.json",
+  "fixture_sha256": "ade60a8d6ea7ea122d0b7d526784cf89a13cdf717721ad41423fa6b273b61e63",
+  "fixture_design": {
+    "cases": 100,
+    "categories": 10,
+    "cases_per_category": 10,
+    "workers": 1000,
+    "reference_workers": 64,
+    "structured_distractors": 936,
+    "distractor_families": 26,
+    "entities_per_family": 36,
+    "distractor_wording_templates": 6,
+    "random_selection": false,
+    "same_roster_for_every_case": true,
+    "no_empty_target_cases": true,
+    "max_expected_workers": 3,
+    "note": "Generated distractors are structured combinations, not 936 independently authored real histories. Exact-name and callback cases deliberately test protection rules; category scores separate them from semantic cases."
+  },
+  "expected_definition": "Existing workers owning positively requested tasks; explicitly excluded or unchanged tasks are not targets, though they may be useful context. For callbacks use the source worker; for follow-ups use the preceding task owner.",
+  "label_source": "Assistant-authored synthetic reference labels and rationales, fixed before execution; not independently expert-reviewed or production ground truth.",
+  "application_commits": {
+    "baseline": "4341f17acda0a1046398c98d246ccda0bfe292ff",
+    "hybrid": "d936386721cf57a12dbd35409017df25b2b2187d"
+  },
+  "application_source_sha256": {
+    "baseline": "e57cf9c702cbec4e708f0cb31c7a12bcf1f8753f9948e776846d7cdfd361ec43",
+    "hybrid": "7a138f66489e32476d48a4fe6a6b8bcfc3692cd679961fbc76dab74738bd487a"
+  },
+  "application_dirty": {
+    "baseline": false,
+    "hybrid": true
+  },
+  "evaluator_sha256": "071a88037fe1b6ad2748b1bb9ecbeed884f4e2ff0e121ad16592e2949da2914f",
+  "offline_runner_sha256": "8dbed6576d1e667e7848e3f99a0baafa2dc9acab69fb2d19cdc66f89286555e1",
+  "comparator_sha256": "ff44366b137ce0bec31db937040fad985b898c33709241f98156b4be5853197a",
+  "roster_size": 1000,
+  "cases": 100,
+  "categories": {
+    "entity_disambiguation": 10,
+    "semantic_paraphrase": 10,
+    "followup_context": 10,
+    "stale_recency": 10,
+    "topic_switch": 10,
+    "temporal_and_scope": 10,
+    "multi_worker": 10,
+    "worker_callbacks": 10,
+    "workflow_state": 10,
+    "long_context": 10
+  },
+  "baseline": {
+    "cases": 100,
+    "expected_worker_occurrences": 111,
+    "retrieved_expected_worker_occurrences": 111,
+    "mean_case_target_recall": 1.0,
+    "micro_target_recall": 1.0,
+    "cases_with_all_targets": 100,
+    "all_target_coverage": 1.0,
+    "mean_candidate_precision": 0.00111,
+    "mean_candidates": 1000,
+    "max_candidates": 1000,
+    "mean_roster_token_proxy": 16613,
+    "max_roster_characters": 54142,
+    "first_query_p50_ms": 0.1941877417266369,
+    "warm_p50_ms": 0.1926249824464321,
+    "warm_p95_ms": 0.20925002172589302,
+    "cold_setup_ms": 0.12745801359415054
+  },
+  "hybrid": {
+    "cases": 100,
+    "expected_worker_occurrences": 111,
+    "retrieved_expected_worker_occurrences": 99,
+    "mean_case_target_recall": 0.885,
+    "micro_target_recall": 0.8918918918918919,
+    "cases_with_all_targets": 88,
+    "all_target_coverage": 0.88,
+    "mean_candidate_precision": 0.12375,
+    "mean_candidates": 8,
+    "max_candidates": 8,
+    "mean_roster_token_proxy": 297.21,
+    "max_roster_characters": 1423,
+    "first_query_p50_ms": 17.289125127717853,
+    "warm_p50_ms": 9.899103781208396,
+    "warm_p95_ms": 36.75087494775653,
+    "cold_setup_ms": 4777.8480825945735
+  },
+  "exposed_worker_reduction_fraction": 0.992,
+  "roster_token_proxy_reduction_fraction": 0.9821097935351832,
+  "network_connection_attempts": 0,
+  "paid_model_calls": 0,
+  "paid_inference_cost_usd": 0,
+  "per_category": [
+    {
+      "category": "entity_disambiguation",
+      "baseline": {
+        "cases": 10,
+        "expected_worker_occurrences": 10,
+        "retrieved_expected_worker_occurrences": 10,
+        "mean_case_target_recall": 1.0,
+        "micro_target_recall": 1.0,
+        "cases_with_all_targets": 10,
+        "all_target_coverage": 1.0,
+        "mean_candidate_precision": 0.001,
+        "mean_candidates": 1000,
+        "max_candidates": 1000,
+        "mean_roster_token_proxy": 16613,
+        "max_roster_characters": 54142
+      },
+      "hybrid": {
+        "cases": 10,
+        "expected_worker_occurrences": 10,
+        "retrieved_expected_worker_occurrences": 10,
+        "mean_case_target_recall": 1.0,
+        "micro_target_recall": 1.0,
+        "cases_with_all_targets": 10,
+        "all_target_coverage": 1.0,
+        "mean_candidate_precision": 0.125,
+        "mean_candidates": 8,
+        "max_candidates": 8,
+        "mean_roster_token_proxy": 286.6,
+        "max_roster_characters": 1376
+      }
+    },
+    {
+      "category": "semantic_paraphrase",
+      "baseline": {
+        "cases": 10,
+        "expected_worker_occurrences": 10,
+        "retrieved_expected_worker_occurrences": 10,
+        "mean_case_target_recall": 1.0,
+        "micro_target_recall": 1.0,
+        "cases_with_all_targets": 10,
+        "all_target_coverage": 1.0,
+        "mean_candidate_precision": 0.001,
+        "mean_candidates": 1000,
+        "max_candidates": 1000,
+        "mean_roster_token_proxy": 16613,
+        "max_roster_characters": 54142
+      },
+      "hybrid": {
+        "cases": 10,
+        "expected_worker_occurrences": 10,
+        "retrieved_expected_worker_occurrences": 7,
+        "mean_case_target_recall": 0.7,
+        "micro_target_recall": 0.7,
+        "cases_with_all_targets": 7,
+        "all_target_coverage": 0.7,
+        "mean_candidate_precision": 0.0875,
+        "mean_candidates": 8,
+        "max_candidates": 8,
+        "mean_roster_token_proxy": 308,
+        "max_roster_characters": 1423
+      }
+    },
+    {
+      "category": "followup_context",
+      "baseline": {
+        "cases": 10,
+        "expected_worker_occurrences": 10,
+        "retrieved_expected_worker_occurrences": 10,
+        "mean_case_target_recall": 1.0,
+        "micro_target_recall": 1.0,
+        "cases_with_all_targets": 10,
+        "all_target_coverage": 1.0,
+        "mean_candidate_precision": 0.001,
+        "mean_candidates": 1000,
+        "max_candidates": 1000,
+        "mean_roster_token_proxy": 16613,
+        "max_roster_characters": 54142
+      },
+      "hybrid": {
+        "cases": 10,
+        "expected_worker_occurrences": 10,
+        "retrieved_expected_worker_occurrences": 9,
+        "mean_case_target_recall": 0.9,
+        "micro_target_recall": 0.9,
+        "cases_with_all_targets": 9,
+        "all_target_coverage": 0.9,
+        "mean_candidate_precision": 0.1125,
+        "mean_candidates": 8,
+        "max_candidates": 8,
+        "mean_roster_token_proxy": 315.1,
+        "max_roster_characters": 1406
+      }
+    },
+    {
+      "category": "stale_recency",
+      "baseline": {
+        "cases": 10,
+        "expected_worker_occurrences": 10,
+        "retrieved_expected_worker_occurrences": 10,
+        "mean_case_target_recall": 1.0,
+        "micro_target_recall": 1.0,
+        "cases_with_all_targets": 10,
+        "all_target_coverage": 1.0,
+        "mean_candidate_precision": 0.001,
+        "mean_candidates": 1000,
+        "max_candidates": 1000,
+        "mean_roster_token_proxy": 16613,
+        "max_roster_characters": 54142
+      },
+      "hybrid": {
+        "cases": 10,
+        "expected_worker_occurrences": 10,
+        "retrieved_expected_worker_occurrences": 10,
+        "mean_case_target_recall": 1.0,
+        "micro_target_recall": 1.0,
+        "cases_with_all_targets": 10,
+        "all_target_coverage": 1.0,
+        "mean_candidate_precision": 0.125,
+        "mean_candidates": 8,
+        "max_candidates": 8,
+        "mean_roster_token_proxy": 291.1,
+        "max_roster_characters": 1316
+      }
+    },
+    {
+      "category": "topic_switch",
+      "baseline": {
+        "cases": 10,
+        "expected_worker_occurrences": 10,
+        "retrieved_expected_worker_occurrences": 10,
+        "mean_case_target_recall": 1.0,
+        "micro_target_recall": 1.0,
+        "cases_with_all_targets": 10,
+        "all_target_coverage": 1.0,
+        "mean_candidate_precision": 0.001,
+        "mean_candidates": 1000,
+        "max_candidates": 1000,
+        "mean_roster_token_proxy": 16613,
+        "max_roster_characters": 54142
+      },
+      "hybrid": {
+        "cases": 10,
+        "expected_worker_occurrences": 10,
+        "retrieved_expected_worker_occurrences": 10,
+        "mean_case_target_recall": 1.0,
+        "micro_target_recall": 1.0,
+        "cases_with_all_targets": 10,
+        "all_target_coverage": 1.0,
+        "mean_candidate_precision": 0.125,
+        "mean_candidates": 8,
+        "max_candidates": 8,
+        "mean_roster_token_proxy": 289.3,
+        "max_roster_characters": 1280
+      }
+    },
+    {
+      "category": "temporal_and_scope",
+      "baseline": {
+        "cases": 10,
+        "expected_worker_occurrences": 10,
+        "retrieved_expected_worker_occurrences": 10,
+        "mean_case_target_recall": 1.0,
+        "micro_target_recall": 1.0,
+        "cases_with_all_targets": 10,
+        "all_target_coverage": 1.0,
+        "mean_candidate_precision": 0.001,
+        "mean_candidates": 1000,
+        "max_candidates": 1000,
+        "mean_roster_token_proxy": 16613,
+        "max_roster_characters": 54142
+      },
+      "hybrid": {
+        "cases": 10,
+        "expected_worker_occurrences": 10,
+        "retrieved_expected_worker_occurrences": 10,
+        "mean_case_target_recall": 1.0,
+        "micro_target_recall": 1.0,
+        "cases_with_all_targets": 10,
+        "all_target_coverage": 1.0,
+        "mean_candidate_precision": 0.125,
+        "mean_candidates": 8,
+        "max_candidates": 8,
+        "mean_roster_token_proxy": 305.1,
+        "max_roster_characters": 1358
+      }
+    },
+    {
+      "category": "multi_worker",
+      "baseline": {
+        "cases": 10,
+        "expected_worker_occurrences": 21,
+        "retrieved_expected_worker_occurrences": 21,
+        "mean_case_target_recall": 1.0,
+        "micro_target_recall": 1.0,
+        "cases_with_all_targets": 10,
+        "all_target_coverage": 1.0,
+        "mean_candidate_precision": 0.0021,
+        "mean_candidates": 1000,
+        "max_candidates": 1000,
+        "mean_roster_token_proxy": 16613,
+        "max_roster_characters": 54142
+      },
+      "hybrid": {
+        "cases": 10,
+        "expected_worker_occurrences": 21,
+        "retrieved_expected_worker_occurrences": 20,
+        "mean_case_target_recall": 0.95,
+        "micro_target_recall": 0.9523809523809523,
+        "cases_with_all_targets": 9,
+        "all_target_coverage": 0.9,
+        "mean_candidate_precision": 0.25,
+        "mean_candidates": 8,
+        "max_candidates": 8,
+        "mean_roster_token_proxy": 280.4,
+        "max_roster_characters": 1241
+      }
+    },
+    {
+      "category": "worker_callbacks",
+      "baseline": {
+        "cases": 10,
+        "expected_worker_occurrences": 10,
+        "retrieved_expected_worker_occurrences": 10,
+        "mean_case_target_recall": 1.0,
+        "micro_target_recall": 1.0,
+        "cases_with_all_targets": 10,
+        "all_target_coverage": 1.0,
+        "mean_candidate_precision": 0.001,
+        "mean_candidates": 1000,
+        "max_candidates": 1000,
+        "mean_roster_token_proxy": 16613,
+        "max_roster_characters": 54142
+      },
+      "hybrid": {
+        "cases": 10,
+        "expected_worker_occurrences": 10,
+        "retrieved_expected_worker_occurrences": 10,
+        "mean_case_target_recall": 1.0,
+        "micro_target_recall": 1.0,
+        "cases_with_all_targets": 10,
+        "all_target_coverage": 1.0,
+        "mean_candidate_precision": 0.125,
+        "mean_candidates": 8,
+        "max_candidates": 8,
+        "mean_roster_token_proxy": 293.8,
+        "max_roster_characters": 1336
+      }
+    },
+    {
+      "category": "workflow_state",
+      "baseline": {
+        "cases": 10,
+        "expected_worker_occurrences": 10,
+        "retrieved_expected_worker_occurrences": 10,
+        "mean_case_target_recall": 1.0,
+        "micro_target_recall": 1.0,
+        "cases_with_all_targets": 10,
+        "all_target_coverage": 1.0,
+        "mean_candidate_precision": 0.001,
+        "mean_candidates": 1000,
+        "max_candidates": 1000,
+        "mean_roster_token_proxy": 16613,
+        "max_roster_characters": 54142
+      },
+      "hybrid": {
+        "cases": 10,
+        "expected_worker_occurrences": 10,
+        "retrieved_expected_worker_occurrences": 6,
+        "mean_case_target_recall": 0.6,
+        "micro_target_recall": 0.6,
+        "cases_with_all_targets": 6,
+        "all_target_coverage": 0.6,
+        "mean_candidate_precision": 0.075,
+        "mean_candidates": 8,
+        "max_candidates": 8,
+        "mean_roster_token_proxy": 323,
+        "max_roster_characters": 1423
+      }
+    },
+    {
+      "category": "long_context",
+      "baseline": {
+        "cases": 10,
+        "expected_worker_occurrences": 10,
+        "retrieved_expected_worker_occurrences": 10,
+        "mean_case_target_recall": 1.0,
+        "micro_target_recall": 1.0,
+        "cases_with_all_targets": 10,
+        "all_target_coverage": 1.0,
+        "mean_candidate_precision": 0.001,
+        "mean_candidates": 1000,
+        "max_candidates": 1000,
+        "mean_roster_token_proxy": 16613,
+        "max_roster_characters": 54142
+      },
+      "hybrid": {
+        "cases": 10,
+        "expected_worker_occurrences": 10,
+        "retrieved_expected_worker_occurrences": 7,
+        "mean_case_target_recall": 0.7,
+        "micro_target_recall": 0.7,
+        "cases_with_all_targets": 7,
+        "all_target_coverage": 0.7,
+        "mean_candidate_precision": 0.0875,
+        "mean_candidates": 8,
+        "max_candidates": 8,
+        "mean_roster_token_proxy": 279.7,
+        "max_roster_characters": 1268
+      }
+    }
+  ],
+  "hybrid_misses": [
+    {
+      "case": "retrieval100_014",
+      "category": "semantic_paraphrase",
+      "query": "Stop the service I use to listen to songs before they charge me for another month.",
+      "expected": [
+        "Case Wren"
+      ],
+      "missing_expected": [
+        "Case Wren"
+      ],
+      "candidate_names": [
+        "Phone subscription - Ines Lake - R25-33",
+        "Phone subscription - Elena Brooks - R25-03",
+        "Phone subscription - Quinn Hale - R25-15",
+        "Phone subscription - Clara Wells - R25-27",
+        "Phone subscription - Willa Gray - R25-21",
+        "Phone subscription - Greta Frost - R25-31",
+        "Phone subscription - Uma West - R25-19",
+        "Phone subscription - Imani Cole - R25-07"
+      ],
+      "label_rationale": "The opaque worker name supplies no topic hint; its purpose is Cancel my music-streaming subscription and prevent the next renewal charge."
+    },
+    {
+      "case": "retrieval100_016",
+      "category": "semantic_paraphrase",
+      "query": "My overseas package is being held at the border. Sort out the forms so it can be released.",
+      "expected": [
+        "Case Lark"
+      ],
+      "missing_expected": [
+        "Case Lark"
+      ],
+      "candidate_names": [
+        "Accountant Tax Forms",
+        "School forms - Kira Moss - R15-09",
+        "School forms - Elena Brooks - R15-03",
+        "School forms - Willa Gray - R15-21",
+        "School forms - Ines Lake - R15-33",
+        "School forms - Clara Wells - R15-27",
+        "School forms - Quinn Hale - R15-15",
+        "Cedar Conference 2024 Receipt"
+      ],
+      "label_rationale": "The opaque worker name supplies no topic hint; its purpose is Resolve customs paperwork for my international parcel and release it for delivery."
+    },
+    {
+      "case": "retrieval100_018",
+      "category": "semantic_paraphrase",
+      "query": "Arrange Miso’s next shots at the animal clinic.",
+      "expected": [
+        "Case Crane"
+      ],
+      "missing_expected": [
+        "Case Crane"
+      ],
+      "candidate_names": [
+        "Pediatric Checkup",
+        "Dinner booking - Willa Gray - R04-21",
+        "Porto Weekend",
+        "Dinner booking - Uma West - R04-19",
+        "Dental appointment - Alba Price - R13-25",
+        "Dinner booking - Alba Price - R04-25",
+        "Home repair - Willa Gray - R24-21",
+        "Dental appointment - Imani Cole - R13-07"
+      ],
+      "label_rationale": "The opaque worker name supplies no topic hint; its purpose is Book a veterinary vaccination visit for my cat Miso."
+    },
+    {
+      "case": "retrieval100_029",
+      "category": "followup_context",
+      "query": "Try the repair appointment instead.",
+      "expected": [
+        "Case Finch"
+      ],
+      "missing_expected": [
+        "Case Finch"
+      ],
+      "candidate_names": [
+        "Home repair - Felix Grant - R24-04",
+        "Home repair - Lucian Bell - R24-10",
+        "Home repair - Damon Fox - R24-28",
+        "Home repair - Rosa Kent - R24-16",
+        "Home repair - Darius Shah - R24-02",
+        "Home repair - Bruno Woods - R24-26",
+        "Home repair - Uma West - R24-19",
+        "Home repair - Xavier Finch - R24-22"
+      ],
+      "label_rationale": "Resolve the short follow-up from the preceding task, not from the current words alone."
+    },
+    {
+      "case": "retrieval100_064",
+      "category": "multi_worker",
+      "query": "Confirm my tooth-cleaning appointment and my optometrist sight-test booking.",
+      "expected": [
+        "Dental Cleaning Visit",
+        "Eye Exam Appointment"
+      ],
+      "missing_expected": [
+        "Dental Cleaning Visit"
+      ],
+      "candidate_names": [
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Eye Exam Appointment",
+        "Dental appointment - Elena Brooks - R13-03",
+        "Dental appointment - Gemma Ross - R13-05",
+        "Dental appointment - Hugo Lane - R13-06",
+        "Dental appointment - Kira Moss - R13-09",
+        "Dental appointment - Darius Shah - R13-02"
+      ],
+      "label_rationale": "Every requested independent task has its own existing owner; the shortlist must contain all of them."
+    },
+    {
+      "case": "retrieval100_082",
+      "category": "workflow_state",
+      "query": "Confirm the music service will not charge another subscription period.",
+      "expected": [
+        "Case Wren"
+      ],
+      "missing_expected": [
+        "Case Wren"
+      ],
+      "candidate_names": [
+        "Phone subscription - Elena Brooks - R25-03",
+        "Phone subscription - Willa Gray - R25-21",
+        "Phone subscription - Kira Moss - R25-09",
+        "Phone subscription - Clara Wells - R25-27",
+        "Phone subscription - Quinn Hale - R25-15",
+        "Phone subscription - Ines Lake - R25-33",
+        "Phone subscription - Uma West - R25-19",
+        "Phone subscription - Alba Price - R25-25"
+      ],
+      "label_rationale": "Continue the existing task at its next workflow step instead of selecting a neighboring task."
+    },
+    {
+      "case": "retrieval100_084",
+      "category": "workflow_state",
+      "query": "Ask when I can collect the last boxes from my rented storage unit before closure.",
+      "expected": [
+        "Case Robin"
+      ],
+      "missing_expected": [
+        "Case Robin"
+      ],
+      "candidate_names": [
+        "Parking Permit Renewal",
+        "Project Aurora Invoice",
+        "Accountant Tax Forms",
+        "Project Boreal Invoice",
+        "Case Tern",
+        "Visa documents - Yara Shaw - R05-23",
+        "Visa documents - Clara Wells - R05-27",
+        "Visa documents - Elena Brooks - R05-03"
+      ],
+      "label_rationale": "Continue the existing task at its next workflow step instead of selecting a neighboring task."
+    },
+    {
+      "case": "retrieval100_085",
+      "category": "workflow_state",
+      "query": "Check the animal clinic’s appointment confirmation for Miso’s vaccination.",
+      "expected": [
+        "Case Crane"
+      ],
+      "missing_expected": [
+        "Case Crane"
+      ],
+      "candidate_names": [
+        "Pediatric Checkup",
+        "Dental appointment - Felix Grant - R13-04",
+        "Dental appointment - Lucian Bell - R13-10",
+        "Dental appointment - Xavier Finch - R13-22",
+        "Dental appointment - Damon Fox - R13-28",
+        "Dental appointment - Jules North - R13-34",
+        "Dental appointment - Rosa Kent - R13-16",
+        "Dental appointment - Harun Finch - R13-32"
+      ],
+      "label_rationale": "Continue the existing task at its next workflow step instead of selecting a neighboring task."
+    },
+    {
+      "case": "retrieval100_088",
+      "category": "workflow_state",
+      "query": "Confirm where I collect the hired car at the start of my trip.",
+      "expected": [
+        "Car Hire Booking"
+      ],
+      "missing_expected": [
+        "Car Hire Booking"
+      ],
+      "candidate_names": [
+        "Car rental - Ines Lake - R18-33",
+        "Car rental - Elena Brooks - R18-03",
+        "Car rental - Kira Moss - R18-09",
+        "Car rental - Clara Wells - R18-27",
+        "Car rental - Esme King - R18-29",
+        "Car rental - Uma West - R18-19",
+        "Car rental - Greta Frost - R18-31",
+        "Car rental - Willa Gray - R18-21"
+      ],
+      "label_rationale": "Continue the existing task at its next workflow step instead of selecting a neighboring task."
+    },
+    {
+      "case": "retrieval100_091",
+      "category": "long_context",
+      "query": "Please follow up.",
+      "expected": [
+        "Case Crane"
+      ],
+      "missing_expected": [
+        "Case Crane"
+      ],
+      "candidate_names": [
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Pediatric Checkup",
+        "Eye Exam Appointment",
+        "Dental appointment - Kira Moss - R13-09",
+        "Dinner booking - Kira Moss - R04-09",
+        "Dinner booking - Marta Cruz - R04-11",
+        "Dental appointment - Odette Park - R13-13"
+      ],
+      "label_rationale": "Use the bounded recent tail for an elliptical query, or follow an explicit current request despite a long irrelevant history."
+    },
+    {
+      "case": "retrieval100_095",
+      "category": "long_context",
+      "query": "Please confirm.",
+      "expected": [
+        "Train Journey to Bristol"
+      ],
+      "missing_expected": [
+        "Train Journey to Bristol"
+      ],
+      "candidate_names": [
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Dinner booking - Felix Grant - R04-04",
+        "Grocery Pickup",
+        "Dinner booking - Jules North - R04-34",
+        "Dinner booking - Rosa Kent - R04-16",
+        "Dinner booking - Kira Moss - R04-09",
+        "Dinner booking - Marta Cruz - R04-11"
+      ],
+      "label_rationale": "Use the bounded recent tail for an elliptical query, or follow an explicit current request despite a long irrelevant history."
+    },
+    {
+      "case": "retrieval100_098",
+      "category": "long_context",
+      "query": "Check the appointment with the pediatrician for my child.",
+      "expected": [
+        "Pediatric Checkup"
+      ],
+      "missing_expected": [
+        "Pediatric Checkup"
+      ],
+      "candidate_names": [
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Dental appointment - Felix Grant - R13-04",
+        "Dental appointment - Damon Fox - R13-28",
+        "Dental appointment - Xavier Finch - R13-22",
+        "Dental appointment - Jules North - R13-34",
+        "Dental appointment - Rosa Kent - R13-16",
+        "Dental appointment - Lucian Bell - R13-10"
+      ],
+      "label_rationale": "Use the bounded recent tail for an elliptical query, or follow an explicit current request despite a long irrelevant history."
+    }
+  ],
+  "limitations": [
+    "Labels are assistant-authored and not independently expert-reviewed.",
+    "936 distractors are structured combinations of 26 task families and 36 entities, not independently authored real histories.",
+    "Exact-name and callback cases are easier by design; category results separate these mechanisms.",
+    "No empty-target/new-task cases; this measures positive-owner coverage, not whether the model would correctly create a new worker.",
+    "Baseline recall is perfect by construction because it exposes the whole roster.",
+    "Initial shortlist misses are not proof of final routing failure; automatic fallback recovery was not run.",
+    "Token proxies measure roster text, not full billed model input. No routing-accuracy, API-cost-saving, or production-accuracy claim comes from this offline run."
+  ]
+}

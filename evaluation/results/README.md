@@ -1,8 +1,12 @@
 # Saved evaluation evidence
 
-Start with the [current evaluation report](../REPORT.md). The files below are the canonical latest comparison; older files remain historical evidence.
+Start with the [current evaluation report](../REPORT.md). The new grouped retrieval benchmark and earlier paid routing comparison answer different questions; their files are listed separately below.
 
-## Current comparison
+## Expanded local retrieval — start here for the 100-case benchmark
+
+The [retrieval-100-v1 folder](retrieval-100-v1/README.md) groups the new results in one place: `baseline.json`, `hybrid.json`, and `comparison.json`. All 100 cases use exactly 1,000 workers; network attempts and paid model calls are zero. Hybrid has all targets in 88/100 cases, with 88.5% mean target recall. All 12 misses are preserved.
+
+## Earlier paid routing comparison — 12 cases, two repeats
 
 | File | What it contains |
 |---|---|

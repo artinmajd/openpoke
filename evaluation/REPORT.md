@@ -1,8 +1,29 @@
 # Worker discovery: final evaluation
 
-The hybrid shortlist preserved all expected workers in the saved retrieval cases at 50, 200, and 1,000 workers. In the separate paid comparison at 1,000 workers, it matched the expected routing action in 24/24 decisions, compared with 22/24 for the runnable baseline, while using 76.3% fewer provider-measured input tokens.
+A new **100-case retrieval-only benchmark at 1,000 workers** finds all expected workers in 88/100 hybrid shortlists, with 88.5% mean case recall, while exposing eight workers per turn. It reveals coverage weaknesses hidden by the earlier small fixture. Both new runs made zero network attempts and zero paid model calls.
+
+The separate, earlier **12-case paid routing comparison** matched expected actions in 24/24 hybrid decisions versus 22/24 baseline decisions, using 76.3% fewer provider-measured input tokens. Those routing results have not been rerun on the new 100 cases.
 
 These are results from a small synthetic benchmark, not production accuracy guarantees. This is the current evaluation. The [earlier pilot](PILOT.md), including its post-run rubric changes and provider retries, remains available separately.
+
+## Expanded local retrieval evaluation: 100 cases
+
+The [full benchmark report](results/retrieval-100-v1/README.md) groups the new raw runs, comparison, category scores, and all misses. Its [fixture](cases/retrieval-100-v1.json) was frozen before execution. It supplies an explicit 1,000-worker roster: 64 reference/context workers and 936 structured alternatives from 26 task families. Each of ten categories has ten cases, including paraphrases, similar entities, older workers, follow-ups, topic switches, multiple owners, callback messages, and long context.
+
+| Metric | Full-roster baseline | Hybrid |
+|---|---:|---:|
+| Cases / total workers | 100 / 1,000 | 100 / 1,000 |
+| Workers exposed per case | 1,000 | 8 |
+| Mean case target recall | 100% | 88.5% |
+| Cases with every expected worker | 100/100 | 88/100 |
+| Retrieved expected-worker occurrences | 111/111 | 99/111 |
+| Mean worker-section token proxy | 16,613 | 297.21 |
+| Warm local preparation, median | 0.19 ms | 9.90 ms |
+| Network attempts / paid calls | 0 / 0 | 0 / 0 |
+
+The first shortlist misses a target in 12 cases. Complete coverage is 7/10 for semantic paraphrases, 9/10 for follow-ups, 9/10 for multi-worker requests, 6/10 for workflow-state questions, and 7/10 for long-context cases; other categories have 10/10. No ranking logic, labels, or queries were changed after these results. The smaller prompt has a measurable coverage tradeoff on this fixture, so the earlier 100% retrieval result should not be generalized.
+
+These are positive-owner retrieval cases, not live model decisions or new-task detection tests. Baseline recall is perfect by construction because it shows every name. Automatic fallback recovery was not exercised; an initial miss does not establish final task failure. Labels remain assistant-authored and distractors remain structured synthetic combinations, not independently reviewed production histories. The worker-section token proxy is not billed input usage. Use the network-blocked reproduction commands in the grouped benchmark report.
 
 ## Additional problems identified and fixed
 
@@ -44,7 +65,7 @@ The [full offline suite](../tests/run_offline.py) passes **46 tests with zero ne
 
 The paid comparison runs through the guarded Interaction Agent during normal routing, but does not intentionally trigger every safeguard. Its token/cost changes cannot be attributed to these controls alone. Shared limits live in one process and do not provide a monetary cap, a total deadline, restart persistence, or rollback of an in-flight external action. [SAFEGUARDS.md](SAFEGUARDS.md) gives full behavior and configuration.
 
-## What the comparison tests
+## What the earlier paid comparison tests
 
 The original Interaction Agent receives every saved worker name. The hybrid receives up to eight names with short purpose descriptions and can search the complete catalog if needed. Both versions use the same model, synthetic requests, reference labels, worker registry, and evaluator.
 
@@ -94,15 +115,15 @@ The baseline's two mismatches were both repeats of `submission_paraphrase`: it c
 
 The hybrid changes both candidate selection and the information shown about candidates. These measurements cannot isolate the contribution of embeddings, descriptions, recency, and fewer names. The duration difference is descriptive; it is not a statistically established speedup.
 
-## Local retrieval and setup
+## Earlier small-fixture retrieval and clean setup
 
-The [standalone hybrid retrieval run](results/submission-hybrid-retrieval.json) contains all 12 cases at 50, 200, and 1,000 workers. At every size it shows eight candidates, with 100% mean target recall and all expected workers present in every case that has an existing target. The baseline's recall is 100% by construction because it shows all names.
+The earlier [standalone hybrid retrieval run](results/submission-hybrid-retrieval.json) contains all 12 cases at 50, 200, and 1,000 workers. At every size it shows eight candidates, with 100% mean target recall and all expected workers present in every case that has an existing target. The baseline's recall is 100% by construction because it shows all names.
 
 At 1,000 workers, the mean roster token proxy falls from 10,998 to 207.5. This fixed regex proxy measures worker-section text; it is not Claude's billing tokenizer and excludes other prompt components. Warm local preparation takes roughly 6.8 ms for hybrid versus 0.17 ms for the standalone baseline run. The router trades a little local computation for a smaller model input.
 
 A fresh clone with a new Python environment passed all 46 deterministic tests with zero network attempts. Pinned dependency installation, `npm ci`, the frontend production build, backend startup/shutdown, and health/meta/history endpoints passed. Public embedding-model download succeeded; real vector inference then passed with socket connections blocked. See [clean-checkout.json](results/clean-checkout.json) for the evidence index.
 
-## Reproduce without paid calls
+## Reproduce the earlier small-fixture runs
 
 Follow the [root README](../README.md) to install dependencies and download the public embedding model. Use the same environment and evaluator for both versions:
 
@@ -128,4 +149,4 @@ The [results index](results/README.md) identifies the canonical raw files. They 
 
 Descriptions currently preserve the first worker instruction, which can become stale after a scope change. Exact similarity scoring and keyword ranking still scan the local catalog, so local retrieval grows with worker count even though model-visible context stays bounded. Old-log migration and embedding warmup add cold-start work. Budgets are process-local counts rather than wall-clock deadlines or account-wide spending caps.
 
-The next useful validation is independently reviewed, more diverse worker histories and genuinely unseen follow-ups, including a case where the initial shortlist misses the correct worker and fallback search recovers it. Full Gmail and reminder execution need separate end-to-end testing.
+The 100-case extension now exposes initial misses. Next, independently review the labels, diagnose those misses, and measure whether fallback search recovers the correct owner on genuinely unseen histories. Full Gmail and reminder execution need separate end-to-end testing.
