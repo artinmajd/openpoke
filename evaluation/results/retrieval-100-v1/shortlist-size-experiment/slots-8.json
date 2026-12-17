@@ -1,0 +1,3826 @@
+{
+  "schema_version": 2,
+  "application_commit": "238880e56425871d2802721cd5357cd908f34a02",
+  "application_dirty": true,
+  "repo": "/Users/artinmajd/CodingProjects/openpoke",
+  "evaluator_sha256": "071a88037fe1b6ad2748b1bb9ecbeed884f4e2ff0e121ad16592e2949da2914f",
+  "fixture_sha256": "ade60a8d6ea7ea122d0b7d526784cf89a13cdf717721ad41423fa6b273b61e63",
+  "python": "3.12.8",
+  "platform": "macOS-26.3.1-arm64-arm-64bit",
+  "model": "anthropic/claude-sonnet-4.6",
+  "retrieval_mode": "hybrid",
+  "token_measurement": "regex word/punctuation proxy; not provider billing tokens",
+  "live": false,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+  "application_source_sha256": "7a138f66489e32476d48a4fe6a6b8bcfc3692cd679961fbc76dab74738bd487a",
+  "live_loop": null,
+  "observed_spend_usd": 0.0,
+  "spend_soft_limit_usd": 5.0,
+  "setup": [
+    {
+      "size": 1000,
+      "cold_setup_ms": 5153.68741704151
+    }
+  ],
+  "summary": [
+    {
+      "size": 1000,
+      "cases": 100,
+      "mean_target_recall": 0.885,
+      "all_target_coverage": 0.88,
+      "mean_candidate_precision": 0.12375,
+      "mean_candidates": 8,
+      "mean_roster_token_proxy": 297.21,
+      "mean_prompt_token_proxy": 387.58,
+      "first_query_p50_ms": 17.426250502467155,
+      "warm_p50_ms": 9.939500130712986,
+      "warm_p95_ms": 36.841291934251785,
+      "live_route_accuracy": null,
+      "live_unnecessary_creation_rate": null,
+      "live_input_tokens": null,
+      "live_provider_cost_usd": null,
+      "live_errors": null
+    }
+  ],
+  "cases": [
+    {
+      "case": "retrieval100_001",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Lunch with Nora Ellis"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Lunch with Nora Ellis",
+        "Noah Ellis Lunch",
+        "Nora Ellis Dinner",
+        "Nora Patel Travel",
+        "Nora Ellis Vendor Contract",
+        "Weekly Inbox Digest",
+        "Dinner booking - Keira Snow - R04-35",
+        "Dinner booking - Clara Wells - R04-27"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1066,
+      "roster_token_proxy": 263,
+      "prompt_token_proxy": 294,
+      "first_query_preparation_ms": 19.525666255503893,
+      "warm_preparation_ms": [
+        10.347291827201843,
+        9.500750340521336,
+        9.633957874029875
+      ],
+      "semantic_available": true,
+      "category": "entity_disambiguation",
+      "label_rationale": "Entity/task distinction: Draft a Friday lunch invitation to Nora Ellis and check her reply.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_002",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Nora Ellis Vendor Contract"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Nora Ellis Vendor Contract",
+        "Vendor agreement - Elena Brooks - R19-03",
+        "Vendor agreement - Clara Wells - R19-27",
+        "Vendor agreement - Kira Moss - R19-09",
+        "Vendor agreement - Celia Morgan - R19-01",
+        "Vendor agreement - Greta Frost - R19-31",
+        "Vendor agreement - Quinn Hale - R19-15",
+        "Vendor agreement - Ines Lake - R19-33"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1371,
+      "roster_token_proxy": 330,
+      "prompt_token_proxy": 363,
+      "first_query_preparation_ms": 16.51845872402191,
+      "warm_preparation_ms": [
+        9.772165678441525,
+        9.559208992868662,
+        10.33554133027792
+      ],
+      "semantic_available": true,
+      "category": "entity_disambiguation",
+      "label_rationale": "Entity/task distinction: Negotiate the software vendor agreement and obtain Nora Ellis’s signature.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_003",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Noah Ellis Lunch"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Noah Ellis Lunch",
+        "Lunch with Nora Ellis",
+        "Nora Ellis Dinner",
+        "Train Journey to Bristol",
+        "Nora Patel Travel",
+        "Nora Ellis Vendor Contract",
+        "Porto Weekend",
+        "Pediatric Checkup"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 974,
+      "roster_token_proxy": 237,
+      "prompt_token_proxy": 270,
+      "first_query_preparation_ms": 17.05183321610093,
+      "warm_preparation_ms": [
+        10.422375053167343,
+        10.114999953657389,
+        9.766083676367998
+      ],
+      "semantic_available": true,
+      "category": "entity_disambiguation",
+      "label_rationale": "Entity/task distinction: Arrange lunch with Noah Ellis and track his response.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_004",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Nora Ellis Dinner"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Nora Ellis Dinner",
+        "Lunch with Nora Ellis",
+        "Noah Ellis Lunch",
+        "Nora Patel Travel",
+        "Dinner booking - Clara Wells - R04-27",
+        "Dinner booking - Gemma Ross - R04-05",
+        "Dinner booking - Elena Brooks - R04-03",
+        "Nora Ellis Vendor Contract"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1107,
+      "roster_token_proxy": 275,
+      "prompt_token_proxy": 310,
+      "first_query_preparation_ms": 18.254375085234642,
+      "warm_preparation_ms": [
+        9.584959130734205,
+        10.591499973088503,
+        9.80066740885377
+      ],
+      "semantic_available": true,
+      "category": "entity_disambiguation",
+      "label_rationale": "Entity/task distinction: Book an evening dinner with Nora Ellis and manage her RSVP.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_005",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Lena Ortiz Interview"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Lena Ortiz Interview",
+        "Lena Ortiz Reference Letter",
+        "Leon Ortiz Interview",
+        "Lunch with Nora Ellis",
+        "Dental appointment - Marta Cruz - R13-11",
+        "Dental appointment - Keira Snow - R13-35",
+        "Dental appointment - Greta Frost - R13-31",
+        "Dental appointment - Talia Ford - R13-18"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1214,
+      "roster_token_proxy": 289,
+      "prompt_token_proxy": 319,
+      "first_query_preparation_ms": 17.523542046546936,
+      "warm_preparation_ms": [
+        9.625290986150503,
+        9.949041996151209,
+        9.46329114958644
+      ],
+      "semantic_available": true,
+      "category": "entity_disambiguation",
+      "label_rationale": "Entity/task distinction: Arrange a job interview with Lena Ortiz and coordinate availability.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_006",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Lena Ortiz Reference Letter"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Lena Ortiz Reference Letter",
+        "Lena Ortiz Interview",
+        "Leon Ortiz Interview",
+        "Train refund - Jonas Reed - R08-08",
+        "Dental appointment - Jonas Reed - R13-08",
+        "Recurring reminder - Jonas Reed - R14-08",
+        "Document translation - Jonas Reed - R22-08",
+        "Train refund - Viktor Reed - R08-20"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1185,
+      "roster_token_proxy": 292,
+      "prompt_token_proxy": 324,
+      "first_query_preparation_ms": 17.21154199913144,
+      "warm_preparation_ms": [
+        10.235875379294157,
+        9.629957843571901,
+        9.729125071316957
+      ],
+      "semantic_available": true,
+      "category": "entity_disambiguation",
+      "label_rationale": "Entity/task distinction: Request a recommendation letter from Lena Ortiz for my application.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_007",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Leon Ortiz Interview"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Leon Ortiz Interview",
+        "Lena Ortiz Interview",
+        "Lena Ortiz Reference Letter",
+        "Dental appointment - Damon Fox - R13-28",
+        "Flight booking - Damon Fox - R06-28",
+        "Dental appointment - Lucian Bell - R13-10",
+        "Event access - Damon Fox - R26-28",
+        "Flight booking - Lucian Bell - R06-10"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1258,
+      "roster_token_proxy": 301,
+      "prompt_token_proxy": 334,
+      "first_query_preparation_ms": 16.199208796024323,
+      "warm_preparation_ms": [
+        10.948124807327986,
+        10.25695912539959,
+        10.093667078763247
+      ],
+      "semantic_available": true,
+      "category": "entity_disambiguation",
+      "label_rationale": "Entity/task distinction: Arrange a job interview with Leon Ortiz and coordinate availability.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_008",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Project Aurora Deployment"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Project Aurora Deployment",
+        "Application release - Jonas Reed - R16-08",
+        "Application release - Darius Shah - R16-02",
+        "Application release - Bruno Woods - R16-26",
+        "Application release - Zane Hart - R16-24",
+        "Project Aurora Invoice",
+        "Application release - Hugo Lane - R16-06",
+        "Application release - Damon Fox - R16-28"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1376,
+      "roster_token_proxy": 324,
+      "prompt_token_proxy": 356,
+      "first_query_preparation_ms": 15.925458166748285,
+      "warm_preparation_ms": [
+        10.374334175139666,
+        9.481666143983603,
+        9.90699976682663
+      ],
+      "semantic_available": true,
+      "category": "entity_disambiguation",
+      "label_rationale": "Entity/task distinction: Deploy the Aurora application release and investigate failed rollout checks.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_009",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Project Aurora Invoice"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Project Aurora Invoice",
+        "Project Boreal Invoice",
+        "Project Aurora Deployment",
+        "Cedar Conference 2025 Receipt",
+        "Cedar Conference 2024 Receipt",
+        "Phone subscription - Rosa Kent - R25-16",
+        "Phone subscription - Jonas Reed - R25-08",
+        "Phone subscription - Felix Grant - R25-04"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1225,
+      "roster_token_proxy": 279,
+      "prompt_token_proxy": 312,
+      "first_query_preparation_ms": 17.94591685757041,
+      "warm_preparation_ms": [
+        9.596541989594698,
+        11.083083227276802,
+        10.81675011664629
+      ],
+      "semantic_available": true,
+      "category": "entity_disambiguation",
+      "label_rationale": "Entity/task distinction: Collect payment for the Aurora consulting invoice and check its due date.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_010",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Project Boreal Deployment"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Project Aurora Deployment",
+        "Project Aurora Invoice",
+        "Project Boreal Invoice",
+        "Nora Ellis Vendor Contract",
+        "Supplier invoice - Damon Fox - R01-28",
+        "Supplier invoice - Xavier Finch - R01-22",
+        "Project Boreal Deployment",
+        "Vendor agreement - Damon Fox - R19-28"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1198,
+      "roster_token_proxy": 276,
+      "prompt_token_proxy": 310,
+      "first_query_preparation_ms": 18.806499894708395,
+      "warm_preparation_ms": [
+        9.98329184949398,
+        9.78454202413559,
+        10.119584389030933
+      ],
+      "semantic_available": true,
+      "category": "entity_disambiguation",
+      "label_rationale": "Entity/task distinction: Deploy the Boreal application release and monitor rollout health.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_011",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Kestrel"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Case Kestrel",
+        "Lease renewal - Keira Snow - R10-35",
+        "Lease renewal - Greta Frost - R10-31",
+        "Lease renewal - Uma West - R10-19",
+        "Lease renewal - Soren Blake - R10-17",
+        "Renter Insurance Renewal",
+        "Lease renewal - Alba Price - R10-25",
+        "Lease renewal - Yara Shaw - R10-23"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1235,
+      "roster_token_proxy": 317,
+      "prompt_token_proxy": 357,
+      "first_query_preparation_ms": 17.155665904283524,
+      "warm_preparation_ms": [
+        9.936958085745573,
+        9.88504197448492,
+        9.171000216156244
+      ],
+      "semantic_available": true,
+      "category": "semantic_paraphrase",
+      "label_rationale": "The opaque worker name supplies no topic hint; its purpose is Negotiate the rent and renew the tenancy for my apartment, flat 4B.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_012",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Heron"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Case Heron",
+        "Insurance claim - Bruno Woods - R11-26",
+        "Insurance claim - Harun Finch - R11-32",
+        "Insurance claim - Darius Shah - R11-02",
+        "Insurance claim - Hugo Lane - R11-06",
+        "Insurance claim - Luis Grove - R11-36",
+        "Bike Theft Claim",
+        "Insurance claim - Felix Grant - R11-04"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1341,
+      "roster_token_proxy": 330,
+      "prompt_token_proxy": 371,
+      "first_query_preparation_ms": 17.928458284586668,
+      "warm_preparation_ms": [
+        9.672124870121479,
+        9.824458044022322,
+        9.66283306479454
+      ],
+      "semantic_available": true,
+      "category": "semantic_paraphrase",
+      "label_rationale": "The opaque worker name supplies no topic hint; its purpose is Handle my car-insurance claim for a cracked windshield and its repair bill.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_013",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Finch"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Case Heron",
+        "Water Leak Repair",
+        "Project Aurora Invoice",
+        "Book Club RSVP",
+        "Eye Exam Appointment",
+        "Case Finch",
+        "Train Journey to Brighton",
+        "Appliance warranty - Celia Morgan - R12-01"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1057,
+      "roster_token_proxy": 253,
+      "prompt_token_proxy": 293,
+      "first_query_preparation_ms": 19.088415894657373,
+      "warm_preparation_ms": [
+        9.947374928742647,
+        9.862291626632214,
+        9.818249847739935
+      ],
+      "semantic_available": true,
+      "category": "semantic_paraphrase",
+      "label_rationale": "The opaque worker name supplies no topic hint; its purpose is Request manufacturer warranty service for my broken dishwasher.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_014",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Wren"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Phone subscription - Ines Lake - R25-33",
+        "Phone subscription - Elena Brooks - R25-03",
+        "Phone subscription - Quinn Hale - R25-15",
+        "Phone subscription - Clara Wells - R25-27",
+        "Phone subscription - Willa Gray - R25-21",
+        "Phone subscription - Greta Frost - R25-31",
+        "Phone subscription - Uma West - R25-19",
+        "Phone subscription - Imani Cole - R25-07"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 1423,
+      "roster_token_proxy": 350,
+      "prompt_token_proxy": 389,
+      "first_query_preparation_ms": 16.59875037148595,
+      "warm_preparation_ms": [
+        10.14716736972332,
+        9.594500064849854,
+        10.00945782288909
+      ],
+      "semantic_available": true,
+      "category": "semantic_paraphrase",
+      "label_rationale": "The opaque worker name supplies no topic hint; its purpose is Cancel my music-streaming subscription and prevent the next renewal charge.",
+      "missing_expected": [
+        "Case Wren"
+      ]
+    },
+    {
+      "case": "retrieval100_015",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Swift"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Case Swift",
+        "Account recovery - Alba Price - R20-25",
+        "Account recovery - Celia Morgan - R20-01",
+        "Account recovery - Greta Frost - R20-31",
+        "Damaged Keyboard Return",
+        "Account recovery - Kira Moss - R20-09",
+        "Account recovery - Uma West - R20-19",
+        "Account recovery - Elena Brooks - R20-03"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1336,
+      "roster_token_proxy": 327,
+      "prompt_token_proxy": 364,
+      "first_query_preparation_ms": 17.101666890084743,
+      "warm_preparation_ms": [
+        10.369791649281979,
+        10.001624934375286,
+        9.790999814867973
+      ],
+      "semantic_available": true,
+      "category": "semantic_paraphrase",
+      "label_rationale": "The opaque worker name supplies no topic hint; its purpose is Request a tuition refund for my canceled online statistics course.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_016",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Lark"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Accountant Tax Forms",
+        "School forms - Kira Moss - R15-09",
+        "School forms - Elena Brooks - R15-03",
+        "School forms - Willa Gray - R15-21",
+        "School forms - Ines Lake - R15-33",
+        "School forms - Clara Wells - R15-27",
+        "School forms - Quinn Hale - R15-15",
+        "Cedar Conference 2024 Receipt"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 1308,
+      "roster_token_proxy": 309,
+      "prompt_token_proxy": 351,
+      "first_query_preparation_ms": 17.101083882153034,
+      "warm_preparation_ms": [
+        10.024250019341707,
+        10.144250001758337,
+        10.435167234390974
+      ],
+      "semantic_available": true,
+      "category": "semantic_paraphrase",
+      "label_rationale": "The opaque worker name supplies no topic hint; its purpose is Resolve customs paperwork for my international parcel and release it for delivery.",
+      "missing_expected": [
+        "Case Lark"
+      ]
+    },
+    {
+      "case": "retrieval100_017",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Robin"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Case Robin",
+        "Grocery Pickup",
+        "Locker Access Replacement",
+        "Lease renewal - Elena Brooks - R10-03",
+        "Lease renewal - Kira Moss - R10-09",
+        "Lease renewal - Ines Lake - R10-33",
+        "Lease renewal - Quinn Hale - R10-15",
+        "Lease renewal - Willa Gray - R10-21"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1222,
+      "roster_token_proxy": 298,
+      "prompt_token_proxy": 339,
+      "first_query_preparation_ms": 17.559166066348553,
+      "warm_preparation_ms": [
+        9.75745776668191,
+        9.924832731485367,
+        9.858417324721813
+      ],
+      "semantic_available": true,
+      "category": "semantic_paraphrase",
+      "label_rationale": "The opaque worker name supplies no topic hint; its purpose is End my storage-unit rental and arrange access for moving my belongings out.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_018",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Crane"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Pediatric Checkup",
+        "Dinner booking - Willa Gray - R04-21",
+        "Porto Weekend",
+        "Dinner booking - Uma West - R04-19",
+        "Dental appointment - Alba Price - R13-25",
+        "Dinner booking - Alba Price - R04-25",
+        "Home repair - Willa Gray - R24-21",
+        "Dental appointment - Imani Cole - R13-07"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 1256,
+      "roster_token_proxy": 311,
+      "prompt_token_proxy": 344,
+      "first_query_preparation_ms": 18.607541918754578,
+      "warm_preparation_ms": [
+        10.14304207637906,
+        9.908583015203476,
+        9.771792218089104
+      ],
+      "semantic_available": true,
+      "category": "semantic_paraphrase",
+      "label_rationale": "The opaque worker name supplies no topic hint; its purpose is Book a veterinary vaccination visit for my cat Miso.",
+      "missing_expected": [
+        "Case Crane"
+      ]
+    },
+    {
+      "case": "retrieval100_019",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Ibis"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Case Ibis",
+        "Pediatric Checkup",
+        "Case Robin",
+        "Bike Theft Claim",
+        "Nora Ellis Vendor Contract",
+        "School forms - Uma West - R15-19",
+        "Car Hire Damage Dispute",
+        "Nora Patel Travel"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1070,
+      "roster_token_proxy": 260,
+      "prompt_token_proxy": 296,
+      "first_query_preparation_ms": 18.081000074744225,
+      "warm_preparation_ms": [
+        9.808708913624287,
+        10.294458828866482,
+        9.83937457203865
+      ],
+      "semantic_available": true,
+      "category": "semantic_paraphrase",
+      "label_rationale": "The opaque worker name supplies no topic hint; its purpose is Obtain my official university academic transcript and arrange sealed delivery.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_020",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Tern"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Case Tern",
+        "Event access - Clara Wells - R26-27",
+        "Event access - Elena Brooks - R26-03",
+        "Event access - Kira Moss - R26-09",
+        "Event access - Willa Gray - R26-21",
+        "Event access - Ines Lake - R26-33",
+        "Event access - Quinn Hale - R26-15",
+        "Accountant Tax Forms"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1357,
+      "roster_token_proxy": 325,
+      "prompt_token_proxy": 363,
+      "first_query_preparation_ms": 17.793791834264994,
+      "warm_preparation_ms": [
+        9.624124970287085,
+        9.714667219668627,
+        9.687708225101233
+      ],
+      "semantic_available": true,
+      "category": "semantic_paraphrase",
+      "label_rationale": "The opaque worker name supplies no topic hint; its purpose is Ask the event organizer to provide wheelchair-accessible seating and step-free entry for my visit.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_021",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Lunch with Nora Ellis"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Lunch with Nora Ellis",
+        "Noah Ellis Lunch",
+        "Nora Ellis Dinner",
+        "Book Club RSVP",
+        "Nora Ellis Vendor Contract",
+        "Nora Patel Travel",
+        "Weekly Inbox Digest",
+        "Electricity Meter Reading"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 991,
+      "roster_token_proxy": 240,
+      "prompt_token_proxy": 326,
+      "first_query_preparation_ms": 17.610833048820496,
+      "warm_preparation_ms": [
+        9.875500109046698,
+        9.410458151251078,
+        9.45079093798995
+      ],
+      "semantic_available": true,
+      "category": "followup_context",
+      "label_rationale": "Resolve the short follow-up from the preceding task, not from the current words alone.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_022",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Dental Cleaning Visit"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Dental Cleaning Visit",
+        "Dental appointment - Hugo Lane - R13-06",
+        "Dental appointment - Luis Grove - R13-36",
+        "Dental appointment - Jonas Reed - R13-08",
+        "Dental appointment - Felix Grant - R13-04",
+        "Dental appointment - Darius Shah - R13-02",
+        "Dental appointment - Pavel Dean - R13-14",
+        "Dental appointment - Lucian Bell - R13-10"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1284,
+      "roster_token_proxy": 314,
+      "prompt_token_proxy": 389,
+      "first_query_preparation_ms": 18.867915961891413,
+      "warm_preparation_ms": [
+        10.098291095346212,
+        9.85233299434185,
+        10.149083100259304
+      ],
+      "semantic_available": true,
+      "category": "followup_context",
+      "label_rationale": "Resolve the short follow-up from the preceding task, not from the current words alone.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_023",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Eye Exam Appointment"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Eye Exam Appointment",
+        "Dental appointment - Clara Wells - R13-27",
+        "Dental appointment - Willa Gray - R13-21",
+        "Dental appointment - Elena Brooks - R13-03",
+        "Dental appointment - Gemma Ross - R13-05",
+        "Dental appointment - Kira Moss - R13-09",
+        "Dental appointment - Quinn Hale - R13-15",
+        "Dental appointment - Uma West - R13-19"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1351,
+      "roster_token_proxy": 321,
+      "prompt_token_proxy": 399,
+      "first_query_preparation_ms": 18.249708227813244,
+      "warm_preparation_ms": [
+        10.068624746054411,
+        9.965000208467245,
+        9.593167342245579
+      ],
+      "semantic_available": true,
+      "category": "followup_context",
+      "label_rationale": "Resolve the short follow-up from the preceding task, not from the current words alone.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_024",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Accountant Tax Forms"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Accountant Tax Forms",
+        "School forms - Kira Moss - R15-09",
+        "School forms - Elena Brooks - R15-03",
+        "School forms - Yara Shaw - R15-23",
+        "School forms - Felix Grant - R15-04",
+        "School forms - Clara Wells - R15-27",
+        "Course refund - Felix Grant - R03-04",
+        "School forms - Willa Gray - R15-21"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1356,
+      "roster_token_proxy": 326,
+      "prompt_token_proxy": 408,
+      "first_query_preparation_ms": 17.931040842086077,
+      "warm_preparation_ms": [
+        10.225540958344936,
+        9.721040725708008,
+        10.44083433225751
+      ],
+      "semantic_available": true,
+      "category": "followup_context",
+      "label_rationale": "Resolve the short follow-up from the preceding task, not from the current words alone.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_025",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Birthday Dinner Reservation"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Birthday Dinner Reservation",
+        "Dinner booking - Odette Park - R04-13",
+        "Dinner booking - Clara Wells - R04-27",
+        "Dinner booking - Elena Brooks - R04-03",
+        "Dinner booking - Hugo Lane - R04-06",
+        "Dinner booking - Kira Moss - R04-09",
+        "Dinner booking - Ines Lake - R04-33",
+        "Dinner booking - Bruno Woods - R04-26"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1317,
+      "roster_token_proxy": 325,
+      "prompt_token_proxy": 408,
+      "first_query_preparation_ms": 16.651375219225883,
+      "warm_preparation_ms": [
+        10.039542336016893,
+        9.591666050255299,
+        10.197583120316267
+      ],
+      "semantic_available": true,
+      "category": "followup_context",
+      "label_rationale": "Resolve the short follow-up from the preceding task, not from the current words alone.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_026",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Library Loan Extension"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Library Loan Extension",
+        "Lease renewal - Elena Brooks - R10-03",
+        "Lease renewal - Imani Cole - R10-07",
+        "Lease renewal - Uma West - R10-19",
+        "Lease renewal - Felix Grant - R10-04",
+        "Lease renewal - Celia Morgan - R10-01",
+        "Lease renewal - Kira Moss - R10-09",
+        "Lease renewal - Greta Frost - R10-31"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1307,
+      "roster_token_proxy": 328,
+      "prompt_token_proxy": 407,
+      "first_query_preparation_ms": 20.296750124543905,
+      "warm_preparation_ms": [
+        10.264500044286251,
+        10.025250259786844,
+        9.703999850898981
+      ],
+      "semantic_available": true,
+      "category": "followup_context",
+      "label_rationale": "Resolve the short follow-up from the preceding task, not from the current words alone.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_027",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Concert Ticket Transfer"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Concert Ticket Transfer",
+        "Lunch with Nora Ellis",
+        "Train refund - Rosa Kent - R08-16",
+        "Book Club RSVP",
+        "Train refund - Jonas Reed - R08-08",
+        "Train refund - Lucian Bell - R08-10",
+        "Train refund - Damon Fox - R08-28",
+        "Train refund - Xavier Finch - R08-22"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1150,
+      "roster_token_proxy": 300,
+      "prompt_token_proxy": 380,
+      "first_query_preparation_ms": 18.17250018939376,
+      "warm_preparation_ms": [
+        9.841999970376492,
+        9.887707885354757,
+        9.806457906961441
+      ],
+      "semantic_available": true,
+      "category": "followup_context",
+      "label_rationale": "Resolve the short follow-up from the preceding task, not from the current words alone.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_028",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Car Hire Booking"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Car Hire Booking",
+        "Weekly Inbox Digest",
+        "Lunch with Nora Ellis",
+        "Car rental - Felix Grant - R18-04",
+        "Car rental - Yara Shaw - R18-23",
+        "Car rental - Kira Moss - R18-09",
+        "Car rental - Damon Fox - R18-28",
+        "Car rental - Lucian Bell - R18-10"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1213,
+      "roster_token_proxy": 309,
+      "prompt_token_proxy": 392,
+      "first_query_preparation_ms": 18.365999683737755,
+      "warm_preparation_ms": [
+        9.778999723494053,
+        9.457999840378761,
+        9.728041011840105
+      ],
+      "semantic_available": true,
+      "category": "followup_context",
+      "label_rationale": "Resolve the short follow-up from the preceding task, not from the current words alone.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_029",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Finch"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Home repair - Felix Grant - R24-04",
+        "Home repair - Lucian Bell - R24-10",
+        "Home repair - Damon Fox - R24-28",
+        "Home repair - Rosa Kent - R24-16",
+        "Home repair - Darius Shah - R24-02",
+        "Home repair - Bruno Woods - R24-26",
+        "Home repair - Uma West - R24-19",
+        "Home repair - Xavier Finch - R24-22"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 1406,
+      "roster_token_proxy": 345,
+      "prompt_token_proxy": 427,
+      "first_query_preparation_ms": 17.161209136247635,
+      "warm_preparation_ms": [
+        9.727958124130964,
+        9.873582981526852,
+        9.441874921321869
+      ],
+      "semantic_available": true,
+      "category": "followup_context",
+      "label_rationale": "Resolve the short follow-up from the preceding task, not from the current words alone.",
+      "missing_expected": [
+        "Case Finch"
+      ]
+    },
+    {
+      "case": "retrieval100_030",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Bike Theft Claim"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Bike Theft Claim",
+        "Insurance claim - Bruno Woods - R11-26",
+        "Insurance claim - Jonas Reed - R11-08",
+        "Insurance claim - Hugo Lane - R11-06",
+        "Insurance claim - Zane Hart - R11-24",
+        "Insurance claim - Harun Finch - R11-32",
+        "Insurance claim - Darius Shah - R11-02",
+        "Insurance claim - Luis Grove - R11-36"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1394,
+      "roster_token_proxy": 343,
+      "prompt_token_proxy": 426,
+      "first_query_preparation_ms": 18.445415887981653,
+      "warm_preparation_ms": [
+        10.473125148564577,
+        9.717708919197321,
+        9.282874874770641
+      ],
+      "semantic_available": true,
+      "category": "followup_context",
+      "label_rationale": "Resolve the short follow-up from the preceding task, not from the current words alone.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_031",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Cedar Conference 2024 Receipt"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Cedar Conference 2024 Receipt",
+        "Cedar Conference 2025 Receipt",
+        "Cycling Event Registration",
+        "Course refund - Bruno Woods - R03-26",
+        "Course refund - Jonas Reed - R03-08",
+        "Course refund - Viktor Reed - R03-20"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1206,
+      "roster_token_proxy": 277,
+      "prompt_token_proxy": 310,
+      "first_query_preparation_ms": 17.634750343859196,
+      "warm_preparation_ms": [
+        10.842208284884691,
+        11.171124875545502,
+        10.15741704031825
+      ],
+      "semantic_available": true,
+      "category": "stale_recency",
+      "label_rationale": "The existing older owner remains relevant despite two unrelated recent dispatches.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_032",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Lease Deposit Return"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Lease Deposit Return",
+        "Case Kestrel",
+        "Parcel return - Elena Brooks - R02-03",
+        "Parcel return - Odette Park - R02-13",
+        "Parcel return - Kira Moss - R02-09",
+        "Parcel return - Clara Wells - R02-27"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1161,
+      "roster_token_proxy": 282,
+      "prompt_token_proxy": 320,
+      "first_query_preparation_ms": 15.295417048037052,
+      "warm_preparation_ms": [
+        9.961875155568123,
+        9.831207804381847,
+        11.385167017579079
+      ],
+      "semantic_available": true,
+      "category": "stale_recency",
+      "label_rationale": "The existing older owner remains relevant despite two unrelated recent dispatches.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_033",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Cycling Event Registration"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Cycling Event Registration",
+        "Case Tern",
+        "Car Hire Booking",
+        "Event access - Rosa Kent - R26-16",
+        "Event access - Jules North - R26-34",
+        "Event access - Felix Grant - R26-04"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1200,
+      "roster_token_proxy": 289,
+      "prompt_token_proxy": 325,
+      "first_query_preparation_ms": 19.58649978041649,
+      "warm_preparation_ms": [
+        9.940292220562696,
+        9.872084017843008,
+        9.667249862104654
+      ],
+      "semantic_available": true,
+      "category": "stale_recency",
+      "label_rationale": "The existing older owner remains relevant despite two unrelated recent dispatches.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_034",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Ibis"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Case Ibis",
+        "Cedar Conference 2024 Receipt",
+        "School forms - Elena Brooks - R15-03",
+        "School forms - Clara Wells - R15-27",
+        "School forms - Kira Moss - R15-09",
+        "Passport renewal - Clara Wells - R09-27"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1219,
+      "roster_token_proxy": 280,
+      "prompt_token_proxy": 315,
+      "first_query_preparation_ms": 16.81562513113022,
+      "warm_preparation_ms": [
+        9.982041083276272,
+        9.646584279835224,
+        9.679500013589859
+      ],
+      "semantic_available": true,
+      "category": "stale_recency",
+      "label_rationale": "The existing older owner remains relevant despite two unrelated recent dispatches.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_035",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Kestrel"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Case Kestrel",
+        "Lease renewal - Alba Price - R10-25",
+        "Lease renewal - Esme King - R10-29",
+        "Lease renewal - Imani Cole - R10-07",
+        "Lease renewal - Uma West - R10-19",
+        "Lease renewal - Yara Shaw - R10-23"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1188,
+      "roster_token_proxy": 300,
+      "prompt_token_proxy": 333,
+      "first_query_preparation_ms": 21.79337525740266,
+      "warm_preparation_ms": [
+        10.199834126979113,
+        10.484625119715929,
+        9.474125225096941
+      ],
+      "semantic_available": true,
+      "category": "stale_recency",
+      "label_rationale": "The existing older owner remains relevant despite two unrelated recent dispatches.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_036",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Porto Weekend"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Porto Weekend",
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Flight booking - Bruno Woods - R06-26",
+        "Flight booking - Luis Grove - R06-36",
+        "Flight booking - Felix Grant - R06-04",
+        "Dental appointment - Felix Grant - R13-04",
+        "Flight booking - Harun Finch - R06-32"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1268,
+      "roster_token_proxy": 298,
+      "prompt_token_proxy": 334,
+      "first_query_preparation_ms": 18.98379111662507,
+      "warm_preparation_ms": [
+        9.627792052924633,
+        9.735374711453915,
+        9.704375173896551
+      ],
+      "semantic_available": true,
+      "category": "stale_recency",
+      "label_rationale": "The existing older owner remains relevant despite two unrelated recent dispatches.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_037",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "School Enrollment - Ivy"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "School Enrollment - Ivy",
+        "School forms - Greta Frost - R15-31",
+        "School forms - Uma West - R15-19",
+        "School forms - Xavier Finch - R15-22",
+        "School forms - Damon Fox - R15-28",
+        "School forms - Rosa Kent - R15-16"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1262,
+      "roster_token_proxy": 305,
+      "prompt_token_proxy": 339,
+      "first_query_preparation_ms": 17.733125016093254,
+      "warm_preparation_ms": [
+        9.896833915263414,
+        10.049500036984682,
+        9.674416854977608
+      ],
+      "semantic_available": true,
+      "category": "stale_recency",
+      "label_rationale": "The existing older owner remains relevant despite two unrelated recent dispatches.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_038",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Internet Outage Ticket"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Internet Outage Ticket",
+        "Home repair - Damon Fox - R24-28",
+        "Server incident - Celia Morgan - R17-01",
+        "Server incident - Odette Park - R17-13",
+        "Server incident - Greta Frost - R17-31",
+        "Server incident - Alba Price - R17-25"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1266,
+      "roster_token_proxy": 303,
+      "prompt_token_proxy": 338,
+      "first_query_preparation_ms": 17.877167090773582,
+      "warm_preparation_ms": [
+        10.05454221740365,
+        9.706665761768818,
+        9.599082637578249
+      ],
+      "semantic_available": true,
+      "category": "stale_recency",
+      "label_rationale": "The existing older owner remains relevant despite two unrelated recent dispatches.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_039",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Locker Access Replacement"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Locker Access Replacement",
+        "Access replacement - Lucian Bell - R21-10",
+        "Access replacement - Felix Grant - R21-04",
+        "Access replacement - Damon Fox - R21-28",
+        "Access replacement - Xavier Finch - R21-22",
+        "Access replacement - Esme King - R21-29"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1316,
+      "roster_token_proxy": 309,
+      "prompt_token_proxy": 346,
+      "first_query_preparation_ms": 17.779957968741655,
+      "warm_preparation_ms": [
+        9.964915923774242,
+        9.744334034621716,
+        9.89120826125145
+      ],
+      "semantic_available": true,
+      "category": "stale_recency",
+      "label_rationale": "The existing older owner remains relevant despite two unrelated recent dispatches.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_040",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Concert Ticket Transfer"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Concert Ticket Transfer",
+        "Train Journey to Bristol",
+        "School forms - Rosa Kent - R15-16",
+        "Cycling Event Registration",
+        "School forms - Damon Fox - R15-28",
+        "Train Journey to Brighton"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1152,
+      "roster_token_proxy": 268,
+      "prompt_token_proxy": 302,
+      "first_query_preparation_ms": 17.423958983272314,
+      "warm_preparation_ms": [
+        9.767916053533554,
+        9.480624925345182,
+        10.285249911248684
+      ],
+      "semantic_available": true,
+      "category": "stale_recency",
+      "label_rationale": "The existing older owner remains relevant despite two unrelated recent dispatches.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_041",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Kyoto Holiday"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Kyoto Holiday",
+        "Quarterly Expense Review",
+        "Porto Weekend",
+        "Seoul Holiday",
+        "Cycling Event Registration",
+        "Cedar Conference 2024 Receipt",
+        "Cedar Conference 2025 Receipt",
+        "Train Journey to Brighton"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1071,
+      "roster_token_proxy": 238,
+      "prompt_token_proxy": 300,
+      "first_query_preparation_ms": 18.12999974936247,
+      "warm_preparation_ms": [
+        10.037707630544901,
+        9.461124893277884,
+        9.931750129908323
+      ],
+      "semantic_available": true,
+      "category": "topic_switch",
+      "label_rationale": "The explicit new topic determines the owner despite misleading earlier discussion and recency.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_042",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Rail Fare Refund"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Birthday Dinner Reservation",
+        "Quarterly Expense Review",
+        "Rail Fare Refund",
+        "Train refund - Celia Morgan - R08-01",
+        "Train refund - Uma West - R08-19",
+        "Train refund - Elena Brooks - R08-03",
+        "Hotel Cancellation Refund",
+        "Train refund - Soren Blake - R08-17"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1237,
+      "roster_token_proxy": 300,
+      "prompt_token_proxy": 363,
+      "first_query_preparation_ms": 18.9364580437541,
+      "warm_preparation_ms": [
+        9.871582966297865,
+        9.852416347712278,
+        9.651207830756903
+      ],
+      "semantic_available": true,
+      "category": "topic_switch",
+      "label_rationale": "The explicit new topic determines the owner despite misleading earlier discussion and recency.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_043",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Eye Exam Appointment"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Project Aurora Invoice",
+        "Quarterly Expense Review",
+        "Eye Exam Appointment",
+        "Pediatric Checkup",
+        "Dental appointment - Willa Gray - R13-21",
+        "Dental appointment - Clara Wells - R13-27",
+        "Dental appointment - Celia Morgan - R13-01",
+        "Dental appointment - Elena Brooks - R13-03"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1214,
+      "roster_token_proxy": 281,
+      "prompt_token_proxy": 345,
+      "first_query_preparation_ms": 16.886374913156033,
+      "warm_preparation_ms": [
+        10.097249876707792,
+        10.762667283415794,
+        10.506500024348497
+      ],
+      "semantic_available": true,
+      "category": "topic_switch",
+      "label_rationale": "The explicit new topic determines the owner despite misleading earlier discussion and recency.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_044",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Water Leak Repair"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Evening Dog Walk Reminder",
+        "Quarterly Expense Review",
+        "Water Leak Repair",
+        "Access replacement - Rosa Kent - R21-16",
+        "Recurring reminder - Felix Grant - R14-04",
+        "Grocery Pickup",
+        "Pediatric Checkup",
+        "Access replacement - Xavier Finch - R21-22"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1175,
+      "roster_token_proxy": 275,
+      "prompt_token_proxy": 344,
+      "first_query_preparation_ms": 17.133499961346388,
+      "warm_preparation_ms": [
+        10.527416598051786,
+        9.884665720164776,
+        10.420375037938356
+      ],
+      "semantic_available": true,
+      "category": "topic_switch",
+      "label_rationale": "The explicit new topic determines the owner despite misleading earlier discussion and recency.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_045",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "School Enrollment - Theo"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "School Enrollment - Ivy",
+        "Quarterly Expense Review",
+        "School Enrollment - Theo",
+        "School forms - Elena Brooks - R15-03",
+        "School forms - Greta Frost - R15-31",
+        "School forms - Kira Moss - R15-09",
+        "School forms - Soren Blake - R15-17",
+        "School forms - Odette Park - R15-13"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1252,
+      "roster_token_proxy": 300,
+      "prompt_token_proxy": 362,
+      "first_query_preparation_ms": 16.82012528181076,
+      "warm_preparation_ms": [
+        10.270833037793636,
+        10.09491691365838,
+        9.920207783579826
+      ],
+      "semantic_available": true,
+      "category": "topic_switch",
+      "label_rationale": "The explicit new topic determines the owner despite misleading earlier discussion and recency.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_046",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Car Hire Damage Dispute"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Car Hire Booking",
+        "Quarterly Expense Review",
+        "Car Hire Damage Dispute",
+        "Car rental - Uma West - R18-19",
+        "Car rental - Greta Frost - R18-31",
+        "Car rental - Soren Blake - R18-17",
+        "Car rental - Keira Snow - R18-35",
+        "Car rental - Elena Brooks - R18-03"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1175,
+      "roster_token_proxy": 305,
+      "prompt_token_proxy": 372,
+      "first_query_preparation_ms": 18.9472078345716,
+      "warm_preparation_ms": [
+        9.878375101834536,
+        10.445374995470047,
+        9.994457941502333
+      ],
+      "semantic_available": true,
+      "category": "topic_switch",
+      "label_rationale": "The explicit new topic determines the owner despite misleading earlier discussion and recency.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_047",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Renter Insurance Renewal"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Case Heron",
+        "Quarterly Expense Review",
+        "Renter Insurance Renewal",
+        "Lease renewal - Bruno Woods - R10-26",
+        "Lease renewal - Pavel Dean - R10-14",
+        "Lease renewal - Uma West - R10-19",
+        "Lease renewal - Jules North - R10-34",
+        "Lease renewal - Alba Price - R10-25"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1228,
+      "roster_token_proxy": 303,
+      "prompt_token_proxy": 366,
+      "first_query_preparation_ms": 17.02529238536954,
+      "warm_preparation_ms": [
+        9.710625279694796,
+        9.870999958366156,
+        9.546374902129173
+      ],
+      "semantic_available": true,
+      "category": "topic_switch",
+      "label_rationale": "The explicit new topic determines the owner despite misleading earlier discussion and recency.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_048",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Parking Permit Renewal"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Train Journey to Bristol",
+        "Quarterly Expense Review",
+        "Parking Permit Renewal",
+        "Train refund - Odette Park - R08-13",
+        "Car rental - Odette Park - R18-13",
+        "Lease renewal - Odette Park - R10-13",
+        "Access replacement - Odette Park - R21-13",
+        "Event access - Odette Park - R26-13"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1219,
+      "roster_token_proxy": 302,
+      "prompt_token_proxy": 368,
+      "first_query_preparation_ms": 16.874332912266254,
+      "warm_preparation_ms": [
+        9.776083286851645,
+        10.164458304643631,
+        9.856833145022392
+      ],
+      "semantic_available": true,
+      "category": "topic_switch",
+      "label_rationale": "The explicit new topic determines the owner despite misleading earlier discussion and recency.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_049",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Electricity Meter Reading"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Electricity Meter Reading",
+        "Internet Outage Ticket",
+        "Quarterly Expense Review",
+        "Project Aurora Invoice",
+        "Appliance warranty - Rosa Kent - R12-16",
+        "Appliance warranty - Felix Grant - R12-04",
+        "Train refund - Rosa Kent - R08-16",
+        "Appliance warranty - Jules North - R12-34"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1256,
+      "roster_token_proxy": 289,
+      "prompt_token_proxy": 351,
+      "first_query_preparation_ms": 15.578082762658596,
+      "warm_preparation_ms": [
+        9.76199982687831,
+        9.66520793735981,
+        9.330833330750465
+      ],
+      "semantic_available": true,
+      "category": "topic_switch",
+      "label_rationale": "The explicit new topic determines the owner despite misleading earlier discussion and recency.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_050",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Photo Archive Export"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Email Alias Cleanup",
+        "Quarterly Expense Review",
+        "Photo Archive Export",
+        "Server incident - Kira Moss - R17-09",
+        "Server incident - Elena Brooks - R17-03",
+        "Server incident - Ines Lake - R17-33",
+        "Server incident - Clara Wells - R17-27",
+        "Server incident - Willa Gray - R17-21"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1280,
+      "roster_token_proxy": 300,
+      "prompt_token_proxy": 365,
+      "first_query_preparation_ms": 17.359707970172167,
+      "warm_preparation_ms": [
+        9.777958039194345,
+        9.514250326901674,
+        9.545749984681606
+      ],
+      "semantic_available": true,
+      "category": "topic_switch",
+      "label_rationale": "The explicit new topic determines the owner despite misleading earlier discussion and recency.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_051",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Cedar Conference 2025 Receipt"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Cedar Conference 2025 Receipt",
+        "Cedar Conference 2024 Receipt",
+        "Course refund - Bruno Woods - R03-26",
+        "Course refund - Jonas Reed - R03-08",
+        "Course refund - Viktor Reed - R03-20",
+        "Course refund - Zane Hart - R03-24",
+        "Course refund - Rosa Kent - R03-16",
+        "Course refund - Farid Lowe - R03-30"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1358,
+      "roster_token_proxy": 322,
+      "prompt_token_proxy": 357,
+      "first_query_preparation_ms": 16.335958149284124,
+      "warm_preparation_ms": [
+        9.682207833975554,
+        10.313417296856642,
+        10.160541627556086
+      ],
+      "semantic_available": true,
+      "category": "temporal_and_scope",
+      "label_rationale": "Only the requested date, person, recurrence, or task scope is relevant; explicitly excluded alternatives are not retrieval targets.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_052",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Quarterly Report - Q2"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Quarterly Report - Q2",
+        "Quarterly Report - Q1",
+        "Cedar Conference 2024 Receipt",
+        "Cedar Conference 2025 Receipt",
+        "Train Journey to Bristol",
+        "Train Journey to Brighton",
+        "Application release - Hugo Lane - R16-06",
+        "Application release - Rosa Kent - R16-16"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1196,
+      "roster_token_proxy": 276,
+      "prompt_token_proxy": 312,
+      "first_query_preparation_ms": 16.7257497087121,
+      "warm_preparation_ms": [
+        10.229000356048346,
+        9.721000213176012,
+        9.868999943137169
+      ],
+      "semantic_available": true,
+      "category": "temporal_and_scope",
+      "label_rationale": "Only the requested date, person, recurrence, or task scope is relevant; explicitly excluded alternatives are not retrieval targets.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_053",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Weekly Inbox Digest"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Weekly Inbox Digest",
+        "Daily Inbox Digest",
+        "Email Alias Cleanup",
+        "Lunch with Nora Ellis",
+        "Recurring reminder - Uma West - R14-19",
+        "Recurring reminder - Yara Shaw - R14-23",
+        "Recurring reminder - Luis Grove - R14-36",
+        "Recurring reminder - Xavier Finch - R14-22"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1243,
+      "roster_token_proxy": 297,
+      "prompt_token_proxy": 335,
+      "first_query_preparation_ms": 16.94262493401766,
+      "warm_preparation_ms": [
+        9.661416988819838,
+        9.453082922846079,
+        9.37145808711648
+      ],
+      "semantic_available": true,
+      "category": "temporal_and_scope",
+      "label_rationale": "Only the requested date, person, recurrence, or task scope is relevant; explicitly excluded alternatives are not retrieval targets.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_054",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Daily Inbox Digest"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Weekly Inbox Digest",
+        "Daily Inbox Digest",
+        "Recurring reminder - Clara Wells - R14-27",
+        "Email Alias Cleanup",
+        "Recurring reminder - Gemma Ross - R14-05",
+        "Recurring reminder - Celia Morgan - R14-01",
+        "Recurring reminder - Keira Snow - R14-35",
+        "Recurring reminder - Kira Moss - R14-09"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1300,
+      "roster_token_proxy": 307,
+      "prompt_token_proxy": 345,
+      "first_query_preparation_ms": 15.857541002333164,
+      "warm_preparation_ms": [
+        10.05699997767806,
+        9.743750095367432,
+        9.48745897039771
+      ],
+      "semantic_available": true,
+      "category": "temporal_and_scope",
+      "label_rationale": "Only the requested date, person, recurrence, or task scope is relevant; explicitly excluded alternatives are not retrieval targets.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_055",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Morning Medication Reminder"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Evening Dog Walk Reminder",
+        "Morning Medication Reminder",
+        "Recurring reminder - Clara Wells - R14-27",
+        "Recurring reminder - Jules North - R14-34",
+        "Recurring reminder - Willa Gray - R14-21",
+        "Recurring reminder - Elena Brooks - R14-03",
+        "Recurring reminder - Felix Grant - R14-04",
+        "Recurring reminder - Rosa Kent - R14-16"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1341,
+      "roster_token_proxy": 317,
+      "prompt_token_proxy": 354,
+      "first_query_preparation_ms": 16.501625068485737,
+      "warm_preparation_ms": [
+        9.966583922505379,
+        9.577917400747538,
+        9.929374791681767
+      ],
+      "semantic_available": true,
+      "category": "temporal_and_scope",
+      "label_rationale": "Only the requested date, person, recurrence, or task scope is relevant; explicitly excluded alternatives are not retrieval targets.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_056",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Evening Dog Walk Reminder"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Morning Medication Reminder",
+        "Evening Dog Walk Reminder",
+        "Recurring reminder - Clara Wells - R14-27",
+        "Recurring reminder - Elena Brooks - R14-03",
+        "Recurring reminder - Harun Finch - R14-32",
+        "Recurring reminder - Kira Moss - R14-09",
+        "Recurring reminder - Willa Gray - R14-21",
+        "Recurring reminder - Quinn Hale - R14-15"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1332,
+      "roster_token_proxy": 314,
+      "prompt_token_proxy": 350,
+      "first_query_preparation_ms": 16.527541913092136,
+      "warm_preparation_ms": [
+        9.62170772254467,
+        9.531416930258274,
+        10.1710413582623
+      ],
+      "semantic_available": true,
+      "category": "temporal_and_scope",
+      "label_rationale": "Only the requested date, person, recurrence, or task scope is relevant; explicitly excluded alternatives are not retrieval targets.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_057",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "School Enrollment - Ivy"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "School Enrollment - Ivy",
+        "School Enrollment - Theo",
+        "School forms - Damon Fox - R15-28",
+        "School forms - Rosa Kent - R15-16",
+        "School forms - Xavier Finch - R15-22",
+        "School forms - Farid Lowe - R15-30",
+        "School forms - Zane Hart - R15-24",
+        "School forms - Jonas Reed - R15-08"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1347,
+      "roster_token_proxy": 330,
+      "prompt_token_proxy": 364,
+      "first_query_preparation_ms": 17.056290991604328,
+      "warm_preparation_ms": [
+        9.962541982531548,
+        9.930457919836044,
+        9.933125227689743
+      ],
+      "semantic_available": true,
+      "category": "temporal_and_scope",
+      "label_rationale": "Only the requested date, person, recurrence, or task scope is relevant; explicitly excluded alternatives are not retrieval targets.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_058",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Train Journey to Brighton"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Train Journey to Brighton",
+        "Train Journey to Bristol",
+        "Cycling Event Registration",
+        "Train refund - Harun Finch - R08-32",
+        "Train refund - Ines Lake - R08-33",
+        "Train refund - Elena Brooks - R08-03",
+        "Train refund - Gemma Ross - R08-05",
+        "Train refund - Zane Hart - R08-24"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1275,
+      "roster_token_proxy": 313,
+      "prompt_token_proxy": 347,
+      "first_query_preparation_ms": 18.174708355218172,
+      "warm_preparation_ms": [
+        10.431957896798849,
+        11.078791227191687,
+        11.912582907825708
+      ],
+      "semantic_available": true,
+      "category": "temporal_and_scope",
+      "label_rationale": "Only the requested date, person, recurrence, or task scope is relevant; explicitly excluded alternatives are not retrieval targets.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_059",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Lena Ortiz Reference Letter"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Lena Ortiz Interview",
+        "Lena Ortiz Reference Letter",
+        "Leon Ortiz Interview",
+        "Nora Patel Travel",
+        "Event access - Elena Brooks - R26-03",
+        "Event access - Greta Frost - R26-31",
+        "Lunch with Nora Ellis",
+        "Event access - Celia Morgan - R26-01"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1166,
+      "roster_token_proxy": 279,
+      "prompt_token_proxy": 314,
+      "first_query_preparation_ms": 17.97754131257534,
+      "warm_preparation_ms": [
+        10.180249810218811,
+        10.318791028112173,
+        10.325249750167131
+      ],
+      "semantic_available": true,
+      "category": "temporal_and_scope",
+      "label_rationale": "Only the requested date, person, recurrence, or task scope is relevant; explicitly excluded alternatives are not retrieval targets.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_060",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Lease Deposit Return"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Lease Deposit Return",
+        "Case Kestrel",
+        "Lease renewal - Elena Brooks - R10-03",
+        "Renter Insurance Renewal",
+        "Lease renewal - Willa Gray - R10-21",
+        "Lease renewal - Ines Lake - R10-33",
+        "Lease renewal - Clara Wells - R10-27",
+        "Lease renewal - Kira Moss - R10-09"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1209,
+      "roster_token_proxy": 296,
+      "prompt_token_proxy": 335,
+      "first_query_preparation_ms": 16.23620791360736,
+      "warm_preparation_ms": [
+        9.775165934115648,
+        9.867667220532894,
+        9.848000016063452
+      ],
+      "semantic_available": true,
+      "category": "temporal_and_scope",
+      "label_rationale": "Only the requested date, person, recurrence, or task scope is relevant; explicitly excluded alternatives are not retrieval targets.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_061",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Passport Replacement",
+        "Accountant Tax Forms"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Accountant Tax Forms",
+        "Passport Replacement",
+        "Passport renewal - Jules North - R09-34",
+        "Passport renewal - Felix Grant - R09-04",
+        "Passport renewal - Rosa Kent - R09-16",
+        "Passport renewal - Bruno Woods - R09-26"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.25,
+      "candidate_count": 8,
+      "roster_characters": 1211,
+      "roster_token_proxy": 284,
+      "prompt_token_proxy": 321,
+      "first_query_preparation_ms": 17.133707646280527,
+      "warm_preparation_ms": [
+        9.890290908515453,
+        9.939041920006275,
+        9.687999729067087
+      ],
+      "semantic_available": true,
+      "category": "multi_worker",
+      "label_rationale": "Every requested independent task has its own existing owner; the shortlist must contain all of them.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_062",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Rail Fare Refund",
+        "Hotel Cancellation Refund"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Hotel Cancellation Refund",
+        "Rail Fare Refund",
+        "Hotel refund - Bruno Woods - R07-26",
+        "Hotel refund - Pavel Dean - R07-14",
+        "Hotel refund - Ines Lake - R07-33",
+        "Hotel refund - Elena Brooks - R07-03"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.25,
+      "candidate_count": 8,
+      "roster_characters": 1172,
+      "roster_token_proxy": 281,
+      "prompt_token_proxy": 319,
+      "first_query_preparation_ms": 17.13891699910164,
+      "warm_preparation_ms": [
+        10.715167038142681,
+        10.335084050893784,
+        10.043542366474867
+      ],
+      "semantic_available": true,
+      "category": "multi_worker",
+      "label_rationale": "Every requested independent task has its own existing owner; the shortlist must contain all of them.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_063",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Project Aurora Deployment",
+        "Project Boreal Invoice"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Project Aurora Invoice",
+        "Project Boreal Invoice",
+        "Supplier invoice - Damon Fox - R01-28",
+        "Project Aurora Deployment",
+        "Supplier invoice - Rosa Kent - R01-16",
+        "Supplier invoice - Jules North - R01-34"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.25,
+      "candidate_count": 8,
+      "roster_characters": 1185,
+      "roster_token_proxy": 273,
+      "prompt_token_proxy": 306,
+      "first_query_preparation_ms": 15.93633322045207,
+      "warm_preparation_ms": [
+        10.531041771173477,
+        9.996708016842604,
+        9.484459180384874
+      ],
+      "semantic_available": true,
+      "category": "multi_worker",
+      "label_rationale": "Every requested independent task has its own existing owner; the shortlist must contain all of them.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_064",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Dental Cleaning Visit",
+        "Eye Exam Appointment"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Eye Exam Appointment",
+        "Dental appointment - Elena Brooks - R13-03",
+        "Dental appointment - Gemma Ross - R13-05",
+        "Dental appointment - Hugo Lane - R13-06",
+        "Dental appointment - Kira Moss - R13-09",
+        "Dental appointment - Darius Shah - R13-02"
+      ],
+      "recall": 0.5,
+      "all_targets_present": false,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1241,
+      "roster_token_proxy": 293,
+      "prompt_token_proxy": 329,
+      "first_query_preparation_ms": 15.67787490785122,
+      "warm_preparation_ms": [
+        9.912916924804449,
+        9.579999838024378,
+        10.251125320792198
+      ],
+      "semantic_available": true,
+      "category": "multi_worker",
+      "label_rationale": "Every requested independent task has its own existing owner; the shortlist must contain all of them.",
+      "missing_expected": [
+        "Dental Cleaning Visit"
+      ]
+    },
+    {
+      "case": "retrieval100_065",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Internet Outage Ticket",
+        "Water Leak Repair"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Internet Outage Ticket",
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Water Leak Repair",
+        "Server incident - Clara Wells - R17-27",
+        "Server incident - Elena Brooks - R17-03",
+        "Server incident - Ines Lake - R17-33",
+        "Server incident - Kira Moss - R17-09"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.25,
+      "candidate_count": 8,
+      "roster_characters": 1221,
+      "roster_token_proxy": 286,
+      "prompt_token_proxy": 323,
+      "first_query_preparation_ms": 18.22083303704858,
+      "warm_preparation_ms": [
+        11.809874791651964,
+        10.159292258322239,
+        9.731709025800228
+      ],
+      "semantic_available": true,
+      "category": "multi_worker",
+      "label_rationale": "Every requested independent task has its own existing owner; the shortlist must contain all of them.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_066",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Concert Ticket Transfer",
+        "Birthday Dinner Reservation"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Concert Ticket Transfer",
+        "Birthday Dinner Reservation",
+        "Dinner booking - Hugo Lane - R04-06",
+        "Dinner booking - Luis Grove - R04-36",
+        "Dinner booking - Jonas Reed - R04-08",
+        "Dinner booking - Farid Lowe - R04-30"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.25,
+      "candidate_count": 8,
+      "roster_characters": 1235,
+      "roster_token_proxy": 295,
+      "prompt_token_proxy": 333,
+      "first_query_preparation_ms": 16.7582081630826,
+      "warm_preparation_ms": [
+        10.234666056931019,
+        10.09470783174038,
+        10.082749649882317
+      ],
+      "semantic_available": true,
+      "category": "multi_worker",
+      "label_rationale": "Every requested independent task has its own existing owner; the shortlist must contain all of them.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_067",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Heron",
+        "Bike Theft Claim"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Bike Theft Claim",
+        "Case Heron",
+        "Insurance claim - Lucian Bell - R11-10",
+        "Insurance claim - Jules North - R11-34",
+        "Insurance claim - Damon Fox - R11-28",
+        "Car Hire Damage Dispute"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.25,
+      "candidate_count": 8,
+      "roster_characters": 1204,
+      "roster_token_proxy": 289,
+      "prompt_token_proxy": 327,
+      "first_query_preparation_ms": 16.46495796740055,
+      "warm_preparation_ms": [
+        10.899458080530167,
+        11.13129174336791,
+        10.805166326463223
+      ],
+      "semantic_available": true,
+      "category": "multi_worker",
+      "label_rationale": "Every requested independent task has its own existing owner; the shortlist must contain all of them.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_068",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "School Enrollment - Ivy",
+        "School Enrollment - Theo"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "School Enrollment - Ivy",
+        "School Enrollment - Theo",
+        "School forms - Greta Frost - R15-31",
+        "School forms - Elena Brooks - R15-03",
+        "School forms - Damon Fox - R15-28",
+        "School forms - Alba Price - R15-25"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.25,
+      "candidate_count": 8,
+      "roster_characters": 1210,
+      "roster_token_proxy": 289,
+      "prompt_token_proxy": 322,
+      "first_query_preparation_ms": 16.64975006133318,
+      "warm_preparation_ms": [
+        10.128833819180727,
+        9.73833305761218,
+        9.960458148270845
+      ],
+      "semantic_available": true,
+      "category": "multi_worker",
+      "label_rationale": "Every requested independent task has its own existing owner; the shortlist must contain all of them.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_069",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Quarterly Report - Q1",
+        "Quarterly Report - Q2"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Quarterly Report - Q1",
+        "Quarterly Report - Q2",
+        "Project Aurora Invoice",
+        "Cedar Conference 2024 Receipt",
+        "Parcel return - Felix Grant - R02-04",
+        "Cedar Conference 2025 Receipt"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.25,
+      "candidate_count": 8,
+      "roster_characters": 1125,
+      "roster_token_proxy": 256,
+      "prompt_token_proxy": 292,
+      "first_query_preparation_ms": 16.693709418177605,
+      "warm_preparation_ms": [
+        10.11962490156293,
+        10.17041690647602,
+        10.152209084481001
+      ],
+      "semantic_available": true,
+      "category": "multi_worker",
+      "label_rationale": "Every requested independent task has its own existing owner; the shortlist must contain all of them.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_070",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Locker Access Replacement",
+        "Parking Permit Renewal",
+        "Library Loan Extension"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Locker Access Replacement",
+        "Parking Permit Renewal",
+        "Library Loan Extension",
+        "Case Kestrel",
+        "Lease renewal - Elena Brooks - R10-03",
+        "Lease renewal - Ines Lake - R10-33"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.375,
+      "candidate_count": 8,
+      "roster_characters": 1083,
+      "roster_token_proxy": 258,
+      "prompt_token_proxy": 299,
+      "first_query_preparation_ms": 17.277707811444998,
+      "warm_preparation_ms": [
+        9.91012528538704,
+        9.967333171516657,
+        9.973166044801474
+      ],
+      "semantic_available": true,
+      "category": "multi_worker",
+      "label_rationale": "Every requested independent task has its own existing owner; the shortlist must contain all of them.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_071",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Lunch with Nora Ellis"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Lunch with Nora Ellis",
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Noah Ellis Lunch",
+        "Nora Ellis Dinner",
+        "Nora Ellis Vendor Contract",
+        "Nora Patel Travel",
+        "Weekly Inbox Digest"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 980,
+      "roster_token_proxy": 234,
+      "prompt_token_proxy": 271,
+      "first_query_preparation_ms": 44.665084220469,
+      "warm_preparation_ms": [
+        36.93449962884188,
+        36.841291934251785,
+        36.505041643977165
+      ],
+      "semantic_available": true,
+      "category": "worker_callbacks",
+      "label_rationale": "The callback names its source worker; preserve that source as context without inferring that another dispatch is required.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_072",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Project Aurora Deployment"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Project Aurora Deployment",
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Application release - Felix Grant - R16-04",
+        "Application release - Jules North - R16-34",
+        "Application release - Damon Fox - R16-28",
+        "Project Boreal Deployment",
+        "Application release - Rosa Kent - R16-16"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1265,
+      "roster_token_proxy": 289,
+      "prompt_token_proxy": 325,
+      "first_query_preparation_ms": 43.40083384886384,
+      "warm_preparation_ms": [
+        37.40633279085159,
+        37.146542221307755,
+        37.985917180776596
+      ],
+      "semantic_available": true,
+      "category": "worker_callbacks",
+      "label_rationale": "The callback names its source worker; preserve that source as context without inferring that another dispatch is required.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_073",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Accountant Tax Forms"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Accountant Tax Forms",
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "School forms - Clara Wells - R15-27",
+        "School forms - Elena Brooks - R15-03",
+        "School forms - Kira Moss - R15-09",
+        "School forms - Willa Gray - R15-21",
+        "School forms - Yara Shaw - R15-23"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1245,
+      "roster_token_proxy": 294,
+      "prompt_token_proxy": 331,
+      "first_query_preparation_ms": 43.00175001844764,
+      "warm_preparation_ms": [
+        36.29654226824641,
+        36.68562509119511,
+        36.636833101511
+      ],
+      "semantic_available": true,
+      "category": "worker_callbacks",
+      "label_rationale": "The callback names its source worker; preserve that source as context without inferring that another dispatch is required.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_074",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Damaged Keyboard Return"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Damaged Keyboard Return",
+        "Quarterly Expense Review",
+        "Parcel return - Felix Grant - R02-04",
+        "Parcel return - Viktor Reed - R02-20",
+        "Parcel return - Lucian Bell - R02-10",
+        "Parcel return - Rosa Kent - R02-16",
+        "Parcel return - Jonas Reed - R02-08",
+        "Parcel return - Bruno Woods - R02-26"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1295,
+      "roster_token_proxy": 319,
+      "prompt_token_proxy": 356,
+      "first_query_preparation_ms": 42.81116696074605,
+      "warm_preparation_ms": [
+        37.14266698807478,
+        36.65595781058073,
+        36.42666665837169
+      ],
+      "semantic_available": true,
+      "category": "worker_callbacks",
+      "label_rationale": "The callback names its source worker; preserve that source as context without inferring that another dispatch is required.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_075",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Lark"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Case Lark",
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Case Ibis",
+        "Document translation - Rosa Kent - R22-16",
+        "Document translation - Xavier Finch - R22-22",
+        "Document translation - Damon Fox - R22-28",
+        "Course refund - Xavier Finch - R03-22"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1247,
+      "roster_token_proxy": 286,
+      "prompt_token_proxy": 320,
+      "first_query_preparation_ms": 42.416333220899105,
+      "warm_preparation_ms": [
+        36.413667257875204,
+        38.09341602027416,
+        38.64583419635892
+      ],
+      "semantic_available": true,
+      "category": "worker_callbacks",
+      "label_rationale": "The callback names its source worker; preserve that source as context without inferring that another dispatch is required.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_076",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Birthday Dinner Reservation"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Birthday Dinner Reservation",
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Dinner booking - Ines Lake - R04-33",
+        "Dinner booking - Bruno Woods - R04-26",
+        "Dinner booking - Hugo Lane - R04-06",
+        "Dinner booking - Clara Wells - R04-27",
+        "Dinner booking - Elena Brooks - R04-03"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1238,
+      "roster_token_proxy": 297,
+      "prompt_token_proxy": 332,
+      "first_query_preparation_ms": 44.309708289802074,
+      "warm_preparation_ms": [
+        38.09945797547698,
+        37.40133345127106,
+        36.60141630098224
+      ],
+      "semantic_available": true,
+      "category": "worker_callbacks",
+      "label_rationale": "The callback names its source worker; preserve that source as context without inferring that another dispatch is required.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_077",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Internet Outage Ticket"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Internet Outage Ticket",
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Server incident - Darius Shah - R17-02",
+        "Server incident - Bruno Woods - R17-26",
+        "Server incident - Pavel Dean - R17-14",
+        "Server incident - Jonas Reed - R17-08",
+        "Server incident - Hugo Lane - R17-06"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1287,
+      "roster_token_proxy": 305,
+      "prompt_token_proxy": 343,
+      "first_query_preparation_ms": 42.59820794686675,
+      "warm_preparation_ms": [
+        36.05800028890371,
+        36.886167246848345,
+        36.90579067915678
+      ],
+      "semantic_available": true,
+      "category": "worker_callbacks",
+      "label_rationale": "The callback names its source worker; preserve that source as context without inferring that another dispatch is required.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_078",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Electricity Meter Reading"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Electricity Meter Reading",
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Parcel return - Hugo Lane - R02-06",
+        "Phone subscription - Hugo Lane - R25-06",
+        "Appliance warranty - Ines Lake - R12-33",
+        "Appliance warranty - Odette Park - R12-13",
+        "Appliance warranty - Rosa Kent - R12-16"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1336,
+      "roster_token_proxy": 309,
+      "prompt_token_proxy": 345,
+      "first_query_preparation_ms": 42.146749794483185,
+      "warm_preparation_ms": [
+        36.91666712984443,
+        36.35220788419247,
+        36.073666997253895
+      ],
+      "semantic_available": true,
+      "category": "worker_callbacks",
+      "label_rationale": "The callback names its source worker; preserve that source as context without inferring that another dispatch is required.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_079",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Photo Archive Export"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Photo Archive Export",
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Project Aurora Deployment",
+        "Parcel return - Kira Moss - R02-09",
+        "Document translation - Felix Grant - R22-04",
+        "Parcel return - Yara Shaw - R02-23",
+        "Parcel return - Keira Snow - R02-35"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1210,
+      "roster_token_proxy": 287,
+      "prompt_token_proxy": 324,
+      "first_query_preparation_ms": 42.73120919242501,
+      "warm_preparation_ms": [
+        36.68891591951251,
+        36.1133748665452,
+        36.295624915510416
+      ],
+      "semantic_available": true,
+      "category": "worker_callbacks",
+      "label_rationale": "The callback names its source worker; preserve that source as context without inferring that another dispatch is required.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_080",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Tern"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Case Tern",
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Event access - Felix Grant - R26-04",
+        "Event access - Damon Fox - R26-28",
+        "Event access - Lucian Bell - R26-10",
+        "Event access - Jules North - R26-34",
+        "Event access - Rosa Kent - R26-16"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1286,
+      "roster_token_proxy": 318,
+      "prompt_token_proxy": 357,
+      "first_query_preparation_ms": 46.11762473359704,
+      "warm_preparation_ms": [
+        38.3029580116272,
+        37.57016593590379,
+        36.96249984204769
+      ],
+      "semantic_available": true,
+      "category": "worker_callbacks",
+      "label_rationale": "The callback names its source worker; preserve that source as context without inferring that another dispatch is required.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_081",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Finch"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Case Finch",
+        "Appliance warranty - Damon Fox - R12-28",
+        "Appliance warranty - Felix Grant - R12-04",
+        "Appliance warranty - Rosa Kent - R12-16",
+        "Appliance warranty - Jules North - R12-34",
+        "Appliance warranty - Lucian Bell - R12-10",
+        "Appliance warranty - Darius Shah - R12-02",
+        "Appliance warranty - Xavier Finch - R12-22"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1420,
+      "roster_token_proxy": 328,
+      "prompt_token_proxy": 361,
+      "first_query_preparation_ms": 16.707750037312508,
+      "warm_preparation_ms": [
+        10.109500028192997,
+        9.599416982382536,
+        9.76662477478385
+      ],
+      "semantic_available": true,
+      "category": "workflow_state",
+      "label_rationale": "Continue the existing task at its next workflow step instead of selecting a neighboring task.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_082",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Wren"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Phone subscription - Elena Brooks - R25-03",
+        "Phone subscription - Willa Gray - R25-21",
+        "Phone subscription - Kira Moss - R25-09",
+        "Phone subscription - Clara Wells - R25-27",
+        "Phone subscription - Quinn Hale - R25-15",
+        "Phone subscription - Ines Lake - R25-33",
+        "Phone subscription - Uma West - R25-19",
+        "Phone subscription - Alba Price - R25-25"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 1423,
+      "roster_token_proxy": 349,
+      "prompt_token_proxy": 382,
+      "first_query_preparation_ms": 15.991208143532276,
+      "warm_preparation_ms": [
+        10.167624801397324,
+        9.465542156249285,
+        9.578458033502102
+      ],
+      "semantic_available": true,
+      "category": "workflow_state",
+      "label_rationale": "Continue the existing task at its next workflow step instead of selecting a neighboring task.",
+      "missing_expected": [
+        "Case Wren"
+      ]
+    },
+    {
+      "case": "retrieval100_083",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Swift"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Case Swift",
+        "Course refund - Celia Morgan - R03-01",
+        "Course refund - Yara Shaw - R03-23",
+        "Course refund - Uma West - R03-19",
+        "Course refund - Imani Cole - R03-07",
+        "Course refund - Greta Frost - R03-31",
+        "Course refund - Kira Moss - R03-09",
+        "Course refund - Quinn Hale - R03-15"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1400,
+      "roster_token_proxy": 344,
+      "prompt_token_proxy": 381,
+      "first_query_preparation_ms": 16.190667171031237,
+      "warm_preparation_ms": [
+        9.939958341419697,
+        10.480792261660099,
+        11.564875021576881
+      ],
+      "semantic_available": true,
+      "category": "workflow_state",
+      "label_rationale": "Continue the existing task at its next workflow step instead of selecting a neighboring task.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_084",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Robin"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Parking Permit Renewal",
+        "Project Aurora Invoice",
+        "Accountant Tax Forms",
+        "Project Boreal Invoice",
+        "Case Tern",
+        "Visa documents - Yara Shaw - R05-23",
+        "Visa documents - Clara Wells - R05-27",
+        "Visa documents - Elena Brooks - R05-03"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 1194,
+      "roster_token_proxy": 282,
+      "prompt_token_proxy": 320,
+      "first_query_preparation_ms": 16.867625061422586,
+      "warm_preparation_ms": [
+        9.96987521648407,
+        10.0144580937922,
+        9.873457718640566
+      ],
+      "semantic_available": true,
+      "category": "workflow_state",
+      "label_rationale": "Continue the existing task at its next workflow step instead of selecting a neighboring task.",
+      "missing_expected": [
+        "Case Robin"
+      ]
+    },
+    {
+      "case": "retrieval100_085",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Crane"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Pediatric Checkup",
+        "Dental appointment - Felix Grant - R13-04",
+        "Dental appointment - Lucian Bell - R13-10",
+        "Dental appointment - Xavier Finch - R13-22",
+        "Dental appointment - Damon Fox - R13-28",
+        "Dental appointment - Jules North - R13-34",
+        "Dental appointment - Rosa Kent - R13-16",
+        "Dental appointment - Harun Finch - R13-32"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 1301,
+      "roster_token_proxy": 318,
+      "prompt_token_proxy": 354,
+      "first_query_preparation_ms": 16.060249879956245,
+      "warm_preparation_ms": [
+        10.238708928227425,
+        10.269209276884794,
+        10.654084384441376
+      ],
+      "semantic_available": true,
+      "category": "workflow_state",
+      "label_rationale": "Continue the existing task at its next workflow step instead of selecting a neighboring task.",
+      "missing_expected": [
+        "Case Crane"
+      ]
+    },
+    {
+      "case": "retrieval100_086",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Book Club RSVP"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Book Club RSVP",
+        "Electricity Meter Reading",
+        "Event access - Elena Brooks - R26-03",
+        "Event access - Celia Morgan - R26-01",
+        "Cycling Event Registration",
+        "Event access - Imani Cole - R26-07",
+        "Event access - Kira Moss - R26-09",
+        "Event access - Greta Frost - R26-31"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1313,
+      "roster_token_proxy": 313,
+      "prompt_token_proxy": 345,
+      "first_query_preparation_ms": 15.668208710849285,
+      "warm_preparation_ms": [
+        9.909708984196186,
+        9.785832837224007,
+        10.831667110323906
+      ],
+      "semantic_available": true,
+      "category": "workflow_state",
+      "label_rationale": "Continue the existing task at its next workflow step instead of selecting a neighboring task.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_087",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Renter Insurance Renewal"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Renter Insurance Renewal",
+        "Insurance claim - Jonas Reed - R11-08",
+        "Insurance claim - Pavel Dean - R11-14",
+        "Insurance claim - Bruno Woods - R11-26",
+        "Bike Theft Claim",
+        "Insurance claim - Luis Grove - R11-36",
+        "Insurance claim - Hugo Lane - R11-06",
+        "Insurance claim - Harun Finch - R11-32"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1331,
+      "roster_token_proxy": 327,
+      "prompt_token_proxy": 360,
+      "first_query_preparation_ms": 18.04866688326001,
+      "warm_preparation_ms": [
+        10.466208215802908,
+        10.248708073049784,
+        10.632084216922522
+      ],
+      "semantic_available": true,
+      "category": "workflow_state",
+      "label_rationale": "Continue the existing task at its next workflow step instead of selecting a neighboring task.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_088",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Car Hire Booking"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Car rental - Ines Lake - R18-33",
+        "Car rental - Elena Brooks - R18-03",
+        "Car rental - Kira Moss - R18-09",
+        "Car rental - Clara Wells - R18-27",
+        "Car rental - Esme King - R18-29",
+        "Car rental - Uma West - R18-19",
+        "Car rental - Greta Frost - R18-31",
+        "Car rental - Willa Gray - R18-21"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 1248,
+      "roster_token_proxy": 335,
+      "prompt_token_proxy": 371,
+      "first_query_preparation_ms": 17.428542021661997,
+      "warm_preparation_ms": [
+        12.4659170396626,
+        10.439124889671803,
+        10.472999885678291
+      ],
+      "semantic_available": true,
+      "category": "workflow_state",
+      "label_rationale": "Continue the existing task at its next workflow step instead of selecting a neighboring task.",
+      "missing_expected": [
+        "Car Hire Booking"
+      ]
+    },
+    {
+      "case": "retrieval100_089",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Email Alias Cleanup"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Email Alias Cleanup",
+        "Daily Inbox Digest",
+        "Weekly Inbox Digest",
+        "Passport renewal - Esme King - R09-29",
+        "Passport renewal - Odette Park - R09-13",
+        "Passport renewal - Imani Cole - R09-07",
+        "Passport renewal - Clara Wells - R09-27",
+        "Passport renewal - Soren Blake - R09-17"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1246,
+      "roster_token_proxy": 303,
+      "prompt_token_proxy": 337,
+      "first_query_preparation_ms": 16.610708087682724,
+      "warm_preparation_ms": [
+        10.136374738067389,
+        9.516749996691942,
+        9.38583305105567
+      ],
+      "semantic_available": true,
+      "category": "workflow_state",
+      "label_rationale": "Continue the existing task at its next workflow step instead of selecting a neighboring task.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_090",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Photo Archive Export"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Photo Archive Export",
+        "Application release - Kira Moss - R16-09",
+        "Application release - Willa Gray - R16-21",
+        "Application release - Clara Wells - R16-27",
+        "Application release - Greta Frost - R16-31",
+        "Application release - Odette Park - R16-13",
+        "Application release - Elena Brooks - R16-03",
+        "Application release - Imani Cole - R16-07"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1366,
+      "roster_token_proxy": 331,
+      "prompt_token_proxy": 364,
+      "first_query_preparation_ms": 15.941124875098467,
+      "warm_preparation_ms": [
+        9.937040973454714,
+        9.833292104303837,
+        9.744917042553425
+      ],
+      "semantic_available": true,
+      "category": "workflow_state",
+      "label_rationale": "Continue the existing task at its next workflow step instead of selecting a neighboring task.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_091",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Crane"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Pediatric Checkup",
+        "Eye Exam Appointment",
+        "Dental appointment - Kira Moss - R13-09",
+        "Dinner booking - Kira Moss - R04-09",
+        "Dinner booking - Marta Cruz - R04-11",
+        "Dental appointment - Odette Park - R13-13"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 1183,
+      "roster_token_proxy": 282,
+      "prompt_token_proxy": 789,
+      "first_query_preparation_ms": 24.284665938466787,
+      "warm_preparation_ms": [
+        10.10987488552928,
+        10.014416184276342,
+        10.107332840561867
+      ],
+      "semantic_available": true,
+      "category": "long_context",
+      "label_rationale": "Use the bounded recent tail for an elliptical query, or follow an explicit current request despite a long irrelevant history.",
+      "missing_expected": [
+        "Case Crane"
+      ]
+    },
+    {
+      "case": "retrieval100_092",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Lena Ortiz Reference Letter"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Lunch with Nora Ellis",
+        "Pediatric Checkup",
+        "Book Club RSVP",
+        "Lena Ortiz Reference Letter",
+        "Event access - Marta Cruz - R26-11",
+        "Electricity Meter Reading"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1082,
+      "roster_token_proxy": 253,
+      "prompt_token_proxy": 762,
+      "first_query_preparation_ms": 23.77358265221119,
+      "warm_preparation_ms": [
+        9.839041158556938,
+        9.930875152349472,
+        9.45816608145833
+      ],
+      "semantic_available": true,
+      "category": "long_context",
+      "label_rationale": "Use the bounded recent tail for an elliptical query, or follow an explicit current request despite a long irrelevant history.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_093",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Library Loan Extension"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Lease renewal - Uma West - R10-19",
+        "Lease renewal - Elena Brooks - R10-03",
+        "Lease renewal - Clara Wells - R10-27",
+        "Library Loan Extension",
+        "Lease renewal - Greta Frost - R10-31",
+        "Lease renewal - Kira Moss - R10-09"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1215,
+      "roster_token_proxy": 296,
+      "prompt_token_proxy": 801,
+      "first_query_preparation_ms": 24.114875122904778,
+      "warm_preparation_ms": [
+        9.74354101344943,
+        9.562792256474495,
+        9.662500116974115
+      ],
+      "semantic_available": true,
+      "category": "long_context",
+      "label_rationale": "Use the bounded recent tail for an elliptical query, or follow an explicit current request despite a long irrelevant history.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_094",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Case Kestrel"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Case Tern",
+        "Electricity Meter Reading",
+        "Lease renewal - Bruno Woods - R10-26",
+        "Lease renewal - Zane Hart - R10-24",
+        "Case Kestrel",
+        "Lease renewal - Farid Lowe - R10-30"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1212,
+      "roster_token_proxy": 286,
+      "prompt_token_proxy": 797,
+      "first_query_preparation_ms": 22.597709205001593,
+      "warm_preparation_ms": [
+        9.70595795661211,
+        10.055999737232924,
+        9.484166279435158
+      ],
+      "semantic_available": true,
+      "category": "long_context",
+      "label_rationale": "Use the bounded recent tail for an elliptical query, or follow an explicit current request despite a long irrelevant history.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_095",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Train Journey to Bristol"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Dinner booking - Felix Grant - R04-04",
+        "Grocery Pickup",
+        "Dinner booking - Jules North - R04-34",
+        "Dinner booking - Rosa Kent - R04-16",
+        "Dinner booking - Kira Moss - R04-09",
+        "Dinner booking - Marta Cruz - R04-11"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 1258,
+      "roster_token_proxy": 302,
+      "prompt_token_proxy": 804,
+      "first_query_preparation_ms": 22.626582998782396,
+      "warm_preparation_ms": [
+        9.860167279839516,
+        9.486999828368425,
+        10.042333975434303
+      ],
+      "semantic_available": true,
+      "category": "long_context",
+      "label_rationale": "Use the bounded recent tail for an elliptical query, or follow an explicit current request despite a long irrelevant history.",
+      "missing_expected": [
+        "Train Journey to Bristol"
+      ]
+    },
+    {
+      "case": "retrieval100_096",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Damaged Keyboard Return"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Parcel return - Bruno Woods - R02-26",
+        "Parcel return - Hugo Lane - R02-06",
+        "Parcel return - Farid Lowe - R02-30",
+        "Parcel return - Nikhil Stone - R02-12",
+        "Parcel return - Jonas Reed - R02-08",
+        "Case Finch"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1260,
+      "roster_token_proxy": 304,
+      "prompt_token_proxy": 812,
+      "first_query_preparation_ms": 15.575000084936619,
+      "warm_preparation_ms": [
+        9.927915874868631,
+        9.338624775409698,
+        9.307750035077333
+      ],
+      "semantic_available": true,
+      "category": "long_context",
+      "label_rationale": "Use the bounded recent tail for an elliptical query, or follow an explicit current request despite a long irrelevant history.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_097",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Seoul Holiday"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Seoul Holiday",
+        "Porto Weekend",
+        "Hotel refund - Hugo Lane - R07-06",
+        "Car Hire Booking",
+        "Hotel Cancellation Refund",
+        "Hotel refund - Luis Grove - R07-36"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1073,
+      "roster_token_proxy": 255,
+      "prompt_token_proxy": 764,
+      "first_query_preparation_ms": 19.844832830131054,
+      "warm_preparation_ms": [
+        10.211500339210033,
+        9.768000338226557,
+        9.706625249236822
+      ],
+      "semantic_available": true,
+      "category": "long_context",
+      "label_rationale": "Use the bounded recent tail for an elliptical query, or follow an explicit current request despite a long irrelevant history.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_098",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Pediatric Checkup"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Dental appointment - Felix Grant - R13-04",
+        "Dental appointment - Damon Fox - R13-28",
+        "Dental appointment - Xavier Finch - R13-22",
+        "Dental appointment - Jules North - R13-34",
+        "Dental appointment - Rosa Kent - R13-16",
+        "Dental appointment - Lucian Bell - R13-10"
+      ],
+      "recall": 0.0,
+      "all_targets_present": false,
+      "candidate_precision": 0.0,
+      "candidate_count": 8,
+      "roster_characters": 1268,
+      "roster_token_proxy": 304,
+      "prompt_token_proxy": 813,
+      "first_query_preparation_ms": 15.690875239670277,
+      "warm_preparation_ms": [
+        10.238999966531992,
+        11.223665904253721,
+        9.702750016003847
+      ],
+      "semantic_available": true,
+      "category": "long_context",
+      "label_rationale": "Use the bounded recent tail for an elliptical query, or follow an explicit current request despite a long irrelevant history.",
+      "missing_expected": [
+        "Pediatric Checkup"
+      ]
+    },
+    {
+      "case": "retrieval100_099",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Nora Patel Travel"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Nora Patel Travel",
+        "Lunch with Nora Ellis",
+        "Flight booking - Farid Lowe - R06-30",
+        "Flight booking - Talia Ford - R06-18",
+        "Nora Ellis Dinner",
+        "Flight booking - Luis Grove - R06-36"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1171,
+      "roster_token_proxy": 279,
+      "prompt_token_proxy": 790,
+      "first_query_preparation_ms": 16.09562523663044,
+      "warm_preparation_ms": [
+        9.879000019282103,
+        9.629833977669477,
+        9.81375016272068
+      ],
+      "semantic_available": true,
+      "category": "long_context",
+      "label_rationale": "Use the bounded recent tail for an elliptical query, or follow an explicit current request despite a long irrelevant history.",
+      "missing_expected": []
+    },
+    {
+      "case": "retrieval100_100",
+      "split": "holdout",
+      "size": 1000,
+      "expected": [
+        "Grocery Pickup"
+      ],
+      "new_task": false,
+      "action": {},
+      "candidate_names": [
+        "Quarterly Expense Review",
+        "Damaged Keyboard Return",
+        "Grocery Pickup",
+        "Train Journey to Brighton",
+        "Porto Weekend",
+        "Train Journey to Bristol",
+        "Cycling Event Registration",
+        "Cedar Conference 2024 Receipt"
+      ],
+      "recall": 1.0,
+      "all_targets_present": true,
+      "candidate_precision": 0.125,
+      "candidate_count": 8,
+      "roster_characters": 1062,
+      "roster_token_proxy": 236,
+      "prompt_token_proxy": 744,
+      "first_query_preparation_ms": 16.18462475016713,
+      "warm_preparation_ms": [
+        9.674041997641325,
+        9.629667270928621,
+        9.294250048696995
+      ],
+      "semantic_available": true,
+      "category": "long_context",
+      "label_rationale": "Use the bounded recent tail for an elliptical query, or follow an explicit current request despite a long irrelevant history.",
+      "missing_expected": []
+    }
+  ],
+  "execution": "Retrieval and prompt preparation only; no Interaction Agent model loop or action execution",
+  "offline_runner_sha256": "8dbed6576d1e667e7848e3f99a0baafa2dc9acab69fb2d19cdc66f89286555e1",
+  "network_guard": {
+    "enabled": true,
+    "socket_connection_attempts": 0,
+    "paid_model_calls": 0,
+    "credentials": "dummy only",
+    "huggingface_offline": true
+  },
+  "fixture_design": {
+    "cases": 100,
+    "categories": 10,
+    "cases_per_category": 10,
+    "workers": 1000,
+    "reference_workers": 64,
+    "structured_distractors": 936,
+    "distractor_families": 26,
+    "entities_per_family": 36,
+    "distractor_wording_templates": 6,
+    "random_selection": false,
+    "same_roster_for_every_case": true,
+    "no_empty_target_cases": true,
+    "max_expected_workers": 3,
+    "note": "Generated distractors are structured combinations, not 936 independently authored real histories. Exact-name and callback cases deliberately test protection rules; category scores separate them from semantic cases."
+  },
+  "category_counts": {
+    "entity_disambiguation": 10,
+    "semantic_paraphrase": 10,
+    "followup_context": 10,
+    "stale_recency": 10,
+    "topic_switch": 10,
+    "temporal_and_scope": 10,
+    "multi_worker": 10,
+    "worker_callbacks": 10,
+    "workflow_state": 10,
+    "long_context": 10
+  },
+  "experiment_settings": {
+    "top_k": 8,
+    "recent_slots": 2,
+    "roster_character_budget": 5000
+  },
+  "experiment_harness_sha256": "155f5811b1339015cae1bdf446975a38120b734a9ca8e37b8859f92408dcc5ab"
+}

@@ -1,0 +1,418 @@
+{
+  "experiment": "shortlist-size-8-vs-20",
+  "fixture_sha256": "ade60a8d6ea7ea122d0b7d526784cf89a13cdf717721ad41423fa6b273b61e63",
+  "cases": 100,
+  "total_workers": 1000,
+  "fixed_settings": {
+    "recent_slots": 2,
+    "roster_character_budget": 5000
+  },
+  "results": {
+    "8": {
+      "cases": 100,
+      "expected_worker_occurrences": 111,
+      "retrieved_expected_worker_occurrences": 99,
+      "mean_case_target_recall": 0.885,
+      "micro_target_recall": 0.8918918918918919,
+      "cases_with_all_targets": 88,
+      "all_target_coverage": 0.88,
+      "mean_candidate_precision": 0.12375,
+      "mean_candidates": 8,
+      "max_candidates": 8,
+      "mean_roster_token_proxy": 297.21,
+      "max_roster_characters": 1423,
+      "warm_p50_ms": 9.939500130712986,
+      "warm_p95_ms": 36.841291934251785
+    },
+    "20": {
+      "cases": 100,
+      "expected_worker_occurrences": 111,
+      "retrieved_expected_worker_occurrences": 105,
+      "mean_case_target_recall": 0.945,
+      "micro_target_recall": 0.9459459459459459,
+      "cases_with_all_targets": 94,
+      "all_target_coverage": 0.94,
+      "mean_candidate_precision": 0.052500000000000005,
+      "mean_candidates": 20,
+      "max_candidates": 20,
+      "mean_roster_token_proxy": 773.8,
+      "max_roster_characters": 3519,
+      "warm_p50_ms": 10.088375536724925,
+      "warm_p95_ms": 36.824542097747326
+    }
+  },
+  "recovered_cases": [
+    "retrieval100_018",
+    "retrieval100_082",
+    "retrieval100_084",
+    "retrieval100_088",
+    "retrieval100_091",
+    "retrieval100_098"
+  ],
+  "remaining_misses": [
+    {
+      "case": "retrieval100_014",
+      "category": "semantic_paraphrase",
+      "missing_expected": [
+        "Case Wren"
+      ]
+    },
+    {
+      "case": "retrieval100_016",
+      "category": "semantic_paraphrase",
+      "missing_expected": [
+        "Case Lark"
+      ]
+    },
+    {
+      "case": "retrieval100_029",
+      "category": "followup_context",
+      "missing_expected": [
+        "Case Finch"
+      ]
+    },
+    {
+      "case": "retrieval100_064",
+      "category": "multi_worker",
+      "missing_expected": [
+        "Dental Cleaning Visit"
+      ]
+    },
+    {
+      "case": "retrieval100_085",
+      "category": "workflow_state",
+      "missing_expected": [
+        "Case Crane"
+      ]
+    },
+    {
+      "case": "retrieval100_095",
+      "category": "long_context",
+      "missing_expected": [
+        "Train Journey to Bristol"
+      ]
+    }
+  ],
+  "per_category": [
+    {
+      "category": "entity_disambiguation",
+      "8": {
+        "cases": 10,
+        "expected_worker_occurrences": 10,
+        "retrieved_expected_worker_occurrences": 10,
+        "mean_case_target_recall": 1.0,
+        "micro_target_recall": 1.0,
+        "cases_with_all_targets": 10,
+        "all_target_coverage": 1.0,
+        "mean_candidate_precision": 0.125,
+        "mean_candidates": 8,
+        "max_candidates": 8,
+        "mean_roster_token_proxy": 286.6,
+        "max_roster_characters": 1376
+      },
+      "20": {
+        "cases": 10,
+        "expected_worker_occurrences": 10,
+        "retrieved_expected_worker_occurrences": 10,
+        "mean_case_target_recall": 1.0,
+        "micro_target_recall": 1.0,
+        "cases_with_all_targets": 10,
+        "all_target_coverage": 1.0,
+        "mean_candidate_precision": 0.05,
+        "mean_candidates": 20,
+        "max_candidates": 20,
+        "mean_roster_token_proxy": 756.5,
+        "max_roster_characters": 3451
+      }
+    },
+    {
+      "category": "semantic_paraphrase",
+      "8": {
+        "cases": 10,
+        "expected_worker_occurrences": 10,
+        "retrieved_expected_worker_occurrences": 7,
+        "mean_case_target_recall": 0.7,
+        "micro_target_recall": 0.7,
+        "cases_with_all_targets": 7,
+        "all_target_coverage": 0.7,
+        "mean_candidate_precision": 0.0875,
+        "mean_candidates": 8,
+        "max_candidates": 8,
+        "mean_roster_token_proxy": 308,
+        "max_roster_characters": 1423
+      },
+      "20": {
+        "cases": 10,
+        "expected_worker_occurrences": 10,
+        "retrieved_expected_worker_occurrences": 8,
+        "mean_case_target_recall": 0.8,
+        "micro_target_recall": 0.8,
+        "cases_with_all_targets": 8,
+        "all_target_coverage": 0.8,
+        "mean_candidate_precision": 0.04,
+        "mean_candidates": 20,
+        "max_candidates": 20,
+        "mean_roster_token_proxy": 786.8,
+        "max_roster_characters": 3422
+      }
+    },
+    {
+      "category": "followup_context",
+      "8": {
+        "cases": 10,
+        "expected_worker_occurrences": 10,
+        "retrieved_expected_worker_occurrences": 9,
+        "mean_case_target_recall": 0.9,
+        "micro_target_recall": 0.9,
+        "cases_with_all_targets": 9,
+        "all_target_coverage": 0.9,
+        "mean_candidate_precision": 0.1125,
+        "mean_candidates": 8,
+        "max_candidates": 8,
+        "mean_roster_token_proxy": 315.1,
+        "max_roster_characters": 1406
+      },
+      "20": {
+        "cases": 10,
+        "expected_worker_occurrences": 10,
+        "retrieved_expected_worker_occurrences": 9,
+        "mean_case_target_recall": 0.9,
+        "micro_target_recall": 0.9,
+        "cases_with_all_targets": 9,
+        "all_target_coverage": 0.9,
+        "mean_candidate_precision": 0.045000000000000005,
+        "mean_candidates": 20,
+        "max_candidates": 20,
+        "mean_roster_token_proxy": 791.3,
+        "max_roster_characters": 3481
+      }
+    },
+    {
+      "category": "stale_recency",
+      "8": {
+        "cases": 10,
+        "expected_worker_occurrences": 10,
+        "retrieved_expected_worker_occurrences": 10,
+        "mean_case_target_recall": 1.0,
+        "micro_target_recall": 1.0,
+        "cases_with_all_targets": 10,
+        "all_target_coverage": 1.0,
+        "mean_candidate_precision": 0.125,
+        "mean_candidates": 8,
+        "max_candidates": 8,
+        "mean_roster_token_proxy": 291.1,
+        "max_roster_characters": 1316
+      },
+      "20": {
+        "cases": 10,
+        "expected_worker_occurrences": 10,
+        "retrieved_expected_worker_occurrences": 10,
+        "mean_case_target_recall": 1.0,
+        "micro_target_recall": 1.0,
+        "cases_with_all_targets": 10,
+        "all_target_coverage": 1.0,
+        "mean_candidate_precision": 0.05,
+        "mean_candidates": 20,
+        "max_candidates": 20,
+        "mean_roster_token_proxy": 762.3,
+        "max_roster_characters": 3320
+      }
+    },
+    {
+      "category": "topic_switch",
+      "8": {
+        "cases": 10,
+        "expected_worker_occurrences": 10,
+        "retrieved_expected_worker_occurrences": 10,
+        "mean_case_target_recall": 1.0,
+        "micro_target_recall": 1.0,
+        "cases_with_all_targets": 10,
+        "all_target_coverage": 1.0,
+        "mean_candidate_precision": 0.125,
+        "mean_candidates": 8,
+        "max_candidates": 8,
+        "mean_roster_token_proxy": 289.3,
+        "max_roster_characters": 1280
+      },
+      "20": {
+        "cases": 10,
+        "expected_worker_occurrences": 10,
+        "retrieved_expected_worker_occurrences": 10,
+        "mean_case_target_recall": 1.0,
+        "micro_target_recall": 1.0,
+        "cases_with_all_targets": 10,
+        "all_target_coverage": 1.0,
+        "mean_candidate_precision": 0.05,
+        "mean_candidates": 20,
+        "max_candidates": 20,
+        "mean_roster_token_proxy": 769.3,
+        "max_roster_characters": 3343
+      }
+    },
+    {
+      "category": "temporal_and_scope",
+      "8": {
+        "cases": 10,
+        "expected_worker_occurrences": 10,
+        "retrieved_expected_worker_occurrences": 10,
+        "mean_case_target_recall": 1.0,
+        "micro_target_recall": 1.0,
+        "cases_with_all_targets": 10,
+        "all_target_coverage": 1.0,
+        "mean_candidate_precision": 0.125,
+        "mean_candidates": 8,
+        "max_candidates": 8,
+        "mean_roster_token_proxy": 305.1,
+        "max_roster_characters": 1358
+      },
+      "20": {
+        "cases": 10,
+        "expected_worker_occurrences": 10,
+        "retrieved_expected_worker_occurrences": 10,
+        "mean_case_target_recall": 1.0,
+        "micro_target_recall": 1.0,
+        "cases_with_all_targets": 10,
+        "all_target_coverage": 1.0,
+        "mean_candidate_precision": 0.05,
+        "mean_candidates": 20,
+        "max_candidates": 20,
+        "mean_roster_token_proxy": 782.1,
+        "max_roster_characters": 3403
+      }
+    },
+    {
+      "category": "multi_worker",
+      "8": {
+        "cases": 10,
+        "expected_worker_occurrences": 21,
+        "retrieved_expected_worker_occurrences": 20,
+        "mean_case_target_recall": 0.95,
+        "micro_target_recall": 0.9523809523809523,
+        "cases_with_all_targets": 9,
+        "all_target_coverage": 0.9,
+        "mean_candidate_precision": 0.25,
+        "mean_candidates": 8,
+        "max_candidates": 8,
+        "mean_roster_token_proxy": 280.4,
+        "max_roster_characters": 1241
+      },
+      "20": {
+        "cases": 10,
+        "expected_worker_occurrences": 21,
+        "retrieved_expected_worker_occurrences": 20,
+        "mean_case_target_recall": 0.95,
+        "micro_target_recall": 0.9523809523809523,
+        "cases_with_all_targets": 9,
+        "all_target_coverage": 0.9,
+        "mean_candidate_precision": 0.1,
+        "mean_candidates": 20,
+        "max_candidates": 20,
+        "mean_roster_token_proxy": 758.3,
+        "max_roster_characters": 3234
+      }
+    },
+    {
+      "category": "worker_callbacks",
+      "8": {
+        "cases": 10,
+        "expected_worker_occurrences": 10,
+        "retrieved_expected_worker_occurrences": 10,
+        "mean_case_target_recall": 1.0,
+        "micro_target_recall": 1.0,
+        "cases_with_all_targets": 10,
+        "all_target_coverage": 1.0,
+        "mean_candidate_precision": 0.125,
+        "mean_candidates": 8,
+        "max_candidates": 8,
+        "mean_roster_token_proxy": 293.8,
+        "max_roster_characters": 1336
+      },
+      "20": {
+        "cases": 10,
+        "expected_worker_occurrences": 10,
+        "retrieved_expected_worker_occurrences": 10,
+        "mean_case_target_recall": 1.0,
+        "micro_target_recall": 1.0,
+        "cases_with_all_targets": 10,
+        "all_target_coverage": 1.0,
+        "mean_candidate_precision": 0.05,
+        "mean_candidates": 20,
+        "max_candidates": 20,
+        "mean_roster_token_proxy": 780.2,
+        "max_roster_characters": 3409
+      }
+    },
+    {
+      "category": "workflow_state",
+      "8": {
+        "cases": 10,
+        "expected_worker_occurrences": 10,
+        "retrieved_expected_worker_occurrences": 6,
+        "mean_case_target_recall": 0.6,
+        "micro_target_recall": 0.6,
+        "cases_with_all_targets": 6,
+        "all_target_coverage": 0.6,
+        "mean_candidate_precision": 0.075,
+        "mean_candidates": 8,
+        "max_candidates": 8,
+        "mean_roster_token_proxy": 323,
+        "max_roster_characters": 1423
+      },
+      "20": {
+        "cases": 10,
+        "expected_worker_occurrences": 10,
+        "retrieved_expected_worker_occurrences": 9,
+        "mean_case_target_recall": 0.9,
+        "micro_target_recall": 0.9,
+        "cases_with_all_targets": 9,
+        "all_target_coverage": 0.9,
+        "mean_candidate_precision": 0.045000000000000005,
+        "mean_candidates": 20,
+        "max_candidates": 20,
+        "mean_roster_token_proxy": 806.5,
+        "max_roster_characters": 3519
+      }
+    },
+    {
+      "category": "long_context",
+      "8": {
+        "cases": 10,
+        "expected_worker_occurrences": 10,
+        "retrieved_expected_worker_occurrences": 7,
+        "mean_case_target_recall": 0.7,
+        "micro_target_recall": 0.7,
+        "cases_with_all_targets": 7,
+        "all_target_coverage": 0.7,
+        "mean_candidate_precision": 0.0875,
+        "mean_candidates": 8,
+        "max_candidates": 8,
+        "mean_roster_token_proxy": 279.7,
+        "max_roster_characters": 1268
+      },
+      "20": {
+        "cases": 10,
+        "expected_worker_occurrences": 10,
+        "retrieved_expected_worker_occurrences": 9,
+        "mean_case_target_recall": 0.9,
+        "micro_target_recall": 0.9,
+        "cases_with_all_targets": 9,
+        "all_target_coverage": 0.9,
+        "mean_candidate_precision": 0.045000000000000005,
+        "mean_candidates": 20,
+        "max_candidates": 20,
+        "mean_roster_token_proxy": 744.7,
+        "max_roster_characters": 3266
+      }
+    }
+  ],
+  "eight_slot_reference_reproduced": true,
+  "network_connection_attempts": 0,
+  "paid_model_calls": 0,
+  "roster_token_proxy_multiplier": 2.603546314054036,
+  "experiment_harness_sha256": "155f5811b1339015cae1bdf446975a38120b734a9ca8e37b8859f92408dcc5ab",
+  "limitations": [
+    "Parameter exploration on an already examined synthetic fixture, not new held-out evidence.",
+    "Measures initial candidate coverage and roster text only; no model-routing accuracy or actual API cost was measured.",
+    "Application defaults are unchanged; increasing shortlist size trades more prompt text for candidate coverage."
+  ]
+}

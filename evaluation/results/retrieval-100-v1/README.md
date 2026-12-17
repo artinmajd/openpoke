@@ -57,6 +57,10 @@ Mean case recall gives every request equal weight. Micro recall pools the 111 ta
 | Later steps of existing tasks | 10/10 | 6/10 |
 | Long or noisy conversation context | 10/10 | 7/10 |
 
+## Follow-up shortlist-size experiment
+
+An [isolated eight-versus-twenty-slot comparison](shortlist-size-experiment/README.md) on the same 100 cases raises complete coverage from 88/100 to 94/100, with mean recall increasing from 88.5% to 94.5%. It recovers six original misses and uses about 2.60 times the roster text. Both runs are network-blocked. This is parameter exploration on an already examined fixture; the application default remains eight and no paid routing was tested.
+
 ## All 12 missed cases
 
 | Case | Expected worker missing from the first shortlist |

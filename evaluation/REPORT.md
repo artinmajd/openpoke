@@ -25,6 +25,10 @@ The first shortlist misses a target in 12 cases. Complete coverage is 7/10 for s
 
 These are positive-owner retrieval cases, not live model decisions or new-task detection tests. Baseline recall is perfect by construction because it shows every name. Automatic fallback recovery was not exercised; an initial miss does not establish final task failure. Labels remain assistant-authored and distractors remain structured synthetic combinations, not independently reviewed production histories. The worker-section token proxy is not billed input usage. Use the network-blocked reproduction commands in the grouped benchmark report.
 
+### Follow-up parameter exploration: twenty slots
+
+On the same 100-case fixture, an isolated [shortlist-size experiment](results/retrieval-100-v1/shortlist-size-experiment/README.md) increased initial all-target coverage from 88/100 at eight slots to 94/100 at twenty, and mean case recall from 88.5% to 94.5%. Worker-section text grew from a mean proxy of 297.21 to 773.80 tokens, about 2.60 times. Six misses remain. The eight-slot rerun reproduced every original candidate list, with two recent slots and the same ranking/rendering rules in both runs. All network attempts and paid calls were zero. This is exploratory tuning on previously inspected cases, not new held-out evidence, and the app default remains eight.
+
 ## Additional problems identified and fixed
 
 The additional code changes address two gaps in the original callback/error behavior and a failure mode introduced by the new fallback search. They are evaluated with deterministic control-flow tests, separately from the paid routing-action benchmark below.
