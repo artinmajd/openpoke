@@ -25,9 +25,38 @@ The first shortlist misses a target in 12 cases. Complete coverage is 7/10 for s
 
 These are positive-owner retrieval cases, not live model decisions or new-task detection tests. Baseline recall is perfect by construction because it shows every name. Automatic fallback recovery was not exercised; an initial miss does not establish final task failure. Labels remain assistant-authored and distractors remain structured synthetic combinations, not independently reviewed production histories. The worker-section token proxy is not billed input usage. Use the network-blocked reproduction commands in the grouped benchmark report.
 
-### Follow-up parameter exploration: twenty slots
+### Follow-up parameter exploration: eight versus twenty slots
 
-On the same 100-case fixture, an isolated [shortlist-size experiment](results/retrieval-100-v1/shortlist-size-experiment/README.md) increased initial all-target coverage from 88/100 at eight slots to 94/100 at twenty, and mean case recall from 88.5% to 94.5%. Worker-section text grew from a mean proxy of 297.21 to 773.80 tokens, about 2.60 times. Six misses remain. The eight-slot rerun reproduced every original candidate list, with two recent slots and the same ranking/rendering rules in both runs. All network attempts and paid calls were zero. This is exploratory tuning on previously inspected cases, not new held-out evidence, and the app default remains eight.
+The [shortlist-size experiment](results/retrieval-100-v1/shortlist-size-experiment/README.md) evaluates both sizes on the same 100 requests and 1,000-worker roster. It holds the ranking logic, two recent slots, model, descriptions, and 5,000-character rendering budget fixed. Twenty candidates fit within that character budget in every case. The eight-slot rerun reproduces every original shortlist; no existing eight-slot candidate disappears when the list expands.
+
+| Metric, same 100 cases and 1,000 workers | 8 slots | 20 slots |
+|---|---:|---:|
+| Cases with every expected worker | 88/100 | 94/100 |
+| Mean case target recall | 88.5% | 94.5% |
+| Cases missing an expected worker | 12 | 6 |
+| Expected-worker occurrences retrieved | 99/111 | 105/111 |
+| Mean worker-section token proxy | 297.21 | 773.80 |
+| Warm local preparation, median | 9.94 ms | 10.09 ms |
+| Network attempts / paid model calls | 0 / 0 | 0 / 0 |
+
+Twenty slots recover six of the original twelve incomplete cases: `retrieval100_018`, `082`, `084`, `088`, `091`, and `098` (all IDs use the `retrieval100_` prefix). Six remain incomplete. [comparison.json](results/retrieval-100-v1/shortlist-size-experiment/comparison.json) preserves those IDs, per-category coverage, and all run settings; the raw eight- and twenty-slot outputs are beside it.
+
+This explores a parameter after the original cases were inspected. It is **not new held-out evidence**, and it does not measure the coordinator's final decision quality with twenty workers. The application default remains eight. No paid calls were made for either run.
+
+### Estimated input cost of twenty slots
+
+The measured change is a **476.59-token increase in the mean worker-section proxy** (773.80 minus 297.21), or 2.60 times the roster text. The proxy is a regex text-size measure, not the provider tokenizer. There is no billed token or inference-cost measurement for this experiment.
+
+For an illustrative estimate, assume the proxy delta equals the billed input-token delta and that every added token is charged at the listed standard uncached Sonnet 4.6 rate of **$3 per million input tokens**. [OpenRouter pricing](https://openrouter.ai/anthropic/claude-sonnet-4.6/pricing), checked December 17, 2026.
+
+```text
+Additional input cost per Interaction Agent model call
+= 476.59 / 1,000,000 × $3
+= $0.00142977
+≈ $0.00143, or $1.43 per 1,000 calls
+```
+
+This is a conditional estimate, **not a measured increase in total application cost**. Static instructions, tool schemas, history, and worker prompts are separate from the worker-list change. Caching and provider pricing affect input charges; output length and the number of coordinator calls could also change with a larger shortlist. An input-only estimate holds those behaviors fixed and excludes purchase fees. Therefore, a 2.60-times increase in roster text does not imply a 2.60-times increase in the whole bill.
 
 ## Additional problems identified and fixed
 
@@ -73,7 +102,7 @@ The paid comparison runs through the guarded Interaction Agent during normal rou
 
 The original Interaction Agent receives every saved worker name. The hybrid receives up to eight names with short purpose descriptions and can search the complete catalog if needed. Both versions use the same model, synthetic requests, reference labels, worker registry, and evaluator.
 
-The newest fixture, [submission-v1.json](cases/submission-v1.json), was committed before the paid runs. Its labels were authored with coding-assistant help; they are not independently reviewed human-expert ground truth. Baseline outputs never define the correct answer. The development code was not tuned or relabeled after these results.
+The earlier paid fixture, [submission-v1.json](cases/submission-v1.json), was committed before those paid runs. Its labels were authored with coding-assistant help; they are not independently reviewed human-expert ground truth. Baseline outputs never define the correct answer. The development code was not tuned or relabeled after these results.
 
 The registry contains 16 distinct reference workers and 984 deterministically generated distractors at the largest size. The distractors repeat seven topic templates. This measures prompt growth and behavior under controlled distractions; it does not reproduce 1,000 diverse real tasks.
 

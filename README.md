@@ -12,7 +12,7 @@ The original Interaction Agent receives every saved worker name on each turn. Th
 | Review the additional engineering fixes | [Problems, code, and regression tests](#additional-problems-identified-and-fixed) |
 | Assess current results and their limits | [Final evaluation](evaluation/REPORT.md) |
 | Inspect the expanded 100-case local benchmark | [Grouped results and every miss](evaluation/results/retrieval-100-v1/README.md) |
-| Inspect the expected answers | [Frozen test cases](evaluation/cases/submission-v1.json) |
+| Inspect the expected answers | [100-case retrieval fixture](evaluation/cases/retrieval-100-v1.json) and [12-case paid fixture](evaluation/cases/submission-v1.json) |
 | Inspect raw measurements | [Evidence index](evaluation/results/README.md) |
 | Run or rescore the tests | [Evaluation instructions](evaluation/README.md) |
 | Compare with the original | [Baseline and worktree setup](COMPARISON.md) |
@@ -88,6 +88,26 @@ Then run:
 ```
 
 The new [100-case local retrieval benchmark](evaluation/results/retrieval-100-v1/README.md) uses 1,000 workers and no network or paid model calls. It exposes eight workers per case, with all expected targets present in **88/100 cases** and **88.5% mean case recall**. All 12 misses and category scores are saved. This broader result qualifies the earlier small-fixture coverage result; it is not a new routing-accuracy or API-cost measurement.
+
+### Eight versus twenty slots
+
+The [isolated shortlist-size experiment](evaluation/results/retrieval-100-v1/shortlist-size-experiment/README.md) varies only the evaluator's shortlist size. The ranking logic, two recent slots, 5,000-character roster budget, embedding model, and cases remain fixed. The eight-slot rerun exactly reproduced every original candidate list.
+
+| Metric, same 100 cases and 1,000 workers | 8 slots | 20 slots |
+|---|---:|---:|
+| Cases with every expected worker | 88/100 | 94/100 |
+| Mean case target recall | 88.5% | 94.5% |
+| Cases missing an expected worker | 12 | 6 |
+| Expected-worker occurrences retrieved | 99/111 | 105/111 |
+| Mean worker-section token proxy | 297.21 | 773.80 |
+| Warm local preparation, median | 9.94 ms | 10.09 ms |
+| Network attempts / paid model calls | 0 / 0 | 0 / 0 |
+
+Twenty slots recover **six of the twelve initial misses**, with about **2.60 times the worker-roster text**. This is exploratory tuning on an already examined synthetic fixture, not fresh held-out validation. Final coordinator decisions and fallback recovery were not measured. **The application still defaults to eight slots.**
+
+**Illustrative additional input cost, not measured billing:** the mean roster proxy grows by 476.59 tokens. If that proxy approximates the increase in billed tokens, at Sonnet 4.6's listed standard **$3 per million uncached input tokens**, the estimate is **$0.00143 extra per Interaction Agent model call**, or **$1.43 per 1,000 calls**. [OpenRouter pricing](https://openrouter.ai/anthropic/claude-sonnet-4.6/pricing), checked December 17, 2026. This does not multiply the whole bill by 2.60: system/tool/history text and worker calls are separate; caching, provider rates, output length, and the number of calls can change the actual cost.
+
+### Earlier paid routing comparison
 
 The earlier saved paid comparison uses **12 cases, twice each, at 1,000 workers**. Expected actions were frozen before execution; baseline choices are not ground truth. Both variants use Claude Sonnet 4.6 through their actual Interaction Agent loop. Worker execution, email operations, and conversation writes are simulated.
 
